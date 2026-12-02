@@ -1,0 +1,27 @@
+FUSION - ENSAMBLE MOVIL DK72-R1 (ver y mover piñon, cremallera, bielas, manguetas, tracción y radar)
+
+OPCION RAPIDA (recomendada)
+  Abre 01_Ensamble\DK72-R1_ensamble_movil.f3d en Autodesk Fusion. Ya trae los 238 componentes con colores, 13 uniones y 2 enlaces de movimiento.
+  En el navegador abre "Relaciones > Uniones" (Joints), clic derecho en una unión > "Editar valor de unión" (o arrastra la pieza con el ratón).
+  Los símbolos de las uniones están ocultos; se muestran con el bombillo de la carpeta "Relaciones".
+
+OPCION REGENERAR (si cambias algo en el CAD parametrico)
+  Utilidades > Scripts y complementos (Shift+S) > "+" > "Script o complemento del dispositivo" > elige la carpeta 01_Ensamble
+  > selecciona DK72_R1_movil > Ejecutar. Importa DK72-R1_ensamble_SW_0.step (mismos colores que SolidWorks), crea las uniones y enlaces,
+  hace la prueba de movimiento y vuelve a escribir fusion_log.txt, fusion_vista_iso.png y DK72-R1_ensamble_movil.f3d.
+  Nota: la consola de comandos de texto de Fusion no es necesaria; el script corre desde el diálogo de Scripts.
+
+UNIONES (todas "as-built", conservan la posición del CAD)
+  J_pinon_direccion (giro, eje del piñon)  <->  J_cremallera (desliza, +-8.1 mm)   ENLACE piñon-cremallera: 360 grados = 50.2655 mm (piñon 16T m1)
+  J_biela_der/izq_cremallera, J_biela_der/izq_mangueta, J_pivote_der/izq (+-45)       -> lazo Ackermann cerrado
+  J_rueda_del_der/izq                                                                  -> ruedas delanteras
+  J_engrane_motor <-> J_eje_trasero  ENLACE 1:1 invertido (engranes 16T/16T m1.5)      -> tracción trasera
+  J_radar (+-90 grados)                                                                -> HC-SR04 sobre el servo SG90
+
+PRUEBA AUTOMATICA REGISTRADA (fusion_log.txt, 0 fallos)
+  Piñon 45 grados -> cremallera 6.283 mm -> rueda interior 26.94 / exterior 20.69 grados  (CAD: 26.94 / 20.69, igual)
+  Piñon 58 grados -> cremallera 8.098 mm (tope) -> interior 42.54 / exterior 26.47 grados  (CAD a 8.1 mm: 42.56 / 26.48)
+  Más allá de +-58 grados del piñon Fusion no aplica el valor (la cremallera llega a su tope de +-8.1 mm).
+  Engrane motor 90 grados -> eje trasero -90 grados (en ambos sentidos).   Radar +-90 grados.
+
+AVISO rev3b: DK72-R1_ensamble_movil.f3d fue creado ANTES de agregar los topes (collar y arandelas). Para incluirlos: abre Fusion, Shift+S, ejecuta 01_Ensamble/DK72_R1_movil.py (usa los STEP y fusion_spec.json ya actualizados).

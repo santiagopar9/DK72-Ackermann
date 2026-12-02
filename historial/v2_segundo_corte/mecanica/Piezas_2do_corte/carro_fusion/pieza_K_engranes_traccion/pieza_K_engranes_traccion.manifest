@@ -1,0 +1,9 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "script",
+  "author": "Santiago",
+  "description": {"": "Pieza K engranes 1:1 de la traccion, modulo 1.5, 16 dientes"},
+  "supportedOS": "windows|mac",
+  "editEnabled": true,
+  "version": "1.0.0"
+}

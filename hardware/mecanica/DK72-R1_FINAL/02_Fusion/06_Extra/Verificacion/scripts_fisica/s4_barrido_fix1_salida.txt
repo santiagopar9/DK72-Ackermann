@@ -1,0 +1,23 @@
+==============================================================================================================
+A. LINEA BASE a 0 grados, umbral 0.05 mm3 (el verificar_cq.py usa 0.5). Todos los pares con cajas solapadas.
+   componentes: 238 ; pares con interferencia > 0.05 mm3: 0
+   [t=25s]
+==============================================================================================================
+B. BARRIDO DE DIRECCION -40..+40 paso 5 (+ = derecha). Pares (movil, otro) con transformacion relativa distinta de 0 grados.
+   angulo -40:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=27s]
+   angulo -35:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=31s]
+   angulo -30:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=33s]
+   angulo -25:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=35s]
+   angulo -20:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=37s]
+   angulo -15:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=38s]
+   angulo -10:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=40s]
+   angulo  -5:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=41s]
+   angulo  +5:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=42s]
+   angulo +10:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=43s]
+   angulo +15:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=44s]
+   angulo +20:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=46s]
+   angulo +25:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=48s]
+   angulo +30:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=51s]
+   angulo +35:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=54s]
+   angulo +40:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=57s]
+FIN  t=57s

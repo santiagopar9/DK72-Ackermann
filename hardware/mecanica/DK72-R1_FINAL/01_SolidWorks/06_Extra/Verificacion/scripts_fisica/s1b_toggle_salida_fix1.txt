@@ -1,0 +1,12 @@
+==============================================================================================================
+1. LIMITE CINEMATICO DEL LAZO ACTUAL (r1_params: ARM_R=18, ARM_ALFA=25, E_RACK=30, BIELA_L=48.4)
+   carrera para 40 grados interiores : s40 = 7.9168 mm
+   punto muerto (lazo deja de cerrar): s   = 8.3575 mm  (interior = 50.78 grados, exterior = 27.30)
+   MARGEN carrera 40 -> punto muerto : 0.4407 mm de cremallera = 3.16 grados de piñon = 10.78 grados de rueda interior
+   CARRERA_MAX declarada en r1_params = 8.1 mm  >  carrera de punto muerto 8.36 mm  -> ok
+   palanca de la biela interior a 40 grados = 4.55 mm (a 0 grados 16.31 mm) -> la fuerza en la biela se multiplica x3.6
+   verificacion algebraica del punto muerto: |pivote - pasador_cremallera| = BIELA_L + ARM_R  ->
+      s = sqrt((48.4+18.0)^2 - 16.31^2) - (86-30) = 8.3575 mm (coincide con el solver: 8.3575)
+   sensibilidad a 40 grados: d(interior)/d(s) = 12.4 grados por mm de cremallera (a 0 grados: 3.5)
+==============================================================================================================
+2. ERROR DE ACKERMANN y ANGULOS DE DERIVA (slip) con la geometria actual, giro a la derecha

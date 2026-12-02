@@ -1,0 +1,36 @@
+﻿Placa,Pieza,Cantidad,Altura_mm,Huella_mm,Min_estimados_pieza,Min_estimados_placa
+Placa_01_Traccion_trasera,R1-01D_chumacera_Al,1,8.0,56.0x50.0,11.7,45.7
+Placa_01_Traccion_trasera,R1-01I_chumacera_Al,1,8.0,56.0x50.0,11.7,45.7
+Placa_01_Traccion_trasera,R1-04D_placa_motor_Al,1,3.0,53.0x47.2,9.8,45.7
+Placa_01_Traccion_trasera,R1-04I_placa_apoyo_Al,1,3.0,53.0x47.2,10.2,45.7
+Placa_01_Traccion_trasera,R1-03C_collar_tope_eje,1,6.0,12.4x12.4,2.4,45.7
+Placa_02_Direccion_ruedas,R1-06D_mangueta_Al,1,26.0,44.1x31.8,13.7,42.3
+Placa_02_Direccion_ruedas,R1-06I_mangueta_Al,1,26.0,44.1x31.8,13.7,42.3
+Placa_02_Direccion_ruedas,R1-05C_biela_acero,2,3.0,56.4x8.0,2.6,42.3
+Placa_02_Direccion_ruedas,R1-05D_casquillo_pivote_3,2,3.0,8.0x8.0,0.7,42.3
+Placa_02_Direccion_ruedas,R1-05D_casquillo_pivote_4,2,4.0,8.0x8.0,0.9,42.3
+Placa_02_Direccion_ruedas,R1-10E_guia_cremallera_PLA,1,11.0,36.0x10.3,6.4,42.3
+Placa_03_Placas_direccion,R1-07A_placa_dir_inf_Al,1,3.0,180.0x56.0,27.8,43.3
+Placa_03_Placas_direccion,R1-07B_placa_dir_sup_Al,1,3.0,180.0x30.0,15.4,43.3
+Placa_04_Bujes_interiores_traseros,R1-10A_buje_interior_trasero_Al,2,9.4,56.0x56.0,20.4,40.8
+Placa_05_Bujes_interiores_delanteros_y_clips,R1-10C_buje_interior_delantero_PLA,2,9.4,50.0x50.0,18.2,45.1
+Placa_05_Bujes_interiores_delanteros_y_clips,R1-10H_clip_cable_PLA,4,7.0,12.0x8.0,2.2,45.1
+Placa_06_Bujes_exteriores,R1-10B_buje_exterior_trasero_Al,2,10.5,56.0x56.0,14.1,49.0
+Placa_06_Bujes_exteriores,R1-10D_buje_exterior_delantero_PLA,2,10.5,50.0x50.0,10.4,49.0
+Placa_07_Puentes_baterias,R1-10G_puente_baterias_PLA,2,39.6,154.0x10.0,21.9,43.8
+Placa_08_Sensores_radar,R1-10N_soporte_HC-SR04_PLA,1,23.0,47.0x15.0,16.1,42.2
+Placa_08_Sensores_radar,R1-10Q_soporte_VL53_PLA,2,19.2,45.0x9.0,9.8,42.2
+Placa_08_Sensores_radar,R1-10M_soporte_servo_PLA,1,4.0,50.0x23.0,6.5,42.2
+Placa_09_Motor_direccion,R1-07C_soporte_motor_dir_Al,1,34.0,16.2x34.0,20.6,43.1
+Placa_09_Motor_direccion,R1-10F_abrazadera_motor_acero,4,8.0,43.8x14.1,5.6,43.1
+Placa_10_Separadores_largos_25_y_43mm,R1-04S_sep_hex_43,4,43.0,5.5x6.4,7.6,48.4
+Placa_10_Separadores_largos_25_y_43mm,R1-04S_sep_hex_25,4,25.0,5.5x6.4,4.4,48.4
+Placa_11_Separadores_cortos_5_13_14mm,R1-04S_sep_hex_14,6,14.0,5.5x6.4,2.5,23.1
+Placa_11_Separadores_cortos_5_13_14mm,R1-04S_sep_hex_13,2,13.0,5.5x6.4,2.3,23.1
+Placa_11_Separadores_cortos_5_13_14mm,R1-04S_sep_hex_5,4,5.0,5.5x6.4,0.9,23.1
+Imprimir en otra maquina (supera 1 h),R1-08A_bandeja_base_PLA,1,32.0,160.0x233.0,277.0,
+Imprimir en otra maquina (supera 1 h),R1-08B_deck_computo_PLA,1,2.4,120.0x122.0,66.4,
+Ya impresa,R1-03A_engrane_eje_16T,1,13.0,27.0x27.0,real,
+Ya impresa,R1-03B_engrane_motor_16T,1,8.0,27.0x27.0,real,
+Ya impresa,R1-05A_cremallera_m1,1,8.0,76.0x16.2,real,
+Ya impresa,R1-05B_pinon_direccion_16T,1,8.5,17.8x17.8,real,

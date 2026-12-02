@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Carrito")(type "KiCad")(uri "${KIPRJMOD}/Carrito.kicad_sym")(options "")(descr "Simbolos propios del carrito"))
+)

@@ -1,0 +1,4 @@
+STL exportados del CAD rev3 actual (15-nov-2026). Cantidad en el nombre (_xN).
+NO imprimir todavia: R1-08B_deck_computo_PLA (faltan agujeros/separadores de la PCB, hallazgos C1-C2)
+y R1-10Q_soporte_VL53_PLA (inclinacion de 8 grados pendiente, hallazgo C4).
+La bandeja base mide 160 x 233 mm: requiere cama >= 235 mm en un eje.

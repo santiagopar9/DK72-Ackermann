@@ -1,0 +1,61 @@
+==============================================================================================================
+B2. HOLGURAS MINIMAS de las piezas de la direccion a +-35 y +-40 (distancia entre solidos; solo pares que cambiaron respecto a 0 grados, < 2 mm)
+   angulo +40  (interferencias 0). 16 pares en contacto de diseno (distancia 0: pasador-agujero, cara sobre cara) y 116 con holgura > 0.
+      contactos de diseno (d=0): arandela_ARMD|dd_mangueta, arandela_ARMI|di_mangueta, biela_der|cremallera, biela_der|dd_mangueta, biela_der|perno_ARMD, biela_der|perno_RACKD, biela_izq|cremallera, biela_izq|di_mangueta, biela_izq|perno_ARMI, biela_izq|perno_RACKI, dd_mangueta|casquillo_abajo_der, dd_mangueta|casquillo_arriba_der, di_mangueta|casquillo_abajo_izq, di_mangueta|casquillo_arriba_izq, eje_motor_dir|motor_direccion, pinon_dir|soporte_motor_dir
+      holguras < 2 mm (las 16 menores):
+         0.047 mm   cremallera                 pinon_dir
+         0.050 mm   di_mangueta                pivote_perno_izq
+         0.050 mm   dd_mangueta                pivote_perno_der
+         0.090 mm   perno_ARMD                 placa_dir_sup
+         0.100 mm   dd_mangueta                perno_ARMD
+         0.100 mm   di_mangueta                perno_ARMI
+         0.250 mm   prisionero_pinon           soporte_motor_dir
+         0.300 mm   cremallera                 guia_cremallera
+         0.500 mm   cremallera                 soporte_motor_dir
+         0.500 mm   cremallera                 tornillo_motor_dir_-8
+         0.500 mm   dd_mangueta                tuerca_ARMD
+         0.500 mm   di_mangueta                tuerca_ARMI
+         0.500 mm   pinon_dir                  motor_direccion
+         0.536 mm   biela_der                  sep25_1_194
+         0.750 mm   prisionero_pinon           motor_direccion
+         0.916 mm   arandela_RACKD             guia_cremallera
+   angulo -40  (interferencias 0). 16 pares en contacto de diseno (distancia 0: pasador-agujero, cara sobre cara) y 116 con holgura > 0.
+      contactos de diseno (d=0): arandela_ARMD|dd_mangueta, arandela_ARMI|di_mangueta, biela_der|cremallera, biela_der|dd_mangueta, biela_der|perno_ARMD, biela_der|perno_RACKD, biela_izq|cremallera, biela_izq|di_mangueta, biela_izq|perno_ARMI, biela_izq|perno_RACKI, dd_mangueta|casquillo_abajo_der, dd_mangueta|casquillo_arriba_der, di_mangueta|casquillo_abajo_izq, di_mangueta|casquillo_arriba_izq, eje_motor_dir|motor_direccion, pinon_dir|soporte_motor_dir
+      holguras < 2 mm (las 16 menores):
+         0.047 mm   cremallera                 pinon_dir
+         0.050 mm   di_mangueta                pivote_perno_izq
+         0.050 mm   dd_mangueta                pivote_perno_der
+         0.090 mm   perno_ARMI                 placa_dir_sup
+         0.100 mm   dd_mangueta                perno_ARMD
+         0.100 mm   di_mangueta                perno_ARMI
+         0.250 mm   prisionero_pinon           soporte_motor_dir
+         0.300 mm   cremallera                 guia_cremallera
+         0.500 mm   cremallera                 soporte_motor_dir
+         0.500 mm   cremallera                 tornillo_motor_dir_-8
+         0.500 mm   dd_mangueta                tuerca_ARMD
+         0.500 mm   di_mangueta                tuerca_ARMI
+         0.500 mm   pinon_dir                  motor_direccion
+         0.536 mm   biela_izq                  sep25_-1_194
+         0.750 mm   prisionero_pinon           motor_direccion
+         0.916 mm   arandela_RACKI             guia_cremallera
+   angulo +35  (interferencias 0). 16 pares en contacto de diseno (distancia 0: pasador-agujero, cara sobre cara) y 115 con holgura > 0.
+      contactos de diseno (d=0): arandela_ARMD|dd_mangueta, arandela_ARMI|di_mangueta, biela_der|cremallera, biela_der|dd_mangueta, biela_der|perno_ARMD, biela_der|perno_RACKD, biela_izq|cremallera, biela_izq|di_mangueta, biela_izq|perno_ARMI, biela_izq|perno_RACKI, dd_mangueta|casquillo_abajo_der, dd_mangueta|casquillo_arriba_der, di_mangueta|casquillo_abajo_izq, di_mangueta|casquillo_arriba_izq, eje_motor_dir|motor_direccion, pinon_dir|soporte_motor_dir
+      holguras < 2 mm (las 16 menores):
+         0.046 mm   cremallera                 pinon_dir
+         0.050 mm   di_mangueta                pivote_perno_izq
+         0.050 mm   dd_mangueta                pivote_perno_der
+         0.100 mm   dd_mangueta                perno_ARMD
+         0.100 mm   di_mangueta                perno_ARMI
+         0.250 mm   prisionero_pinon           soporte_motor_dir
+         0.300 mm   cremallera                 guia_cremallera
+         0.500 mm   cremallera                 soporte_motor_dir
+         0.500 mm   cremallera                 tornillo_motor_dir_-8
+         0.500 mm   dd_mangueta                tuerca_ARMD
+         0.500 mm   di_mangueta                tuerca_ARMI
+         0.500 mm   pinon_dir                  motor_direccion
+         0.750 mm   prisionero_pinon           motor_direccion
+         1.000 mm   biela_der                  placa_dir_sup
+         1.000 mm   pinon_dir                  tornillo_motor_dir_+8
+         1.000 mm   pinon_dir                  tornillo_motor_dir_-8
+   [t=92s]
+FIN  t=92s

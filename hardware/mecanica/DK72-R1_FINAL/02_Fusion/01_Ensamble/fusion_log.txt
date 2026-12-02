@@ -1,0 +1,61 @@
+Orientacion Y arriba: True | STEP: DK72-R1_ensamble_SW_0.step
+designType -> Parametrico, valor actual: 1
+Workspace activo: FusionSolidEnvironment
+Edit object: DK72-R1
+Ocurrencias importadas: 238
+Rescate: hc06 -> hc06:1 distancia 98.76 mm
+Instancias casadas: 238 de 238
+Sin casar: []
+Liberada pieza 'fija al padre' por defecto: eje_trasero:1
+  origen por arista circular, desviacion 0.000 mm
+Union OK: J_pinon_direccion eje Z signo 1
+Union OK: J_cremallera eje X signo -1
+  origen por arista circular, desviacion 0.001 mm
+Union OK: J_biela_der_cremallera eje Y signo 1
+  origen por arista circular, desviacion 0.001 mm
+Union OK: J_biela_izq_cremallera eje Y signo 1
+  origen por arista circular, desviacion 0.001 mm
+Union OK: J_biela_der_mangueta eje Y signo 1
+  origen por arista circular, desviacion 0.001 mm
+Union OK: J_biela_izq_mangueta eje Y signo 1
+  origen por arista circular, desviacion 0.001 mm
+Union OK: J_pivote_der eje Y signo 1
+  origen por arista circular, desviacion 0.001 mm
+Union OK: J_pivote_izq eje Y signo 1
+  origen por arista circular, desviacion 0.000 mm
+Union OK: J_rueda_del_der eje X signo -1
+  origen por arista circular, desviacion 0.000 mm
+Union OK: J_rueda_del_izq eje X signo -1
+  origen por arista circular, desviacion 0.074 mm
+Union OK: J_eje_trasero eje X signo -1
+  origen por arista circular, desviacion 0.000 mm
+Union OK: J_engrane_motor eje X signo -1
+  origen por arista circular, desviacion 0.000 mm
+Union OK: J_radar eje Y signo 1
+PRE-ENLACE eje trasero pedido 10 deg -> leido 10.00 deg
+PRE-ENLACE eje trasero pedido 30 deg -> leido 30.00 deg
+PRE-ENLACE eje trasero pedido 90 deg -> leido 90.00 deg
+PRE-ENLACE eje trasero pedido 0 deg -> leido 0.00 deg
+Enlace OK: Enlace_piñon_cremallera
+  variante enlace Enlace_engranes_traccion 360.0000 deg invertido -> 90 deg da -90.0
+Enlace OK: Enlace_engranes_traccion (360.0000 deg, invertido) lectura -90.00 deg
+PRUEBA piñon 0 deg -> cremallera -0.000 mm | mangueta der 0.00 deg | mangueta izq 0.00 deg
+PRUEBA piñon 20 deg -> cremallera -2.793 mm | mangueta der 9.45 deg | mangueta izq 10.40 deg
+PRUEBA piñon 45 deg -> cremallera -6.283 mm | mangueta der 20.69 deg | mangueta izq 26.94 deg
+PRUEBA piñon 58 deg -> cremallera -8.098 mm | mangueta der 26.47 deg | mangueta izq 42.54 deg
+PRUEBA piñon 0 deg -> cremallera -0.000 mm | mangueta der 360.00 deg | mangueta izq 360.00 deg
+PRUEBA piñon -45 deg -> cremallera 6.283 mm | mangueta der 333.06 deg | mangueta izq 339.31 deg
+PRUEBA piñon -58 deg -> cremallera 8.098 mm | mangueta der 317.46 deg | mangueta izq 333.53 deg
+PRUEBA piñon 0 deg -> cremallera -0.000 mm | mangueta der 360.00 deg | mangueta izq 360.00 deg
+Enlaces de movimiento en el diseno: 2
+PRUEBA engrane motor pedido 0 deg, leido 0.00 deg -> eje trasero -0.00 deg
+PRUEBA engrane motor pedido 90 deg, leido 90.00 deg -> eje trasero -90.00 deg
+PRUEBA engrane motor pedido 180 deg, leido 180.00 deg -> eje trasero -180.00 deg
+PRUEBA engrane motor pedido 0 deg, leido 0.00 deg -> eje trasero -0.00 deg
+PRUEBA eje trasero pedido 60 deg, leido 60.00 deg -> engrane motor -60.00 deg
+PRUEBA eje trasero pedido 0 deg, leido 0.00 deg -> engrane motor -0.00 deg
+PRUEBA radar 90 deg -> lectura 90.00 deg
+PRUEBA radar -90 deg -> lectura -90.00 deg
+PRUEBA radar 0 deg -> lectura 0.00 deg
+F3D exportado
+FIN

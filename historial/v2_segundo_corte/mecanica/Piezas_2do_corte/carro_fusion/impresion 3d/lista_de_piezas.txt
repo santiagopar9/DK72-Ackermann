@@ -1,0 +1,30 @@
+Archivo                            Orientacion      X mm     Y mm     Z mm  Apoyo mm2  Cant
+A2_Chasis_Q1_Del_Der               tal cual        106.0    166.0      4.0      15289     1
+A2_Chasis_Q2_Del_Izq               tal cual        100.0    166.0      4.0      15038     1
+A2_Chasis_Q3_Tras_Der              tal cual        106.0    150.0      4.0      14893     1
+A2_Chasis_Q4_Tras_Izq              tal cual        100.0    150.0      4.0      14673     1
+B_Soporte_Motor_Direccion          tal cual         40.0     38.5     39.5        992     1
+C2_Soporte_Interior_Der            +90 sobre Y      20.0     17.0      8.0        180     1
+C2_Soporte_Interior_Izq            +90 sobre Y      20.0     17.0      8.0        180     1
+C_Soporte_Varillas_Der             +90 sobre X      20.0     20.0     12.0        264     1
+C_Soporte_Varillas_Izq             +90 sobre X      20.0     20.0     12.0        264     1
+D_Cremallera                       -90 sobre X     158.0     17.0     23.0       1340     1
+E_Pinon                            tal cual         23.6     24.0     12.0        316     1
+F_Biela_Der                        tal cual         32.0     35.9      4.0        415     1
+F_Biela_Izq                        tal cual         32.0     35.9      4.0        415     1
+G_Mangueta_Der                     tal cual         19.0     12.0     12.0        215     1
+G_Mangueta_Izq                     tal cual         19.0     12.0     12.0        215     1
+H_Llanta_Delantera                 tal cual         65.0     65.0     20.0        962     2
+I_Soporte_Rodamiento_Der           +90 sobre Y      33.0     32.0     12.0        560     1
+I_Soporte_Rodamiento_Izq           +90 sobre Y      33.0     32.0     12.0        560     1
+J_Soporte_Motor_Traccion           tal cual         46.0     38.5     39.5       1088     1
+K_Engrane_Eje                      tal cual         26.6     26.6      8.0        420     1
+K_Engrane_Motor                    tal cual         27.0     27.0      8.0        420     1
+L_Llanta_Trasera_Der               tal cual         65.0     65.0     20.0       1086     1
+L_Llanta_Trasera_Izq               tal cual         65.0     65.0     20.0       1086     1
+N_Soporte_AS5600                   tal cual         26.6     22.5     36.3        566     1
+O1_Union_Y                         180 sobre X     192.0     18.0      3.0       3360     1
+O2_Union_X_Del                     180 sobre X      24.0     57.0      3.0       1336     1
+O3_Union_B                         180 sobre X      38.0     41.0      3.0       1526     1
+O4_Union_N                         180 sobre X      28.0     26.0      3.0        696     1
+O5_Union_X_Tras                    180 sobre X      24.0    129.0      3.0       3048     1

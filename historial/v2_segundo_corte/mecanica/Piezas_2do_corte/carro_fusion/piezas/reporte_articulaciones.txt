@@ -1,0 +1,20 @@
+Articulaciones del carro
+Ocurrencias encontradas: 88
+OK    junta giro del piñon de direccion
+OK    junta deslizamiento de la cremallera
+OK    junta giro del pivote Der
+OK    junta pasador-ranura Der
+OK    junta giro de la llanta delantera Der
+OK    junta giro del pivote Izq
+OK    junta pasador-ranura Izq
+OK    junta giro de la llanta delantera Izq
+OK    junta giro del piñon de traccion
+OK    junta giro del eje trasero
+FALLO vinculo de movimiento piñon de direccion <-> cremallera (10.5 mm por radian): TypeError: in method 'MotionLinkInput__set_valueOne', argument 2 of type 'adsk::core::Ptr< adsk::core::ValueInput > const &'
+FALLO vinculo de movimiento piñon de traccion <-> eje trasero (1:1, sentidos opuestos): TypeError: in method 'MotionLinkInput__set_valueOne', argument 2 of type 'adsk::core::Ptr< adsk::core::ValueInput > const &'
+OK    prueba: girar el piñon de direccion
+   piñon 0.5 rad (28.6 grados); cremallera 0.000 mm; rueda Der 0.00 grados; rueda Izq 0.00 grados
+OK    prueba: desplazar la cremallera 7.5 mm
+   cremallera 7.5 mm: rueda Der 0.00 grados; rueda Izq 0.00 grados   (esperado Ackermann: 19.90 y 15.50 grados)
+OK    prueba: girar el piñon de traccion
+   piñon de traccion 90 grados -> eje trasero 0.00 grados

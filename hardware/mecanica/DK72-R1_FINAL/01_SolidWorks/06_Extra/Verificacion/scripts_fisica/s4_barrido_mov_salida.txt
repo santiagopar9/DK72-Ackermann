@@ -1,0 +1,140 @@
+==============================================================================================================
+D. ENGRANE PIÑON/CREMALLERA: barrido FINO de la carrera s (mm, + hacia +X), paso 0.25 mm (el paso del diente es 3.1416 mm)
+   Se mueven solo cremallera y piñon (sin bielas), de -12 a +12 mm, para ver donde deja de engranar bien.
+   s_mm   vol_interseccion_mm3   distancia_min_mm   (dist 0 con vol 0 = contacto de flancos)
+   -12.00         0.0000       0.0471
+   -11.00         0.0000       0.0470
+   -10.00         0.0000       0.0471
+    -9.00         0.0000       0.0470
+    -8.00         0.0000       0.0470
+    -7.00         0.0000       0.0470
+    -6.00         0.0000       0.0471
+    -5.00         0.0000       0.0470
+    -4.00         0.0000       0.0466
+    -3.00         0.0000       0.0471
+    -2.00         0.0000       0.0470
+    -1.00         0.0000       0.0465
+    +0.00         0.0000       0.0470
+    +1.00         0.0000       0.0465
+    +2.00         0.0000       0.0470
+    +3.00         0.0000       0.0471
+    +4.00         0.0000       0.0466
+    +5.00         0.0000       0.0470
+    +6.00         0.0000       0.0471
+    +7.00         0.0000       0.0470
+    +8.00         0.0000       0.0470
+    +9.00         0.0000       0.0470
+   +10.00         0.0000       0.0471
+   +11.00         0.0000       0.0470
+   +12.00         0.0000       0.0471
+   -> maximo volumen de interferencia en todo el barrido: 0.0000 mm3 ; distancia minima piñon-cremallera en |s|<=7.7 mm: 0.0463 mm ; maxima: 0.0473
+   [t=56s]
+==============================================================================================================
+E. ENGRANES DE TRACCION 16T m1.5: barrido de fase. Engrane del eje gira +theta y el del motor -theta (relacion 1:1, sentidos opuestos), theta 0..22.5 (un paso)
+   distancia entre centros (CAD) = 24.000 mm ; diametro primitivo = 24.0 mm (16T x m1.5) -> OK (c = d_p)
+   theta  vol(eje-motor)  dist(eje-motor)
+    0.00      0.0000      0.0953
+    3.75      0.0000      0.0953
+    7.50      0.0000      0.0945
+   11.25      0.0000      0.0953
+   15.00      0.0000      0.0953
+   18.75      0.0000      0.0945
+   22.50      0.0000      0.0953
+   -> maximo volumen = 0.0000 mm3 ; separacion minima entre flancos (sin contacto) = 0.0945 mm
+   (control) si ambos giraran en el MISMO sentido el volumen seria 28.79 mm3 -> confirma que el modelo solo engrana con sentidos opuestos
+   [t=113s]
+==============================================================================================================
+C. BARRIDO DEL RADAR (SG90) -90..+90 paso 15, direccion a 0 y a +-40
+   direccion  +0 radar  -90: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=114s]
+   direccion  +0 radar  -75: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=114s]
+   direccion  +0 radar  -60: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=114s]
+   direccion  +0 radar  -45: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=115s]
+   direccion  +0 radar  -30: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=115s]
+   direccion  +0 radar  -15: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=115s]
+   direccion  +0 radar  +15: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=115s]
+   direccion  +0 radar  +30: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=116s]
+   direccion  +0 radar  +45: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=116s]
+   direccion  +0 radar  +60: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=116s]
+   direccion  +0 radar  +75: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=116s]
+   direccion  +0 radar  +90: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=117s]
+   direccion +40 radar  -90: cambiaron  41 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=120s]
+   direccion +40 radar   +0: cambiaron  36 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=126s]
+   direccion +40 radar  +90: cambiaron  41 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=130s]
+   direccion -40 radar  -90: cambiaron  41 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=133s]
+   direccion -40 radar   +0: cambiaron  36 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=136s]
+   direccion -40 radar  +90: cambiaron  41 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=140s]
+   holguras minimas con radar +90 (< 3 mm): rad_bocina-servo_radar 0.05, rad_soporte-servo_radar 1.02, rad_tornillo_bocina_+1-servo_radar 2.66, rad_tornillo_bocina_-1-servo_radar 2.66
+   holguras minimas con radar -90 (< 3 mm): rad_bocina-servo_radar 0.05, rad_soporte-servo_radar 1.02, rad_tornillo_bocina_+1-servo_radar 2.66, rad_tornillo_bocina_-1-servo_radar 2.66
+(El bloque F de esta corrida se descarto: dejaba fijo el engrane del motor mientras giraba el del eje => falso positivo. El bloque F correcto esta en s4_barrido_giro_salida.txt)
+FINO de la carrera s (mm, + hacia +X), paso 0.25 mm (el paso del diente es 3.1416 mm)
+   Se mueven solo cremallera y piñon (sin bielas), de -12 a +12 mm, para ver donde deja de engranar bien.
+   s_mm   vol_interseccion_mm3   distancia_min_mm   (dist 0 con vol 0 = contacto de flancos)
+   -12.00         0.0000       0.0471
+   -11.00         0.0000       0.0470
+   -10.00         0.0000       0.0471
+    -9.00         0.0000       0.0470
+    -8.00         0.0000       0.0470
+    -7.00         0.0000       0.0470
+    -6.00         0.0000       0.0471
+    -5.00         0.0000       0.0470
+    -4.00         0.0000       0.0466
+    -3.00         0.0000       0.0471
+    -2.00         0.0000       0.0470
+    -1.00         0.0000       0.0465
+    +0.00         0.0000       0.0470
+    +1.00         0.0000       0.0465
+    +2.00         0.0000       0.0470
+    +3.00         0.0000       0.0471
+    +4.00         0.0000       0.0466
+    +5.00         0.0000       0.0470
+    +6.00         0.0000       0.0471
+    +7.00         0.0000       0.0470
+    +8.00         0.0000       0.0470
+    +9.00         0.0000       0.0470
+   +10.00         0.0000       0.0471
+   +11.00         0.0000       0.0470
+   +12.00         0.0000       0.0471
+   -> maximo volumen de interferencia en todo el barrido: 0.0000 mm3 ; distancia minima piñon-cremallera en |s|<=7.7 mm: 0.0463 mm ; maxima: 0.0473
+   [t=56s]
+==============================================================================================================
+E. ENGRANES DE TRACCION 16T m1.5: barrido de fase. Engrane del eje gira +theta y el del motor -theta (relacion 1:1, sentidos opuestos), theta 0..22.5 (un paso)
+   distancia entre centros (CAD) = 24.000 mm ; diametro primitivo = 24.0 mm (16T x m1.5) -> OK (c = d_p)
+   theta  vol(eje-motor)  dist(eje-motor)
+    0.00      0.0000      0.0953
+    3.75      0.0000      0.0953
+    7.50      0.0000      0.0945
+   11.25      0.0000      0.0953
+   15.00      0.0000      0.0953
+   18.75      0.0000      0.0945
+   22.50      0.0000      0.0953
+   -> maximo volumen = 0.0000 mm3 ; separacion minima entre flancos (sin contacto) = 0.0945 mm
+   (control) si ambos giraran en el MISMO sentido el volumen seria 28.79 mm3 -> confirma que el modelo solo engrana con sentidos opuestos
+   [t=113s]
+==============================================================================================================
+C. BARRIDO DEL RADAR (SG90) -90..+90 paso 15, direccion a 0 y a +-40
+   direccion  +0 radar  -90: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=114s]
+   direccion  +0 radar  -75: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=114s]
+   direccion  +0 radar  -60: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=114s]
+   direccion  +0 radar  -45: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=115s]
+   direccion  +0 radar  -30: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=115s]
+   direccion  +0 radar  -15: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=115s]
+   direccion  +0 radar  +15: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=115s]
+   direccion  +0 radar  +30: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=116s]
+   direccion  +0 radar  +45: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=116s]
+   direccion  +0 radar  +60: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=116s]
+   direccion  +0 radar  +75: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=116s]
+   direccion  +0 radar  +90: cambiaron   5 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=117s]
+   direccion +40 radar  -90: cambiaron  41 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=120s]
+   direccion +40 radar   +0: cambiaron  36 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=126s]
+   direccion +40 radar  +90: cambiaron  41 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=130s]
+   direccion -40 radar  -90: cambiaron  41 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=133s]
+   direccion -40 radar   +0: cambiaron  36 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=136s]
+   direccion -40 radar  +90: cambiaron  41 | FIJAS movidas: ninguna | interferencias nuevas: 0  [t=140s]
+   holguras minimas con radar +90 (< 3 mm): rad_bocina-servo_radar 0.05, rad_soporte-servo_radar 1.02, rad_tornillo_bocina_+1-servo_radar 2.66, rad_tornillo_bocina_-1-servo_radar 2.66
+   holguras minimas con radar -90 (< 3 mm): rad_bocina-servo_radar 0.05, rad_soporte-servo_radar 1.02, rad_tornillo_bocina_+1-servo_radar 2.66, rad_tornillo_bocina_-1-servo_radar 2.66
+==============================================================================================================
+F. GIRO PROPIO del tren trasero: eje + engrane + bujes + ruedas + tornillos giran juntos 0..360 paso 15 contra el resto (fijo)
+   giran (19): buje_ext_tras_der, buje_ext_tras_izq, buje_int_tras_der, buje_int_tras_izq, eje_trasero, engrane_eje, llanta_tras_der, llanta_tras_izq, prisionero_buje_tras_der, prisionero_buje_tras_izq, prisionero_engrane_eje, rueda_tras_der, rueda_tras_izq, tornillo_buje_tras_der_0, tornillo_buje_tras_der_1, tornillo_buje_tras_der_2, tornillo_buje_tras_izq_0, tornillo_buje_tras_izq_1, tornillo_buje_tras_izq_2
+      engrane_eje                  x engrane_motor                fases con contacto 16/24 ; vol max 27.170 mm3 (theta=240)
+   [t=205s]
+FIN  t=205s

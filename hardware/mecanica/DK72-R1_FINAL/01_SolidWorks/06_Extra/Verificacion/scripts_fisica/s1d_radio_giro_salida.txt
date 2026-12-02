@@ -1,0 +1,2 @@
+interior 35: centro de giro (378.5, 0) [peor deriva 1.04 grados] ; radio del centro del eje trasero = 378.5 ; radio exterior barrido = 535.5 (di_mangueta) ; interior = 261.5 (eje_trasero) ; pasillo = 274.0 mm ; diametro de giro (calle a calle) = 1071 mm
+interior 40: centro de giro (338.5, 0) [peor deriva 2.04 grados] ; radio del centro del eje trasero = 338.5 ; radio exterior barrido = 499.0 (di_mangueta) ; interior = 221.5 (eje_trasero) ; pasillo = 277.5 mm ; diametro de giro (calle a calle) = 998 mm

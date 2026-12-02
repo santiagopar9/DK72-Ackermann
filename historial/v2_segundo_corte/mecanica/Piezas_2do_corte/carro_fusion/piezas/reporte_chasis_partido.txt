@@ -1,0 +1,8 @@
+Chasis partido en 4 cuadrantes
+Agujeros: 24 | demasiado cerca de una costura o cola de milano: 0 []
+A2_Chasis_Q1_Del_Der: 61314.64 mm3 (esperado 61314.64) OK | X -6.0..100.0, Y -6.0..160.0
+A2_Chasis_Q2_Del_Izq: 60309.64 mm3 (esperado 60309.64) OK | X -100.0..0.0, Y -6.0..160.0
+A2_Chasis_Q3_Tras_Der: 59761.98 mm3 (esperado 59761.98) OK | X -6.0..100.0, Y -150.0..0.0
+A2_Chasis_Q4_Tras_Izq: 58885.66 mm3 (esperado 58885.66) OK | X -100.0..0.0, Y -150.0..0.0
+Interferencias entre cuadrantes: 0 (esperado 0)
+Volumen total de los 4 cuadrantes: 240271.92 mm3

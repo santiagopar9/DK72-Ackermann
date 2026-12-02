@@ -1,0 +1,9 @@
+Archivo                            Orientacion      X mm     Y mm     Z mm  Apoyo mm2  Cant
+AS5600_Chip                        tal cual          4.9      3.9      1.7         19     1
+AS5600_PCB                         tal cual         23.0     23.0      1.6        497     1
+Eje_Motor_Direccion_JGA25          +90 sobre Y       9.5      4.0      3.5         25     1
+Eje_Motor_Traccion_JGA25           -90 sobre Y       9.5      4.0      3.5         25     1
+Iman_D6x2_5                        tal cual          6.0      6.0      2.5         28     1
+M_Eje_Trasero                      +90 sobre Y     249.1      4.0      3.5        659     1
+Motor_Direccion_JGA25              tal cual         25.0     25.0     63.5        154     1
+Motor_Traccion_JGA25               tal cual         25.0     25.0     63.5        154     1

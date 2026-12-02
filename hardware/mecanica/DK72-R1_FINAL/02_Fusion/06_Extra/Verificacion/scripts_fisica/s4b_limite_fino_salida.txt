@@ -1,0 +1,3 @@
+punto muerto del lazo: s = 7.6867 mm, interior = 44.786 grados (se busca el primer contacto del CAD en 40 .. 44.74)
+primer contacto (cabeza perno brazo der vs placa superior): interior = 40.282 grados, carrera = 7.5958 mm (piñon 54.40 grados), vol = 0.0005 mm3
+primer contacto (biela der vs separador 25): interior = 42.592 grados, carrera = 7.6650 mm (piñon 54.90 grados), vol = 0.0005 mm3

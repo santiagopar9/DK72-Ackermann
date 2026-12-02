@@ -1,0 +1,27 @@
+CARRO ACKERMANN - ARCHIVOS PARA IMPRIMIR (STL, milimetros)
+
+Cada STL ya esta acostado sobre su cara plana mas grande y con Z = 0 en la cama. La orientacion la escogio un script
+(mayor superficie de apoyo): revisenla en el laminador, sobre todo B, J y N, que tienen abrazaderas y altura.
+La lista completa con medidas y cantidades esta en lista_de_piezas.txt.
+
+CANTIDADES (cada archivo = 1 pieza salvo que se indique)
+  A2_Chasis_Q1..Q4   4 cuadrantes del chasis (cada uno mide max. 106 x 166 mm; el chasis completo es 200 x 310 mm)
+  B_Soporte_Motor_Direccion, D_Cremallera, E_Pinon, J_Soporte_Motor_Traccion, N_Soporte_AS5600: 1 de cada una
+  C_Soporte_Varillas (Izq, Der), C2_Soporte_Interior (Izq, Der), F_Biela (Izq, Der), G_Mangueta (Izq, Der),
+  I_Soporte_Rodamiento (Izq, Der), K_Engrane_Eje, K_Engrane_Motor, L_Llanta_Trasera (Izq, Der): 1 de cada archivo
+  H_Llanta_Delantera: IMPRIMIR 2 (ruedas delanteras)
+
+NO SE IMPRIME (se compra): varilla de acero D6 (4 x 45 mm), eje trasero D4 en D (249 mm), motores JGA25-370,
+rodamientos 624ZZ, tornilleria M3/M4, modulo AS5600 e iman 6 x 2.5 mm.
+
+MATERIAL / AJUSTES (recomendacion, sin probar en la impresora real)
+  PLA o PETG. Capa 0.2 mm, 4 perimetros (3 en piezas finas), relleno 30-40 %. Engranes (E, K, D) con relleno 50 %.
+  Sin soportes en la mayoria; B, J y N pueden necesitar soportes bajo las abrazaderas.
+  Llantas: se pueden imprimir en TPU si se tiene, si no PLA.
+
+CHASIS PARTIDO: 4 cuadrantes con colas de milano (cuello 8, cabeza 12, largo 6 mm, holgura 0.25 mm). Se encajan
+deslizando y se pegan con cianoacrilato o epoxi. Las piezas B y N y los motores atraviesan las costuras y las
+atornillan en el chasis ya armado. Armar el chasis ANTES de montar nada encima.
+
+TOLERANCIAS DISEÑADAS: ajuste a presion 0.075, deslizante 0.25, alojamientos de rodamiento 0.175, M3 pasante 3.2,
+rosca directa M3 2.85. Si la impresora sale muy justa o muy floja, avisar para compensar.

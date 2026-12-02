@@ -1,0 +1,459 @@
+<title>Pipeline FPGA — Tang Nano 9K</title>
+<style>
+  :root {
+    --bg: #f5f7f9;
+    --surface: #ffffff;
+    --surface-2: #eceff3;
+    --ink: #111820;
+    --muted: #566270;
+    --line: #d7dde4;
+    --accent: #0a7ea4;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(10,126,164,0.10);
+    --amber: #b45309;
+    --amber-soft: rgba(180,83,9,0.10);
+    --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0c1015;
+      --surface: #141a21;
+      --surface-2: #1b232c;
+      --ink: #e7edf3;
+      --muted: #93a1b0;
+      --line: #29323d;
+      --accent: #2fb6d8;
+      --accent-ink: #08232c;
+      --accent-soft: rgba(47,182,216,0.14);
+      --amber: #e0a34a;
+      --amber-soft: rgba(224,163,74,0.14);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c1015;
+    --surface: #141a21;
+    --surface-2: #1b232c;
+    --ink: #e7edf3;
+    --muted: #93a1b0;
+    --line: #29323d;
+    --accent: #2fb6d8;
+    --accent-ink: #08232c;
+    --accent-soft: rgba(47,182,216,0.14);
+    --amber: #e0a34a;
+    --amber-soft: rgba(224,163,74,0.14);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2rem) 4rem; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.75rem;
+    font-weight: 600;
+  }
+
+  /* ---- Header ---- */
+  header { border-bottom: 1px solid var(--line); padding-bottom: 2rem; margin-bottom: 2.5rem; }
+  h1 {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: clamp(1.65rem, 4.5vw, 2.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.6rem;
+    text-wrap: balance;
+  }
+  h1 .hl { color: var(--accent); }
+  .lede { font-size: clamp(1rem, 2vw, 1.12rem); color: var(--muted); max-width: 60ch; margin: 0 0 1.4rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.28rem 0.7rem;
+    white-space: nowrap;
+  }
+  .chip b { color: var(--accent); font-weight: 600; }
+
+  /* ---- Sections ---- */
+  section { margin-top: 3.25rem; }
+  h2 {
+    font-size: clamp(1.2rem, 2.6vw, 1.5rem);
+    font-weight: 700;
+    margin: 0.15rem 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .sec-intro { color: var(--muted); max-width: 66ch; margin: 0 0 1.6rem; }
+
+  figure { margin: 0; }
+  .diagram {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.4rem 1rem 0.8rem;
+    overflow-x: auto;
+  }
+  .diagram svg { display: block; width: 100%; min-width: 720px; height: auto; }
+  figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.9rem; text-align: center; }
+
+  /* ---- Stage cards ---- */
+  .stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
+  .stage {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1.25rem 1.3rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .stage-head { display: flex; align-items: center; gap: 0.7rem; }
+  .badge {
+    flex: none;
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: grid; place-items: center;
+  }
+  .stage-head h3 { margin: 0; font-size: 1.05rem; }
+  .tool {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.18rem 0.55rem;
+    border-radius: 6px;
+    align-self: flex-start;
+    font-weight: 600;
+  }
+  .io {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: var(--mono); font-size: 0.78rem; color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .io code { color: var(--ink); background: var(--surface-2); padding: 0.1rem 0.4rem; border-radius: 5px; }
+  .io .arw { color: var(--accent); font-weight: 700; }
+  .stage p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+
+  pre {
+    margin: 0;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.8rem 0.95rem;
+    overflow-x: auto;
+  }
+  pre code { font-family: var(--mono); font-size: 0.82rem; color: var(--ink); line-height: 1.55; white-space: pre; }
+  .cmt { color: var(--muted); }
+  .tok { color: var(--accent); }
+
+  /* ---- Tables ---- */
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: var(--surface-2); font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  tbody tr:last-child td { border-bottom: none; }
+  td code, th code { font-family: var(--mono); font-size: 0.82rem; color: var(--accent); }
+  .target { font-family: var(--mono); color: var(--accent); font-weight: 600; }
+
+  /* ---- Callout ---- */
+  .callout {
+    display: flex; gap: 0.9rem;
+    background: var(--amber-soft);
+    border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent);
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem;
+  }
+  .callout .mark { flex: none; font-family: var(--mono); font-weight: 700; color: var(--amber); font-size: 1.1rem; line-height: 1.4; }
+  .callout h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+  .callout p { margin: 0 0 0.5rem; font-size: 0.92rem; color: var(--muted); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout b { color: var(--ink); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; align-items: start; }
+
+  /* ---- File tree ---- */
+  .tree {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.1rem 1.3rem;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    line-height: 1.75;
+    overflow-x: auto;
+  }
+  .tree .d { color: var(--accent); font-weight: 600; }
+  .tree .c { color: var(--muted); }
+
+  footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem; font-family: var(--mono); }
+
+  @media (max-width: 520px) {
+    .chip { font-size: 0.68rem; }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Flujo de trabajo · FPGA</p>
+    <h1>Pipeline de programación<br><span class="hl">Tang Nano 9K</span></h1>
+    <p class="lede">Del código HDL al silicio en cuatro etapas, con una cadena de herramientas <b>100&nbsp;% libre</b> (OSS&nbsp;CAD&nbsp;Suite). Ningún IDE propietario en el camino.</p>
+    <div class="chips">
+      <span class="chip">Gowin <b>GW1N-9C</b></span>
+      <span class="chip"><b>GW1NR-LV9QN88PC6/I5</b></span>
+      <span class="chip">Reloj <b>27 MHz</b></span>
+      <span class="chip">Yosys · nextpnr · Apicula</span>
+    </div>
+  </header>
+
+  <!-- ===================== DIAGRAMA ===================== -->
+  <section id="flujo" style="margin-top:0.5rem;">
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 1080 250" role="img" aria-label="El código Verilog y el archivo de restricciones entran a la síntesis con yosys, que produce una netlist JSON; nextpnr la ubica y rutea en la matriz real; gowin_pack la empaqueta en un bitstream .fs; openFPGALoader lo carga a la FPGA.">
+          <defs>
+            <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+            </marker>
+          </defs>
+
+          <!-- flow arrows -->
+          <g stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arw)">
+            <line x1="86"  y1="118" x2="150" y2="118"/>
+            <line x1="296" y1="118" x2="360" y2="118"/>
+            <line x1="506" y1="118" x2="570" y2="118"/>
+            <line x1="716" y1="118" x2="780" y2="118"/>
+            <line x1="926" y1="118" x2="988" y2="118"/>
+          </g>
+
+          <!-- arrow labels (flowing artifact) -->
+          <g fill="var(--muted)" font-family="var(--mono)" font-size="10.5" text-anchor="middle">
+            <text x="118" y="104">.v · .cst</text>
+            <text x="328" y="104">.json</text>
+            <text x="538" y="104">_pnr.json</text>
+            <text x="748" y="104">.fs</text>
+            <text x="957" y="104">carga</text>
+          </g>
+
+          <!-- source doc glyph -->
+          <g>
+            <path d="M22,84 h40 l16,16 v52 h-56 z" fill="var(--surface-2)" stroke="var(--muted)" stroke-width="1.5"/>
+            <path d="M62,84 v16 h16" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+            <text x="50" y="128" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="700" fill="var(--ink)">RTL</text>
+            <text x="50" y="190" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--muted)">código +</text>
+            <text x="50" y="203" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--muted)">pines</text>
+          </g>
+
+          <!-- stage boxes -->
+          <!-- box 1 -->
+          <g>
+            <rect x="154" y="70" width="142" height="96" rx="9" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+            <rect x="168" y="82" width="24" height="24" rx="6" fill="var(--accent)"/>
+            <text x="180" y="99" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="var(--accent-ink)">1</text>
+            <text x="168" y="132" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Síntesis</text>
+            <text x="168" y="152" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent)">yosys</text>
+          </g>
+          <!-- box 2 -->
+          <g>
+            <rect x="364" y="70" width="142" height="96" rx="9" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+            <rect x="378" y="82" width="24" height="24" rx="6" fill="var(--accent)"/>
+            <text x="390" y="99" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="var(--accent-ink)">2</text>
+            <text x="378" y="132" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Place &amp; Route</text>
+            <text x="378" y="152" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent)">nextpnr</text>
+          </g>
+          <!-- box 3 -->
+          <g>
+            <rect x="574" y="70" width="142" height="96" rx="9" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+            <rect x="588" y="82" width="24" height="24" rx="6" fill="var(--accent)"/>
+            <text x="600" y="99" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="var(--accent-ink)">3</text>
+            <text x="588" y="132" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Bitstream</text>
+            <text x="588" y="152" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--accent)">gowin_pack</text>
+          </g>
+          <!-- box 4 -->
+          <g>
+            <rect x="784" y="70" width="142" height="96" rx="9" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+            <rect x="798" y="82" width="24" height="24" rx="6" fill="var(--accent)"/>
+            <text x="810" y="99" text-anchor="middle" font-family="var(--mono)" font-size="12" font-weight="700" fill="var(--accent-ink)">4</text>
+            <text x="798" y="132" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Programación</text>
+            <text x="798" y="152" font-family="var(--mono)" font-size="9.5" font-weight="600" fill="var(--accent)">openFPGALoader</text>
+          </g>
+
+          <!-- FPGA chip glyph -->
+          <g>
+            <rect x="994" y="90" width="56" height="56" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+            <g stroke="var(--accent)" stroke-width="2">
+              <line x1="1006" y1="90" x2="1006" y2="82"/><line x1="1022" y1="90" x2="1022" y2="82"/><line x1="1038" y1="90" x2="1038" y2="82"/>
+              <line x1="1006" y1="146" x2="1006" y2="154"/><line x1="1022" y1="146" x2="1022" y2="154"/><line x1="1038" y1="146" x2="1038" y2="154"/>
+              <line x1="994" y1="104" x2="986" y2="104"/><line x1="994" y1="118" x2="986" y2="118"/><line x1="994" y1="132" x2="986" y2="132"/>
+              <line x1="1050" y1="104" x2="1058" y2="104"/><line x1="1050" y1="118" x2="1058" y2="118"/><line x1="1050" y1="132" x2="1058" y2="132"/>
+            </g>
+            <text x="1022" y="122" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="700" fill="var(--accent)">FPGA</text>
+            <text x="1022" y="190" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--muted)">GW1N-9C</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>Cada etapa consume el archivo de la anterior. El <code>.cst</code> (restricciones de pines) entra en la etapa 2, donde las señales se anclan a pines físicos reales.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ===================== ETAPAS ===================== -->
+  <section id="etapas">
+    <p class="eyebrow">Detalle</p>
+    <h2>Las cuatro etapas, con sus comandos</h2>
+    <p class="sec-intro">Estos son los comandos reales que se ejecutan bajo el capó. El script <code>build.ps1</code> (más abajo) los encadena, pero conviene conocerlos para depurar cuando algo falla.</p>
+
+    <div class="stages">
+      <article class="stage">
+        <div class="stage-head"><span class="badge">1</span><h3>Síntesis</h3></div>
+        <span class="tool">yosys · synth_gowin</span>
+        <div class="io"><code>.v</code> <span class="arw">→</span> <code>top.json</code></div>
+        <p>Traduce el Verilog a una <b>netlist</b> de compuertas y primitivas específicas de Gowin (LUTs, flip-flops, DSP). Aquí se detectan errores de RTL y latches accidentales.</p>
+        <pre><code><span class="tok">yosys</span> -p "read_verilog src/*.v;
+      synth_gowin -top top -json build/top.json"</code></pre>
+      </article>
+
+      <article class="stage">
+        <div class="stage-head"><span class="badge">2</span><h3>Place &amp; Route</h3></div>
+        <span class="tool">nextpnr-himbaechel · apicula</span>
+        <div class="io"><code>top.json</code> + <code>.cst</code> <span class="arw">→</span> <code>top_pnr.json</code></div>
+        <p>Ubica cada primitiva en una celda física de la matriz y rutea las conexiones. El <b>.cst</b> fija qué pin del encapsulado va a cada puerto del <code>top</code>.</p>
+        <pre><code><span class="tok">nextpnr-himbaechel</span> --json build/top.json \
+  --write build/top_pnr.json \
+  --device GW1NR-LV9QN88PC6/I5 \
+  --vopt family=GW1N-9C \
+  --vopt cst=tangnano9k.cst</code></pre>
+      </article>
+
+      <article class="stage">
+        <div class="stage-head"><span class="badge">3</span><h3>Bitstream</h3></div>
+        <span class="tool">gowin_pack</span>
+        <div class="io"><code>top_pnr.json</code> <span class="arw">→</span> <code>top.fs</code></div>
+        <p>Empaqueta el diseño ubicado y ruteado en el <b>bitstream</b> — el patrón binario que configura la matriz de la FPGA. Es el archivo que finalmente se carga.</p>
+        <pre><code><span class="tok">gowin_pack</span> -d GW1N-9C \
+  -o build/top.fs build/top_pnr.json</code></pre>
+      </article>
+
+      <article class="stage">
+        <div class="stage-head"><span class="badge">4</span><h3>Programación</h3></div>
+        <span class="tool">openFPGALoader</span>
+        <div class="io"><code>top.fs</code> <span class="arw">→</span> FPGA</div>
+        <p>Envía el bitstream por JTAG. A <b>SRAM</b> es instantáneo pero volátil (se borra al apagar); a <b>flash</b> queda grabado y arranca solo al energizar.</p>
+        <pre><code><span class="cmt"># SRAM (volátil)</span>
+<span class="tok">openFPGALoader</span> -b tangnano9k build/top.fs
+<span class="cmt"># flash (persistente)</span>
+<span class="tok">openFPGALoader</span> -b tangnano9k -f build/top.fs</code></pre>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== BUILD.PS1 ===================== -->
+  <section id="script">
+    <p class="eyebrow">Automatización</p>
+    <h2>Un solo comando: <code>build.ps1</code></h2>
+    <p class="sec-intro">Un script envoltorio orquesta las cuatro etapas y carga el entorno de OSS CAD Suite. Recibe un objetivo como argumento.</p>
+
+    <div class="grid-2">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Objetivo</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><span class="target">build</span></td><td>Síntesis → P&amp;R → bitstream (no programa)</td></tr>
+            <tr><td><span class="target">prog</span></td><td>build + carga a <b>SRAM</b> (volátil)</td></tr>
+            <tr><td><span class="target">flash</span></td><td>build + graba en <b>flash</b> (persistente)</td></tr>
+            <tr><td><span class="target">clean</span></td><td>Borra la carpeta <code>build/</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <pre><code><span class="cmt"># uso típico durante el desarrollo</span>
+.\build.ps1            <span class="cmt"># solo compila</span>
+.\build.ps1 prog       <span class="cmt"># compila y prueba en SRAM</span>
+.\build.ps1 flash      <span class="cmt"># deja el diseño fijo</span>
+.\build.ps1 clean      <span class="cmt"># limpia generados</span></code></pre>
+    </div>
+  </section>
+
+  <!-- ===================== SETUP ===================== -->
+  <section id="setup">
+    <p class="eyebrow">Preparación · única vez</p>
+    <h2>Antes de la primera carga (Windows)</h2>
+    <p class="sec-intro">La placa usa un puente FTDI FT2232 de doble canal. Dos ajustes de sistema evitan los tropiezos más comunes al empezar.</p>
+
+    <div class="grid-2">
+      <div class="callout">
+        <span class="mark">▚</span>
+        <div>
+          <h3>Driver WinUSB con Zadig</h3>
+          <p>openFPGALoader no ve la placa hasta instalar <b>WinUSB</b> en el <b>Interface&nbsp;0</b> (“USB Serial Converter A”, canal JTAG) con Zadig.</p>
+          <p>El <b>Interface 1</b> es el UART (puerto COM) — <b>no lo toques</b>.</p>
+          <p>Si cambias el cable a otro puerto USB, Windows revierte el driver a FTDIBUS: <b>repite Zadig</b> en el puerto nuevo.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="mark">▚</span>
+        <div>
+          <h3>Usa PowerShell 7 (pwsh)</h3>
+          <p>Windows PowerShell 5.1 puede bloquear el script por política <code>AllSigned</code> (impuesta por GPO y no sobreescribible con <code>-ExecutionPolicy Bypass</code>).</p>
+          <p><b>PowerShell 7</b> (<code>pwsh</code>) lee otra rama del registro sin esa restricción y ejecuta el flujo sin problema.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GOTCHAS ===================== -->
+  <section id="trampas">
+    <p class="eyebrow">Depuración</p>
+    <h2>Trampas frecuentes</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead>
+        <tbody>
+          <tr><td>“No encuentra la placa” al programar</td><td>El canal JTAG tiene el driver FTDIBUS, no WinUSB</td><td>Zadig → WinUSB en Interface 0</td></tr>
+          <tr><td>Dejó de detectarla tras mover el cable</td><td>Windows revirtió el driver al cambiar de puerto</td><td>Repetir Zadig en el puerto nuevo</td></tr>
+          <tr><td>El <code>.ps1</code> no ejecuta</td><td>Política <code>AllSigned</code> en PowerShell 5.1</td><td>Ejecutar con <code>pwsh</code> (PowerShell 7)</td></tr>
+          <tr><td>Un pin no responde / “todo encendido”</td><td>Ese pin no es GPIO del header (68–75 = HDMI)</td><td>Usar pines del header confirmados</td></tr>
+          <tr><td>Los nombres de pin no cuadran</td><td>El MD de pinout que trae la carpeta es incorrecto</td><td>Usar los números del encapsulado (serigrafía)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== ANATOMÍA ===================== -->
+  <section id="anatomia">
+    <p class="eyebrow">Estructura</p>
+    <h2>Anatomía del proyecto</h2>
+    <p class="sec-intro">El mínimo para compilar: los módulos Verilog, el archivo de restricciones y el script. Todo lo generado vive en <code>build/</code> y es descartable.</p>
+    <div class="tree">
+<span class="d">proyecto/</span>
+├─ <span class="d">src/</span>            <span class="c"># módulos Verilog — top.v es la cima de la jerarquía</span>
+│  ├─ top.v
+│  └─ ...
+├─ tangnano9k.cst  <span class="c"># restricciones: señal ↔ pin, IO_TYPE, pull-ups</span>
+├─ build.ps1       <span class="c"># orquesta las 4 etapas</span>
+└─ <span class="d">build/</span>          <span class="c"># generado: top.json → top_pnr.json → top.fs</span>
+    </div>
+  </section>
+
+  <footer>
+    Toolchain libre: Yosys · nextpnr-himbaechel + Apicula · gowin_pack · openFPGALoader (OSS CAD Suite) · Sipeed Tang Nano 9K
+  </footer>
+</div>

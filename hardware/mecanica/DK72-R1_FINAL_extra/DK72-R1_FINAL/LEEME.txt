@@ -1,0 +1,22 @@
+DK72-R1  -  CARRO ACKERMANN + FPGA TANG NANO 9K   |   VERSION FINAL (rev3b)
+Estudiante: santiagopar9  |  Ing. Mecatronica, UMNG   |   Unidades: mm   |   Origen: centro del eje trasero proyectado al piso
+
+UBICACION DE LOS ARCHIVOS COMPLETOS
+  La carpeta completa (ensamble, 73 piezas STEP, 32 vistas, planos, informes y codigo) esta en el PC:
+  C:\Users\Santiago\Downloads\carro-ackermann\Tercer_Corte\DK72-R1_FINAL\
+  En esta carpeta de Drive va el resumen liviano; los archivos pesados (STEP, PDF, PNG) hay que subirlos desde el PC.
+
+CONTENIDO DE LA CARPETA EN EL PC
+  01_SolidWorks/   ensamble completo (STEP), piezas STEP, vistas, planos (por pieza y por ensamble), tablas
+  02_Fusion/       lo mismo para Autodesk Fusion + script que crea las UNIONES para mover pinon / cremallera / direccion / traccion / radar
+  03_Fuente_parametrica/   codigo Python (CadQuery) que genera TODO desde un solo archivo de parametros: r1_params.py
+  04_Verificacion/ informes de fisica y de materiales/logica, scripts de calculo
+
+SINCRONIA SOLIDWORKS - FUSION
+  Los dos modelos salen del MISMO archivo de parametros (r1_params.py). Si cambias una medida:
+    1) edita r1_params.py   2) python3 generar_todo.py   3) copia los STEP nuevos a 01_SolidWorks y 02_Fusion
+    4) python3 verificar_sincronia.py <step_SW> <step_Fusion>   -> debe imprimir SINCRONIA: OK
+  Un cambio hecho a mano dentro de SolidWorks o de Fusion NO viaja solo: hay que pasarlo a r1_params.py y regenerar.
+
+EJES: carro +X derecha, +Y frente, +Z arriba (usado en Fusion). SolidWorks: Y arriba, (x,y,z)carro -> (-x, z, y).
+ROTULOS: [RV] requisito verificado | [I] interpretacion | [S] supuesto | [D] dato desconocido (por medir).

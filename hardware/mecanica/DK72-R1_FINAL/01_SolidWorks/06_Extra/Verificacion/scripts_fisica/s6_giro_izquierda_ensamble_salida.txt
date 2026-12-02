@@ -1,0 +1,10 @@
+ensamble_r1.colocaciones(-5): piezas que cambian respecto a 0 grados = 0  (cremallera dx = -0.000)
+ensamble_r1.colocaciones(-20): piezas que cambian respecto a 0 grados = 0  (cremallera dx = -0.000)
+ensamble_r1.colocaciones(-40): piezas que cambian respecto a 0 grados = 0  (cremallera dx = -0.000)
+ensamble_r1.colocaciones(+20): piezas que cambian respecto a 0 grados = 36  (cremallera dx = -5.104)
+P.carrera_para_interior(-20) = 0.0000 mm (esperado 5.10 en magnitud)
+P._resolver(+2.0) = (-6.387, -6.939) grados  | espejo de _resolver(-2.0) = (-6.387, -6.939)
+P._resolver(+5.0) = (68.755, 68.755) grados  | espejo de _resolver(-5.0) = (-15.389, -19.482)
+P._resolver(+7.0) = (68.755, 68.755) grados  | espejo de _resolver(-7.0) = (-21.185, -32.275)
+aplicar_angulo(35): instancias que cambian en el ensamble = 36 ; las que el filtro de la macro mueve = 6 ; NO movidas por la macro = 30:
+   arandela_ARMD, arandela_ARMI, arandela_RACKD, arandela_RACKI, dd_buje_ext, dd_buje_int, dd_llanta, dd_prisionero, dd_rueda, dd_tornillo_buje_0, dd_tornillo_buje_1, dd_tornillo_buje_2, di_buje_ext, di_buje_int, di_llanta, di_prisionero, di_rueda, di_tornillo_buje_0, di_tornillo_buje_1, di_tornillo_buje_2, eje_motor_dir, perno_ARMD, perno_ARMI, perno_RACKD, perno_RACKI, prisionero_pinon, tuerca_ARMD, tuerca_ARMI, tuerca_RACKD, tuerca_RACKI

@@ -1,0 +1,71 @@
+==============================================================================================================
+A. LINEA BASE a 0 grados, umbral 0.05 mm3 (el verificar_cq.py usa 0.5). Todos los pares con cajas solapadas.
+   componentes: 238 ; pares con interferencia > 0.05 mm3: 0
+   [t=23s]
+==============================================================================================================
+B. BARRIDO DE DIRECCION -40..+40 paso 5 (+ = derecha). Pares (movil, otro) con transformacion relativa distinta de 0 grados.
+   angulo -40:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=26s]
+   angulo -35:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=30s]
+   angulo -30:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=32s]
+   angulo -25:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=35s]
+   angulo -20:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=37s]
+   angulo -15:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=38s]
+   angulo -10:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=39s]
+   angulo  -5:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=41s]
+   angulo  +5:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=42s]
+   angulo +10:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=43s]
+   angulo +15:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=44s]
+   angulo +20:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=46s]
+   angulo +25:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=49s]
+   angulo +30:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=52s]
+   angulo +35:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=55s]
+   angulo +40:  36 piezas cambiaron de posicion | piezas FIJAS que se movieron: ninguna | interferencias nuevas: 0  [t=59s]
+==============================================================================================================
+B2. HOLGURAS MINIMAS de las piezas de la direccion a +-35 y +-40 (distancia entre solidos; solo pares que cambiaron respecto a 0 grados, < 2 mm)
+   angulo +40  (interferencias 0). Holguras < 2 mm (las 14 menores):
+         0.000 mm   arandela_ARMD              dd_mangueta
+         0.000 mm   arandela_ARMI              di_mangueta
+         0.000 mm   biela_der                  cremallera
+         0.000 mm   biela_der                  dd_mangueta
+         0.000 mm   biela_der                  perno_ARMD
+         0.000 mm   biela_der                  perno_RACKD
+         0.000 mm   biela_izq                  cremallera
+         0.000 mm   biela_izq                  di_mangueta
+         0.000 mm   biela_izq                  perno_ARMI
+         0.000 mm   biela_izq                  perno_RACKI
+         0.000 mm   dd_mangueta                casquillo_abajo_der
+         0.000 mm   dd_mangueta                casquillo_arriba_der
+         0.000 mm   di_mangueta                casquillo_abajo_izq
+         0.000 mm   di_mangueta                casquillo_arriba_izq
+   angulo -40  (interferencias 0). Holguras < 2 mm (las 14 menores):
+         0.000 mm   arandela_ARMD              dd_mangueta
+         0.000 mm   arandela_ARMI              di_mangueta
+         0.000 mm   biela_der                  cremallera
+         0.000 mm   biela_der                  dd_mangueta
+         0.000 mm   biela_der                  perno_ARMD
+         0.000 mm   biela_der                  perno_RACKD
+         0.000 mm   biela_izq                  cremallera
+         0.000 mm   biela_izq                  di_mangueta
+         0.000 mm   biela_izq                  perno_ARMI
+         0.000 mm   biela_izq                  perno_RACKI
+         0.000 mm   dd_mangueta                casquillo_abajo_der
+         0.000 mm   dd_mangueta                casquillo_arriba_der
+         0.000 mm   di_mangueta                casquillo_abajo_izq
+         0.000 mm   di_mangueta                casquillo_arriba_izq
+   angulo +35  (interferencias 0). Holguras < 2 mm (las 14 menores):
+         0.000 mm   arandela_ARMD              dd_mangueta
+         0.000 mm   arandela_ARMI              di_mangueta
+         0.000 mm   biela_der                  cremallera
+         0.000 mm   biela_der                  dd_mangueta
+         0.000 mm   biela_der                  perno_ARMD
+         0.000 mm   biela_der                  perno_RACKD
+         0.000 mm   biela_izq                  cremallera
+         0.000 mm   biela_izq                  di_mangueta
+         0.000 mm   biela_izq                  perno_ARMI
+         0.000 mm   biela_izq                  perno_RACKI
+         0.000 mm   dd_mangueta                casquillo_abajo_der
+         0.000 mm   dd_mangueta                casquillo_arriba_der
+         0.000 mm   di_mangueta                casquillo_abajo_izq
+         0.000 mm   di_mangueta                casquillo_arriba_izq
+   [t=149s]
+FIN  t=149s

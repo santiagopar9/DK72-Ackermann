@@ -1,0 +1,39 @@
+Masa total de la tabla = 1656.6 g (centro_de_masa_R1.txt dice 1657 g)
+  de las cuales baterias (supuestas, D) = 350 g = 21 % de la masa
+Eje trasero: masa calculada 87.53 g / 87.53 g (tabla 87.53 g) -> OK
+PLA: la tabla usa 1.24 x 0.60 = 0.744 g/cm3 (relleno efectivo 60% supuesto); bandeja 105.6 g -> volumen solido 142 cm3
+Aluminio 7075 = 2.81 g/cm3 frente a 2.70 usado: +4 % en 2 manguetas = +1.5 g
+
+Paredes minimas alrededor de insertos (mm). Recomendacion [I]: >= 1.6 mm (4 perimetros de 0.4) y agujero de impresion ~Ø4.0-4.2 para Ø4.6 (fusion)
+ taco placa: bloque z 21.00..26.50 (alto 5.5), centro del insert z=23.75 -> pared superior 0.45 mm, inferior 0.45 mm (apoya sobre la bandeja)
+   pared lateral en y: bloque 8.0 mm -> 1.70 mm por lado
+   largo del taco en x: 8.0 mm (62..70) ; insert de 5.7 mm en agujero de 8.0 mm
+   propuesta PAD_Z1 = 29.0 -> pared superior 2.95 mm (con agujero real Ø4.2: 3.15 mm)
+   propuesta PAD_Z1 = 30.0 -> pared superior 3.95 mm (con agujero real Ø4.2: 4.15 mm)
+ cuna traccion: insert en y=3.38 ; borde de la oreja y=0.3 -> pared 0.78 mm ; el agujero baja de z=41.5 a 34.0 y la oreja termina en z=35 (agujero atraviesa el fondo de la oreja)
+   insert de 5.7 mm: de z=41.5 a 35.8 ; fondo de la oreja z=35.0 -> quedan 0.8 mm de plastico bajo el insert SOLO donde y>5 (en y<5 no hay)
+   el otro insert: y=38.18, borde y_f=42.78 -> pared 2.30 mm
+ cuna direccion: pared al borde x: 2.30 mm ; espesor 10.0 mm -> pared 2.70 mm por lado en y
+ puente baterias (pata x 70.5..77.0): insert en x=73.75 -> paredes 0.95 mm y 0.95 mm ; ancho en y 10.0 -> 2.70 mm
+ clip cable: insert ocupa z 0..5.7 (hueco hasta z=6.0) ; canal Ø5 centrado en z=5.5 cubre z 3.0..8.0 -> SE SOLAPAN en z 3.0..6.0 (el canal corta el insert); pared en y: 1.70 mm
+
+Deck PLA: espesor 2.4 mm ; avellanado M3 DIN 7991 modelado con h=1.5 mm (cono Ø6) -> quedan 0.90 mm bajo el cono (= 2.3 perimetros de 0.4 mm)
+Motor de direccion: extremo trasero modelado y=104.68 ; caja azul y 46.0..104.0, z 37.6..57.6 ; motor z 37.5..62.5 (cola Ø6.5: z 46.8..53.2)
+  cola de encoder + 0.0 mm -> penetra   0.0 mm en la caja azul
+  cola de encoder + 2.5 mm -> penetra   1.8 mm en la caja azul
+  cola de encoder +10.0 mm -> penetra   9.3 mm en la caja azul
+  cola de encoder +17.5 mm -> penetra  16.8 mm en la caja azul
+  holgura actual motor-caja azul = 0.68 mm
+Motor de traccion: extremo trasero modelado x=2.50 ; con encoder 2.5..17.5 mm llega a x=0.0..-15.0 (cruza el plano medio; zona libre en y=20.8 z=41.0)
+
+Piñon de direccion: par de bloqueo supuesto 0.86 N*m -> F tangencial 108 N ; cremallera b=8 mm, m=1: Lewis sigma = 46 MPa (6061-T6: fluencia 276 MPa, fatiga ~95 MPa)
+  (con 0.43 N*m: F=54 N, sigma=23 MPa)
+Eje trasero Ø8: carga por rueda 4.7 N, brazo ~12 mm -> sigma flexion 1.12 MPa ; torsion a par de bloqueo 0.43 N*m: tau = 4.3 MPa
+Espigon Ø5 (aluminio): carga 3.4 N, brazo 6.5 mm, lateral 0.0 N -> sigma = 1.8 MPa
+Espigon Ø5 (aluminio): carga 3.4 N, brazo 6.5 mm, lateral 2.1 N -> sigma = 5.2 MPa
+Espigon Ø5 (aluminio): carga 3.4 N, brazo 15.0 mm, lateral 0.0 N -> sigma = 4.2 MPa
+Espigon Ø5 (aluminio): carga 3.4 N, brazo 15.0 mm, lateral 2.1 N -> sigma = 6.4 MPa
+
+Asiento Ø22 en aluminio vs aro de acero: dilatacion diferencial por 40 K = 0.0102 mm (H7 es +0.021/0) -> irrelevante
+6809: ancho nominal 7.0, tolerancia ISO normal ancho de aro 0/-0.12 mm ; HUB_ANILLO_L = 6.9 -> el aro que sea mas angosto que el otro >0.1 mm queda sin apretar
+Altura de la bandeja sobre el piso con llanta: 18.0 + 3.0 = 21.0 mm ; chumacera (disco Ø26, eje a 32.0): punto bajo z = 19.0 mm

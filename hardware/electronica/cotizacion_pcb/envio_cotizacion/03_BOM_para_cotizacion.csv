@@ -1,0 +1,14 @@
+﻿Item,Cantidad por placa,Designadores,Descripcion,Footprint,Se monta,Notas
+1,2,U1 (zocalo),"Tira hembra 1x24 pines, paso 2.54 mm (2 tiras: aloja la tarjeta Tang Nano 9K, que NO se suelda)",Custom:TangNano9K_Sockets,Si,El cliente suministra la Tang Nano 9K
+2,4,"J1,J2,J3,J4","Bornera de tornillo 4 posiciones, paso 3.5 mm, entrada horizontal (tipo Phoenix PT 1,5-4-3.5-H)","TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal",Si,
+3,3,"J5,J6,J7","Bornera de tornillo 5 posiciones, paso 3.5 mm, entrada horizontal (tipo Phoenix PT 1,5-5-3.5-H)","TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-5-3.5-H_1x05_P3.50mm_Horizontal",Si,
+4,2,"J8,J9","Bornera de tornillo 2 posiciones, paso 3.5 mm, entrada horizontal (tipo Phoenix PT 1,5-2-3.5-H)","TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal",Si,
+5,1,J10,"Bornera de tornillo 3 posiciones, paso 3.5 mm, entrada horizontal (tipo Phoenix PT 1,5-3-3.5-H)","TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal",Si,
+6,1,J11,"Header hembra 1x4, paso 2.54 mm, vertical (modulo Bluetooth HC-06)",Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical,Si,
+7,1,J12,"Header macho 1x3, paso 2.54 mm, vertical (GPIO de repuesto)",Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,Si,
+8,2,"R1,R2","Resistencia 330 ohm, 0805, 1% o 5%",Resistor_SMD:R_0805_2012Metric,Si,Obligatorias (en serie con cada LED)
+9,2,"R4,R5","Resistencia 4.7 kohm, 0805",Resistor_SMD:R_0805_2012Metric,NO (DNP),"Pads opcionales, quedan vacios"
+10,1,C1,"Condensador electrolitico radial 100 uF, D=6.3 mm, paso 2.5 mm (tension por definir)",Capacitor_THT:CP_Radial_D6.3mm_P2.50mm,NO (DNP),"Pad opcional, queda vacio"
+11,1,C2,"Condensador ceramico 100 nF, 0805",Capacitor_SMD:C_0805_2012Metric,NO (DNP),"Pad opcional, queda vacio"
+12,4,"TP1,TP2,TP3,TP4","Punto de prueba, pad de cobre de 2.0 mm (sin componente)",TestPoint:TestPoint_Pad_D2.0mm,Pad solamente,
+13,4,"H1,H2,H3,H4","Hueco de montaje M3, taladro 3.2 mm sin metalizar (sin componente)",MountingHole:MountingHole_3.2mm_M3,Taladro solamente,

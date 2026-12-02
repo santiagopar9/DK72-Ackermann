@@ -1,0 +1,30 @@
+==============================================================================================================
+1. LIMITE CINEMATICO DEL LAZO ACTUAL (r1_params: ARM_R=20, ARM_ALFA=25, E_RACK=30, BIELA_L=47.5)
+   carrera para 40 grados interiores : s40 = 8.6793 mm
+   punto muerto (lazo deja de cerrar): s   = 9.0702 mm  (interior = 49.43 grados, exterior = 26.67)
+   MARGEN carrera 40 -> punto muerto : 0.3909 mm de cremallera = 2.80 grados de piñon = 9.43 grados de rueda interior
+   CARRERA_MAX declarada en r1_params = 8.0 mm  >  carrera de punto muerto 9.07 mm  -> ok
+   palanca de la biela interior a 40 grados = 4.59 mm (a 0 grados 18.13 mm) -> la fuerza en la biela se multiplica x4.0
+   verificacion algebraica del punto muerto: |pivote - pasador_cremallera| = BIELA_L + ARM_R  ->
+      s = sqrt((47.5+20.0)^2 - 18.13^2) - (86-30) = 9.0702 mm (coincide con el solver: 9.0702)
+   sensibilidad a 40 grados: d(interior)/d(s) = 12.3 grados por mm de cremallera (a 0 grados: 3.2)
+==============================================================================================================
+2. ERROR DE ACKERMANN y ANGULOS DE DERIVA (slip) con la geometria actual, giro a la derecha
+   Se elige el centro de giro C=(x0, 0) sobre el eje trasero que minimiza el peor angulo de deriva de las dos ruedas delanteras.
+     int     ext   ideal      err | deriva_i deriva_e |    x0_mm
+    10.0    9.10    8.69    +0.42 |    -0.24    +0.24 |   1177.0
+    20.0   16.49   15.44    +1.05 |    -0.66    +0.66 |    608.5
+    30.0   22.06   21.00    +1.06 |    -0.68    +0.71 |    418.0
+    35.0   24.08   23.49    +0.59 |    -0.37    +0.42 |    363.5
+    40.0   25.54   25.84    -0.30 |    +0.21    -0.20 |    322.5
+==============================================================================================================
+3. BUSQUEDA PARAMETRICA de geometria con margen sano (misma convencion de r1_params; BIELA_L = X_PIV - ARM_R sin(a) - E_RACK; K y L fijos)
+   criterios: punto muerto >= 52 grados, palanca a 40 grados >= 7 mm, |error Ackermann| a 40 <= 1.8 grados, carrera s40 <= 8 mm
+    ARM_R   ALFA E_RACK  BIELA |     s40   s_tog tog_deg |   lev40 lev_min  palmin |   err40  errmax
+   candidatos que cumplen: 0 de 320 evaluados
+   referencia actual:
+     20.0   25.0   30.0   47.5 |   8.679   9.070    49.4 |    4.59    4.59         |   -0.30    1.19
+==============================================================================================================
+4. Cuanto margen da bajar la exigencia: lever/margen si el maximo fuera 35 o 30 grados con la geometria actual
+   interior 30: s = 7.463 mm ; margen al punto muerto = 1.607 mm (11.5 grados de piñon) ; palanca interior 9.07 mm
+   interior 35: s = 8.169 mm ; margen al punto muerto = 0.902 mm (6.5 grados de piñon) ; palanca interior 6.89 mm

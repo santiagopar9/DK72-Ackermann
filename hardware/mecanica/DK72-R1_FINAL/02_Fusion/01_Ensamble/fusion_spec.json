@@ -1,0 +1,2437 @@
+{
+ "mm": true,
+ "M_SW": [
+  [
+   -1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   1,
+   0
+  ]
+ ],
+ "grupos": {
+  "pinon": [
+   "pinon_dir",
+   "eje_motor_dir",
+   "prisionero_pinon"
+  ],
+  "cremallera": [
+   "cremallera",
+   "perno_RACKD",
+   "arandela_RACKD",
+   "tuerca_RACKD",
+   "perno_RACKI",
+   "arandela_RACKI",
+   "tuerca_RACKI"
+  ],
+  "biela_der": [
+   "biela_der"
+  ],
+  "biela_izq": [
+   "biela_izq"
+  ],
+  "mang_der": [
+   "dd_mangueta",
+   "dd_buje_int",
+   "dd_buje_ext",
+   "dd_tornillo_buje_0",
+   "dd_tornillo_buje_1",
+   "dd_tornillo_buje_2",
+   "dd_prisionero",
+   "perno_ARMD",
+   "arandela_ARMD",
+   "tuerca_ARMD"
+  ],
+  "mang_izq": [
+   "di_mangueta",
+   "di_buje_int",
+   "di_buje_ext",
+   "di_tornillo_buje_0",
+   "di_tornillo_buje_1",
+   "di_tornillo_buje_2",
+   "di_prisionero",
+   "perno_ARMI",
+   "arandela_ARMI",
+   "tuerca_ARMI"
+  ],
+  "rueda_del_der": [
+   "dd_rueda",
+   "dd_llanta"
+  ],
+  "rueda_del_izq": [
+   "di_rueda",
+   "di_llanta"
+  ],
+  "eje_tras": [
+   "eje_trasero",
+   "engrane_eje",
+   "prisionero_engrane_eje",
+   "buje_int_tras_der",
+   "rueda_tras_der",
+   "llanta_tras_der",
+   "buje_ext_tras_der",
+   "tornillo_buje_tras_der_0",
+   "tornillo_buje_tras_der_1",
+   "tornillo_buje_tras_der_2",
+   "prisionero_buje_tras_der",
+   "buje_int_tras_izq",
+   "rueda_tras_izq",
+   "llanta_tras_izq",
+   "buje_ext_tras_izq",
+   "tornillo_buje_tras_izq_0",
+   "tornillo_buje_tras_izq_1",
+   "tornillo_buje_tras_izq_2",
+   "prisionero_buje_tras_izq"
+  ],
+  "engrane_motor": [
+   "engrane_motor",
+   "eje_motor_tr",
+   "prisionero_engrane_motor"
+  ],
+  "radar": [
+   "rad_bocina",
+   "rad_soporte",
+   "rad_tornillo_bocina_-1",
+   "rad_tornillo_bocina_+1",
+   "rad_hc_sr04"
+  ],
+  "chasis": [
+   "motor_traccion",
+   "chumacera_der",
+   "rodamiento_608_der",
+   "placa_motor",
+   "sep14_der_0",
+   "perno_chum_der_0",
+   "arandela_chum_der_0",
+   "tuerca_chum_der_0",
+   "sep14_der_1",
+   "perno_chum_der_1",
+   "arandela_chum_der_1",
+   "tuerca_chum_der_1",
+   "sep14_der_2",
+   "perno_chum_der_2",
+   "arandela_chum_der_2",
+   "tuerca_chum_der_2",
+   "inserto_taco_der_9",
+   "tornillo_placa_der_9",
+   "inserto_taco_der_30",
+   "tornillo_placa_der_30",
+   "chumacera_izq",
+   "rodamiento_608_izq",
+   "placa_apoyo_izq",
+   "sep14_izq_0",
+   "perno_chum_izq_0",
+   "arandela_chum_izq_0",
+   "tuerca_chum_izq_0",
+   "sep14_izq_1",
+   "perno_chum_izq_1",
+   "arandela_chum_izq_1",
+   "tuerca_chum_izq_1",
+   "sep14_izq_2",
+   "perno_chum_izq_2",
+   "arandela_chum_izq_2",
+   "tuerca_chum_izq_2",
+   "inserto_taco_izq_9",
+   "tornillo_placa_izq_9",
+   "inserto_taco_izq_30",
+   "tornillo_placa_izq_30",
+   "tornillo_motor_tr_-8",
+   "tornillo_motor_tr_+8",
+   "motor_direccion",
+   "placa_dir_inf",
+   "placa_dir_sup",
+   "soporte_motor_dir",
+   "guia_cremallera",
+   "tuerca_guia_-1",
+   "tornillo_guia_-1",
+   "tornillo_pie_soporte_-1",
+   "arandela_pie_soporte_-1",
+   "tuerca_pie_soporte_-1",
+   "tuerca_guia_+1",
+   "tornillo_guia_+1",
+   "tornillo_pie_soporte_+1",
+   "arandela_pie_soporte_+1",
+   "tuerca_pie_soporte_+1",
+   "tornillo_motor_dir_-8",
+   "tornillo_motor_dir_+8",
+   "casquillo_abajo_der",
+   "casquillo_arriba_der",
+   "pivote_perno_der",
+   "pivote_arandela_der",
+   "pivote_tuerca_der",
+   "casquillo_abajo_izq",
+   "casquillo_arriba_izq",
+   "pivote_perno_izq",
+   "pivote_arandela_izq",
+   "pivote_tuerca_izq",
+   "sep5_-1_194",
+   "sep25_-1_194",
+   "tornillo_sep5_-1_194",
+   "tornillo_sep25_-1_194",
+   "sep5_-1_200",
+   "sep25_-1_200",
+   "tornillo_sep5_-1_200",
+   "tornillo_sep25_-1_200",
+   "sep5_1_194",
+   "sep25_1_194",
+   "tornillo_sep5_1_194",
+   "tornillo_sep25_1_194",
+   "sep5_1_200",
+   "sep25_1_200",
+   "tornillo_sep5_1_200",
+   "tornillo_sep25_1_200",
+   "soporte_vl53_der",
+   "vl53_der",
+   "tornillo_vl53_der_-1",
+   "arandela_vl53_der_-1",
+   "tuerca_vl53_der_-1",
+   "tornillo_vl53_der_+1",
+   "arandela_vl53_der_+1",
+   "tuerca_vl53_der_+1",
+   "soporte_vl53_izq",
+   "vl53_izq",
+   "tornillo_vl53_izq_-1",
+   "arandela_vl53_izq_-1",
+   "tuerca_vl53_izq_-1",
+   "tornillo_vl53_izq_+1",
+   "arandela_vl53_izq_+1",
+   "tuerca_vl53_izq_+1",
+   "bandeja_base",
+   "deck_computo",
+   "sep43_-1_-9",
+   "tornillo_sep43_abajo_-1_-9",
+   "tornillo_sep43_arriba_-1_-9",
+   "sep43_-1_42",
+   "tornillo_sep43_abajo_-1_42",
+   "tornillo_sep43_arriba_-1_42",
+   "sep43_1_-9",
+   "tornillo_sep43_abajo_1_-9",
+   "tornillo_sep43_arriba_1_-9",
+   "sep43_1_42",
+   "tornillo_sep43_abajo_1_42",
+   "tornillo_sep43_arriba_1_42",
+   "abrazadera_tr_44",
+   "inserto_cuna_tr_44_-1",
+   "tornillo_abrazadera_tr_44_-1",
+   "inserto_cuna_tr_44_+1",
+   "tornillo_abrazadera_tr_44_+1",
+   "abrazadera_tr_18",
+   "inserto_cuna_tr_18_-1",
+   "tornillo_abrazadera_tr_18_-1",
+   "inserto_cuna_tr_18_+1",
+   "tornillo_abrazadera_tr_18_+1",
+   "abrazadera_dir_124",
+   "inserto_cuna_dir_124_-1",
+   "tornillo_abrazadera_dir_124_-1",
+   "inserto_cuna_dir_124_+1",
+   "tornillo_abrazadera_dir_124_+1",
+   "abrazadera_dir_148",
+   "inserto_cuna_dir_148_-1",
+   "tornillo_abrazadera_dir_148_-1",
+   "inserto_cuna_dir_148_+1",
+   "tornillo_abrazadera_dir_148_+1",
+   "puente_bat_55",
+   "inserto_puente_55_-1",
+   "tornillo_puente_55_-1",
+   "inserto_puente_55_+1",
+   "tornillo_puente_55_+1",
+   "puente_bat_95",
+   "inserto_puente_95_-1",
+   "tornillo_puente_95_-1",
+   "inserto_puente_95_+1",
+   "tornillo_puente_95_+1",
+   "clip_-30_135",
+   "inserto_clip_-30_135",
+   "tornillo_clip_-30_135",
+   "clip_-30_165",
+   "inserto_clip_-30_165",
+   "tornillo_clip_-30_165",
+   "clip_30_135",
+   "inserto_clip_30_135",
+   "tornillo_clip_30_135",
+   "clip_30_165",
+   "inserto_clip_30_165",
+   "tornillo_clip_30_165",
+   "bateria_samsung",
+   "caja_azul",
+   "pcb",
+   "l298n",
+   "hc06",
+   "tang",
+   "buzzer",
+   "led_rojo",
+   "led_verde",
+   "sep13_0",
+   "tornillo_mastil_0",
+   "tornillo_placa_servo_0",
+   "sep13_1",
+   "tornillo_mastil_1",
+   "tornillo_placa_servo_1",
+   "soporte_servo",
+   "servo_radar",
+   "tornillo_servo_-1",
+   "tornillo_servo_+1"
+  ]
+ },
+ "juntas": [
+  {
+   "nombre": "J_pinon_direccion",
+   "a": "chasis",
+   "b": "pinon",
+   "tipo": "giro",
+   "origen": [
+    0.0,
+    179.6864598333403,
+    51.5
+   ],
+   "eje": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "nombre": "J_cremallera",
+   "a": "chasis",
+   "b": "cremallera",
+   "tipo": "desliza",
+   "origen": [
+    0.0,
+    180.6864598333403,
+    43.5
+   ],
+   "eje": [
+    1,
+    0,
+    0
+   ],
+   "limite_mm": [
+    -8.1,
+    8.1
+   ]
+  },
+  {
+   "nombre": "J_biela_der_cremallera",
+   "a": "cremallera",
+   "b": "biela_der",
+   "tipo": "giro",
+   "origen": [
+    30.0,
+    180.6864598333403,
+    53.0
+   ],
+   "eje": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "nombre": "J_biela_izq_cremallera",
+   "a": "cremallera",
+   "b": "biela_izq",
+   "tipo": "giro",
+   "origen": [
+    -30.0,
+    180.6864598333403,
+    53.0
+   ],
+   "eje": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "nombre": "J_biela_der_mangueta",
+   "a": "biela_der",
+   "b": "mang_der",
+   "tipo": "giro",
+   "origen": [
+    78.39287128866741,
+    180.6864598333403,
+    53.0
+   ],
+   "eje": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "nombre": "J_biela_izq_mangueta",
+   "a": "biela_izq",
+   "b": "mang_izq",
+   "tipo": "giro",
+   "origen": [
+    -78.39287128866741,
+    180.6864598333403,
+    53.0
+   ],
+   "eje": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "nombre": "J_pivote_der",
+   "a": "chasis",
+   "b": "mang_der",
+   "tipo": "giro",
+   "origen": [
+    86.0,
+    197.0,
+    53.0
+   ],
+   "eje": [
+    0,
+    0,
+    1
+   ],
+   "limite_deg": [
+    -45,
+    45
+   ]
+  },
+  {
+   "nombre": "J_pivote_izq",
+   "a": "chasis",
+   "b": "mang_izq",
+   "tipo": "giro",
+   "origen": [
+    -86.0,
+    197.0,
+    53.0
+   ],
+   "eje": [
+    0,
+    0,
+    1
+   ],
+   "limite_deg": [
+    -45,
+    45
+   ]
+  },
+  {
+   "nombre": "J_rueda_del_der",
+   "a": "mang_der",
+   "b": "rueda_del_der",
+   "tipo": "giro",
+   "origen": [
+    98.5,
+    197.0,
+    30.5
+   ],
+   "eje": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "nombre": "J_rueda_del_izq",
+   "a": "mang_izq",
+   "b": "rueda_del_izq",
+   "tipo": "giro",
+   "origen": [
+    -98.5,
+    197.0,
+    30.5
+   ],
+   "eje": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "nombre": "J_eje_trasero",
+   "a": "chasis",
+   "b": "eje_tras",
+   "tipo": "giro",
+   "origen": [
+    0.0,
+    0.0,
+    30.5
+   ],
+   "eje": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "nombre": "J_engrane_motor",
+   "a": "chasis",
+   "b": "engrane_motor",
+   "tipo": "giro",
+   "origen": [
+    78.5,
+    20.784609690826528,
+    42.5
+   ],
+   "eje": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "nombre": "J_radar",
+   "a": "chasis",
+   "b": "radar",
+   "tipo": "giro",
+   "origen": [
+    0.0,
+    209.0,
+    86.6
+   ],
+   "eje": [
+    0,
+    0,
+    1
+   ],
+   "limite_deg": [
+    -90,
+    90
+   ]
+  }
+ ],
+ "enlaces": [
+  {
+   "nombre": "Enlace_pi\u00f1on_cremallera",
+   "tipo": "giro_desliza",
+   "j1": "J_pinon_direccion",
+   "j2": "J_cremallera",
+   "mm_por_vuelta": 50.26548245743669,
+   "nota": "pi\u00f1on 16T m1: radio primitivo 8.0 mm"
+  },
+  {
+   "nombre": "Enlace_engranes_traccion",
+   "tipo": "giro_giro",
+   "j1": "J_engrane_motor",
+   "j2": "J_eje_trasero",
+   "relacion": 1.0,
+   "invertir": true,
+   "nota": "engranes 16T/16T m1.5: relacion 1:1, sentidos opuestos"
+  }
+ ],
+ "carrera_max_mm": 8.1,
+ "ang_max_deg": 40.0,
+ "instancias": {
+  "eje_trasero": {
+   "pid": "R1-02_eje_trasero",
+   "pos": [
+    -117.0,
+    0,
+    30.5
+   ]
+  },
+  "engrane_eje": {
+   "pid": "R1-03A_engrane_eje_16T",
+   "pos": [
+    73.5,
+    0,
+    30.5
+   ]
+  },
+  "engrane_motor": {
+   "pid": "R1-03B_engrane_motor_16T",
+   "pos": [
+    78.5,
+    20.7846,
+    42.5
+   ]
+  },
+  "motor_traccion": {
+   "pid": "R1-09A_env_JGA25-130",
+   "pos": [
+    81.5,
+    20.7846,
+    42.5
+   ]
+  },
+  "eje_motor_tr": {
+   "pid": "R1-09N_eje_salida_motor_D4",
+   "pos": [
+    72.5,
+    20.7846,
+    42.5
+   ]
+  },
+  "prisionero_engrane_eje": {
+   "pid": "R1-H-M3x3_prisionero",
+   "pos": [
+    84.0,
+    0,
+    36.7
+   ]
+  },
+  "prisionero_engrane_motor": {
+   "pid": "R1-H-M3x3_prisionero",
+   "pos": [
+    80.0,
+    20.7846,
+    47.0
+   ]
+  },
+  "chumacera_der": {
+   "pid": "R1-01D_chumacera_Al",
+   "pos": [
+    87.0,
+    0,
+    30.5
+   ]
+  },
+  "rodamiento_608_der": {
+   "pid": "R1-01R_rodamiento_608ZZ",
+   "pos": [
+    87.0,
+    0,
+    30.5
+   ]
+  },
+  "placa_motor": {
+   "pid": "R1-04D_placa_motor_Al",
+   "pos": [
+    70.0,
+    20.7846,
+    42.5
+   ]
+  },
+  "sep14_der_0": {
+   "pid": "R1-04S_sep_hex_14",
+   "pos": [
+    73.0,
+    -4.0,
+    50.5
+   ]
+  },
+  "perno_chum_der_0": {
+   "pid": "R1-H-M3x25_cil",
+   "pos": [
+    90.0,
+    -4.0,
+    50.5
+   ]
+  },
+  "arandela_chum_der_0": {
+   "pid": "R1-H-M3_arandela",
+   "pos": [
+    70.0,
+    -4.0,
+    50.5
+   ]
+  },
+  "tuerca_chum_der_0": {
+   "pid": "R1-H-M3_tuerca",
+   "pos": [
+    69.5,
+    -4.0,
+    50.5
+   ]
+  },
+  "sep14_der_1": {
+   "pid": "R1-04S_sep_hex_14",
+   "pos": [
+    73.0,
+    32.0,
+    62.5
+   ]
+  },
+  "perno_chum_der_1": {
+   "pid": "R1-H-M3x25_cil",
+   "pos": [
+    90.0,
+    32.0,
+    62.5
+   ]
+  },
+  "arandela_chum_der_1": {
+   "pid": "R1-H-M3_arandela",
+   "pos": [
+    70.0,
+    32.0,
+    62.5
+   ]
+  },
+  "tuerca_chum_der_1": {
+   "pid": "R1-H-M3_tuerca",
+   "pos": [
+    69.5,
+    32.0,
+    62.5
+   ]
+  },
+  "sep14_der_2": {
+   "pid": "R1-04S_sep_hex_14",
+   "pos": [
+    73.0,
+    38.0,
+    27.5
+   ]
+  },
+  "perno_chum_der_2": {
+   "pid": "R1-H-M3x25_cil",
+   "pos": [
+    90.0,
+    38.0,
+    27.5
+   ]
+  },
+  "arandela_chum_der_2": {
+   "pid": "R1-H-M3_arandela",
+   "pos": [
+    70.0,
+    38.0,
+    27.5
+   ]
+  },
+  "tuerca_chum_der_2": {
+   "pid": "R1-H-M3_tuerca",
+   "pos": [
+    69.5,
+    38.0,
+    27.5
+   ]
+  },
+  "inserto_taco_der_9": {
+   "pid": "R1-H-M3_inserto",
+   "pos": [
+    70.0,
+    9.0,
+    25.25
+   ]
+  },
+  "tornillo_placa_der_9": {
+   "pid": "R1-H-M3x10_avell",
+   "pos": [
+    73.0,
+    9.0,
+    25.25
+   ]
+  },
+  "inserto_taco_der_30": {
+   "pid": "R1-H-M3_inserto",
+   "pos": [
+    70.0,
+    29.5,
+    25.25
+   ]
+  },
+  "tornillo_placa_der_30": {
+   "pid": "R1-H-M3x10_avell",
+   "pos": [
+    73.0,
+    29.5,
+    25.25
+   ]
+  },
+  "chumacera_izq": {
+   "pid": "R1-01I_chumacera_Al",
+   "pos": [
+    -87.0,
+    0,
+    30.5
+   ]
+  },
+  "rodamiento_608_izq": {
+   "pid": "R1-01R_rodamiento_608ZZ",
+   "pos": [
+    -87.0,
+    0,
+    30.5
+   ]
+  },
+  "placa_apoyo_izq": {
+   "pid": "R1-04I_placa_apoyo_Al",
+   "pos": [
+    -70.0,
+    20.7846,
+    42.5
+   ]
+  },
+  "sep14_izq_0": {
+   "pid": "R1-04S_sep_hex_14",
+   "pos": [
+    -73.0,
+    -4.0,
+    50.5
+   ]
+  },
+  "perno_chum_izq_0": {
+   "pid": "R1-H-M3x25_cil",
+   "pos": [
+    -90.0,
+    -4.0,
+    50.5
+   ]
+  },
+  "arandela_chum_izq_0": {
+   "pid": "R1-H-M3_arandela",
+   "pos": [
+    -70.0,
+    -4.0,
+    50.5
+   ]
+  },
+  "tuerca_chum_izq_0": {
+   "pid": "R1-H-M3_tuerca",
+   "pos": [
+    -69.5,
+    -4.0,
+    50.5
+   ]
+  },
+  "sep14_izq_1": {
+   "pid": "R1-04S_sep_hex_14",
+   "pos": [
+    -73.0,
+    32.0,
+    62.5
+   ]
+  },
+  "perno_chum_izq_1": {
+   "pid": "R1-H-M3x25_cil",
+   "pos": [
+    -90.0,
+    32.0,
+    62.5
+   ]
+  },
+  "arandela_chum_izq_1": {
+   "pid": "R1-H-M3_arandela",
+   "pos": [
+    -70.0,
+    32.0,
+    62.5
+   ]
+  },
+  "tuerca_chum_izq_1": {
+   "pid": "R1-H-M3_tuerca",
+   "pos": [
+    -69.5,
+    32.0,
+    62.5
+   ]
+  },
+  "sep14_izq_2": {
+   "pid": "R1-04S_sep_hex_14",
+   "pos": [
+    -73.0,
+    38.0,
+    27.5
+   ]
+  },
+  "perno_chum_izq_2": {
+   "pid": "R1-H-M3x25_cil",
+   "pos": [
+    -90.0,
+    38.0,
+    27.5
+   ]
+  },
+  "arandela_chum_izq_2": {
+   "pid": "R1-H-M3_arandela",
+   "pos": [
+    -70.0,
+    38.0,
+    27.5
+   ]
+  },
+  "tuerca_chum_izq_2": {
+   "pid": "R1-H-M3_tuerca",
+   "pos": [
+    -69.5,
+    38.0,
+    27.5
+   ]
+  },
+  "inserto_taco_izq_9": {
+   "pid": "R1-H-M3_inserto",
+   "pos": [
+    -70.0,
+    9.0,
+    25.25
+   ]
+  },
+  "tornillo_placa_izq_9": {
+   "pid": "R1-H-M3x10_avell",
+   "pos": [
+    -73.0,
+    9.0,
+    25.25
+   ]
+  },
+  "inserto_taco_izq_30": {
+   "pid": "R1-H-M3_inserto",
+   "pos": [
+    -70.0,
+    29.5,
+    25.25
+   ]
+  },
+  "tornillo_placa_izq_30": {
+   "pid": "R1-H-M3x10_avell",
+   "pos": [
+    -73.0,
+    29.5,
+    25.25
+   ]
+  },
+  "tornillo_motor_tr_-8": {
+   "pid": "R1-H-M3x8_avell",
+   "pos": [
+    73.0,
+    20.7846,
+    34.0
+   ]
+  },
+  "tornillo_motor_tr_+8": {
+   "pid": "R1-H-M3x8_avell",
+   "pos": [
+    73.0,
+    20.7846,
+    51.0
+   ]
+  },
+  "buje_int_tras_der": {
+   "pid": "R1-10A_buje_interior_trasero_Al",
+   "pos": [
+    96.0,
+    0,
+    30.5
+   ]
+  },
+  "rueda_tras_der": {
+   "pid": "R1-09C_rodamiento_6809_rueda",
+   "pos": [
+    98.5,
+    0,
+    30.5
+   ]
+  },
+  "llanta_tras_der": {
+   "pid": "R1-09R_llanta_caucho",
+   "pos": [
+    98.5,
+    0,
+    30.5
+   ]
+  },
+  "buje_ext_tras_der": {
+   "pid": "R1-10B_buje_exterior_trasero_Al",
+   "pos": [
+    105.5,
+    0,
+    30.5
+   ]
+  },
+  "tornillo_buje_tras_der_0": {
+   "pid": "R1-H-M3x8_cil",
+   "pos": [
+    108.0,
+    17.0607,
+    40.35
+   ]
+  },
+  "tornillo_buje_tras_der_1": {
+   "pid": "R1-H-M3x8_cil",
+   "pos": [
+    108.0,
+    -17.0607,
+    40.35
+   ]
+  },
+  "tornillo_buje_tras_der_2": {
+   "pid": "R1-H-M3x8_cil",
+   "pos": [
+    108.0,
+    -0.0,
+    10.8
+   ]
+  },
+  "prisionero_buje_tras_der": {
+   "pid": "R1-H-M3x5_prisionero",
+   "pos": [
+    112.0,
+    0,
+    38.7
+   ]
+  },
+  "buje_int_tras_izq": {
+   "pid": "R1-10A_buje_interior_trasero_Al",
+   "pos": [
+    -96.0,
+    0,
+    30.5
+   ]
+  },
+  "rueda_tras_izq": {
+   "pid": "R1-09C_rodamiento_6809_rueda",
+   "pos": [
+    -98.5,
+    0,
+    30.5
+   ]
+  },
+  "llanta_tras_izq": {
+   "pid": "R1-09R_llanta_caucho",
+   "pos": [
+    -98.5,
+    0,
+    30.5
+   ]
+  },
+  "buje_ext_tras_izq": {
+   "pid": "R1-10B_buje_exterior_trasero_Al",
+   "pos": [
+    -105.5,
+    0,
+    30.5
+   ]
+  },
+  "tornillo_buje_tras_izq_0": {
+   "pid": "R1-H-M3x8_cil",
+   "pos": [
+    -108.0,
+    -17.0607,
+    40.35
+   ]
+  },
+  "tornillo_buje_tras_izq_1": {
+   "pid": "R1-H-M3x8_cil",
+   "pos": [
+    -108.0,
+    17.0607,
+    40.35
+   ]
+  },
+  "tornillo_buje_tras_izq_2": {
+   "pid": "R1-H-M3x8_cil",
+   "pos": [
+    -108.0,
+    0.0,
+    10.8
+   ]
+  },
+  "prisionero_buje_tras_izq": {
+   "pid": "R1-H-M3x5_prisionero",
+   "pos": [
+    -112.0,
+    0,
+    38.7
+   ]
+  },
+  "cremallera": {
+   "pid": "R1-05A_cremallera_m1",
+   "pos": [
+    0,
+    184.6865,
+    43.5
+   ]
+  },
+  "pinon_dir": {
+   "pid": "R1-05B_pinon_direccion_16T",
+   "pos": [
+    0,
+    179.6865,
+    51.5
+   ]
+  },
+  "motor_direccion": {
+   "pid": "R1-09B_env_JGA25-60",
+   "pos": [
+    0,
+    184.6865,
+    51.5
+   ]
+  },
+  "eje_motor_dir": {
+   "pid": "R1-09N_eje_salida_motor_D4",
+   "pos": [
+    0,
+    175.6865,
+    51.5
+   ]
+  },
+  "prisionero_pinon": {
+   "pid": "R1-H-M3x3_prisionero",
+   "pos": [
+    0,
+    177.9365,
+    56.0
+   ]
+  },
+  "biela_der": {
+   "pid": "R1-05C_biela_acero",
+   "pos": [
+    30.0,
+    180.6865,
+    51.5
+   ]
+  },
+  "biela_izq": {
+   "pid": "R1-05C_biela_acero",
+   "pos": [
+    -78.3929,
+    180.6865,
+    51.5
+   ]
+  },
+  "perno_RACKD": {
+   "pid": "R1-H-M3x25_cil",
+   "pos": [
+    30.0,
+    180.6865,
+    54.5
+   ]
+  },
+  "arandela_RACKD": {
+   "pid": "R1-H-M3_arandela",
+   "pos": [
+    30.0,
+    180.6865,
+    35.25
+   ]
+  },
+  "tuerca_RACKD": {
+   "pid": "R1-H-M3_tuerca",
+   "pos": [
+    30.0,
+    180.6865,
+    34.75
+   ]
+  },
+  "perno_ARMD": {
+   "pid": "R1-H-M3x14_cil",
+   "pos": [
+    78.3929,
+    180.6865,
+    54.5
+   ]
+  },
+  "arandela_ARMD": {
+   "pid": "R1-H-M3_arandela",
+   "pos": [
+    78.3929,
+    180.6865,
+    43.5
+   ]
+  },
+  "tuerca_ARMD": {
+   "pid": "R1-H-M3_tuerca",
+   "pos": [
+    78.3929,
+    180.6865,
+    43.0
+   ]
+  },
+  "perno_RACKI": {
+   "pid": "R1-H-M3x25_cil",
+   "pos": [
+    -30.0,
+    180.6865,
+    54.5
+   ]
+  },
+  "arandela_RACKI": {
+   "pid": "R1-H-M3_arandela",
+   "pos": [
+    -30.0,
+    180.6865,
+    35.25
+   ]
+  },
+  "tuerca_RACKI": {
+   "pid": "R1-H-M3_tuerca",
+   "pos": [
+    -30.0,
+    180.6865,
+    34.75
+   ]
+  },
+  "perno_ARMI": {
+   "pid": "R1-H-M3x14_cil",
+   "pos": [
+    -78.3929,
+    180.6865,
+    54.5
+   ]
+  },
+  "arandela_ARMI": {
+   "pid": "R1-H-M3_arandela",
+   "pos": [
+    -78.3929,
+    180.6865,
+    43.5
+   ]
+  },
+  "tuerca_ARMI": {
+   "pid": "R1-H-M3_tuerca",
+   "pos": [
+    -78.3929,
+    180.6865,
+    43.0
+   ]
+  },
+  "placa_dir_inf": {
+   "pid": "R1-07A_placa_dir_inf_Al",
+   "pos": [
+    0,
+    0,
+    27.5
+   ]
+  },
+  "placa_dir_sup": {
+   "pid": "R1-07B_placa_dir_sup_Al",
+   "pos": [
+    0,
+    0,
+    55.5
+   ]
+  },
+  "soporte_motor_dir": {
+   "pid": "R1-07C_soporte_motor_dir_Al",
+   "pos": [
+    -17.0,
+    0,
+    1.5
+   ]
+  },
+  "guia_cremallera": {
+   "pid": "R1-10E_guia_cremallera_PLA",
+   "pos": [
+    0,
+    0,
+    1.5
+   ]
+  },
+  "tuerca_guia_-1": {
+   "pid": "R1-H-M3_tuerca",
+   "pos": [
+    -12.0,
+    180.6865,
+    30.5
+   ]
+  },
+  "tornillo_guia_-1": {
+   "pid": "R1-H-M3x6_cil",
+   "pos": [
+    -12.0,
+    180.6865,
+    27.5
+   ]
+  },
+  "tornillo_pie_soporte_-1": {
+   "pid": "R1-H-M3x10_cil",
+   "pos": [
+    -10.0,
+    166.0,
+    33.5
+   ]
+  },
+  "arandela_pie_soporte_-1": {
+   "pid": "R1-H-M3_arandela",
+   "pos": [
+    -10.0,
+    166.0,
+    27.5
+   ]
+  },
+  "tuerca_pie_soporte_-1": {
+   "pid": "R1-H-M3_tuerca",
+   "pos": [
+    -10.0,
+    166.0,
+    27.0
+   ]
+  },
+  "tuerca_guia_+1": {
+   "pid": "R1-H-M3_tuerca",
+   "pos": [
+    12.0,
+    180.6865,
+    30.5
+   ]
+  },
+  "tornillo_guia_+1": {
+   "pid": "R1-H-M3x6_cil",
+   "pos": [
+    12.0,
+    180.6865,
+    27.5
+   ]
+  },
+  "tornillo_pie_soporte_+1": {
+   "pid": "R1-H-M3x10_cil",
+   "pos": [
+    10.0,
+    166.0,
+    33.5
+   ]
+  },
+  "arandela_pie_soporte_+1": {
+   "pid": "R1-H-M3_arandela",
+   "pos": [
+    10.0,
+    166.0,
+    27.5
+   ]
+  },
+  "tuerca_pie_soporte_+1": {
+   "pid": "R1-H-M3_tuerca",
+   "pos": [
+    10.0,
+    166.0,
+    27.0
+   ]
+  },
+  "tornillo_motor_dir_-8": {
+   "pid": "R1-H-M3x8_avell",
+   "pos": [
+    0,
+    176.1865,
+    43.0
+   ]
+  },
+  "tornillo_motor_dir_+8": {
+   "pid": "R1-H-M3x8_avell",
+   "pos": [
+    0,
+    176.1865,
+    60.0
+   ]
+  },
+  "casquillo_abajo_der": {
+   "pid": "R1-05D_casquillo_pivote_3",
+   "pos": [
+    86.0,
+    197.0,
+    30.5
+   ]
+  },
+  "casquillo_arriba_der": {
+   "pid": "R1-05D_casquillo_pivote_4",
+   "pos": [
+    86.0,
+    197.0,
+    51.5
+   ]
+  },
+  "pivote_perno_der": {
+   "pid": "R1-H-M4x35_cil",
+   "pos": [
+    86.0,
+    197.0,
+    27.5
+   ]
+  },
+  "pivote_arandela_der": {
+   "pid": "R1-H-M4_arandela",
+   "pos": [
+    86.0,
+    197.0,
+    58.5
+   ]
+  },
+  "pivote_tuerca_der": {
+   "pid": "R1-H-M4_tuerca",
+   "pos": [
+    86.0,
+    197.0,
+    59.3
+   ]
+  },
+  "casquillo_abajo_izq": {
+   "pid": "R1-05D_casquillo_pivote_3",
+   "pos": [
+    -86.0,
+    197.0,
+    30.5
+   ]
+  },
+  "casquillo_arriba_izq": {
+   "pid": "R1-05D_casquillo_pivote_4",
+   "pos": [
+    -86.0,
+    197.0,
+    51.5
+   ]
+  },
+  "pivote_perno_izq": {
+   "pid": "R1-H-M4x35_cil",
+   "pos": [
+    -86.0,
+    197.0,
+    27.5
+   ]
+  },
+  "pivote_arandela_izq": {
+   "pid": "R1-H-M4_arandela",
+   "pos": [
+    -86.0,
+    197.0,
+    58.5
+   ]
+  },
+  "pivote_tuerca_izq": {
+   "pid": "R1-H-M4_tuerca",
+   "pos": [
+    -86.0,
+    197.0,
+    59.3
+   ]
+  },
+  "sep5_-1_194": {
+   "pid": "R1-04S_sep_hex_5",
+   "pos": [
+    -48.0,
+    193.5,
+    22.5
+   ]
+  },
+  "sep25_-1_194": {
+   "pid": "R1-04S_sep_hex_25",
+   "pos": [
+    -48.0,
+    193.5,
+    30.5
+   ]
+  },
+  "tornillo_sep5_-1_194": {
+   "pid": "R1-H-M3x14_avell",
+   "pos": [
+    -48.0,
+    193.5,
+    19.5
+   ]
+  },
+  "tornillo_sep25_-1_194": {
+   "pid": "R1-H-M3x8_avell",
+   "pos": [
+    -48.0,
+    193.5,
+    58.5
+   ]
+  },
+  "sep5_-1_200": {
+   "pid": "R1-04S_sep_hex_5",
+   "pos": [
+    -48.0,
+    200.0,
+    22.5
+   ]
+  },
+  "sep25_-1_200": {
+   "pid": "R1-04S_sep_hex_25",
+   "pos": [
+    -48.0,
+    200.0,
+    30.5
+   ]
+  },
+  "tornillo_sep5_-1_200": {
+   "pid": "R1-H-M3x14_avell",
+   "pos": [
+    -48.0,
+    200.0,
+    19.5
+   ]
+  },
+  "tornillo_sep25_-1_200": {
+   "pid": "R1-H-M3x8_avell",
+   "pos": [
+    -48.0,
+    200.0,
+    58.5
+   ]
+  },
+  "sep5_1_194": {
+   "pid": "R1-04S_sep_hex_5",
+   "pos": [
+    48.0,
+    193.5,
+    22.5
+   ]
+  },
+  "sep25_1_194": {
+   "pid": "R1-04S_sep_hex_25",
+   "pos": [
+    48.0,
+    193.5,
+    30.5
+   ]
+  },
+  "tornillo_sep5_1_194": {
+   "pid": "R1-H-M3x14_avell",
+   "pos": [
+    48.0,
+    193.5,
+    19.5
+   ]
+  },
+  "tornillo_sep25_1_194": {
+   "pid": "R1-H-M3x8_avell",
+   "pos": [
+    48.0,
+    193.5,
+    58.5
+   ]
+  },
+  "sep5_1_200": {
+   "pid": "R1-04S_sep_hex_5",
+   "pos": [
+    48.0,
+    200.0,
+    22.5
+   ]
+  },
+  "sep25_1_200": {
+   "pid": "R1-04S_sep_hex_25",
+   "pos": [
+    48.0,
+    200.0,
+    30.5
+   ]
+  },
+  "tornillo_sep5_1_200": {
+   "pid": "R1-H-M3x14_avell",
+   "pos": [
+    48.0,
+    200.0,
+    19.5
+   ]
+  },
+  "tornillo_sep25_1_200": {
+   "pid": "R1-H-M3x8_avell",
+   "pos": [
+    48.0,
+    200.0,
+    58.5
+   ]
+  },
+  "dd_mangueta": {
+   "pid": "R1-06D_mangueta_Al",
+   "pos": [
+    86.0,
+    197.0,
+    51.5
+   ]
+  },
+  "dd_buje_int": {
+   "pid": "R1-10C_buje_interior_delantero_PLA",
+   "pos": [
+    96.0,
+    197.0,
+    30.5
+   ]
+  },
+  "dd_rueda": {
+   "pid": "R1-09C_rodamiento_6809_rueda",
+   "pos": [
+    98.5,
+    197.0,
+    30.5
+   ]
+  },
+  "dd_llanta": {
+   "pid": "R1-09R_llanta_caucho",
+   "pos": [
+    98.5,
+    197.0,
+    30.5
+   ]
+  },
+  "dd_buje_ext": {
+   "pid": "R1-10D_buje_exterior_delantero_PLA",
+   "pos": [
+    105.5,
+    197.0,
+    30.5
+   ]
+  },
+  "dd_tornillo_buje_0": {
+   "pid": "R1-H-M3x8_cil",
+   "pos": [
+    108.0,
+    214.0607,
+    40.35
+   ]
+  },
+  "dd_tornillo_buje_1": {
+   "pid": "R1-H-M3x8_cil",
+   "pos": [
+    108.0,
+    179.9393,
+    40.35
+   ]
+  },
+  "dd_tornillo_buje_2": {
+   "pid": "R1-H-M3x8_cil",
+   "pos": [
+    108.0,
+    197.0,
+    10.8
+   ]
+  },
+  "dd_prisionero": {
+   "pid": "R1-H-M3x3_prisionero",
+   "pos": [
+    112.0,
+    197.0,
+    36.0
+   ]
+  },
+  "soporte_vl53_der": {
+   "pid": "R1-10Q_soporte_VL53_PLA",
+   "pos": [
+    28.0,
+    0,
+    1.5
+   ]
+  },
+  "vl53_der": {
+   "pid": "R1-09K_VL53L0X",
+   "pos": [
+    28.0,
+    207.0,
+    42.6
+   ]
+  },
+  "tornillo_vl53_der_-1": {
+   "pid": "R1-H-M3x10_cil",
+   "pos": [
+    8.8,
+    208.0,
+    33.5
+   ]
+  },
+  "arandela_vl53_der_-1": {
+   "pid": "R1-H-M3_arandela",
+   "pos": [
+    8.8,
+    208.0,
+    27.5
+   ]
+  },
+  "tuerca_vl53_der_-1": {
+   "pid": "R1-H-M3_tuerca",
+   "pos": [
+    8.8,
+    208.0,
+    27.0
+   ]
+  },
+  "tornillo_vl53_der_+1": {
+   "pid": "R1-H-M3x10_cil",
+   "pos": [
+    47.2,
+    208.0,
+    33.5
+   ]
+  },
+  "arandela_vl53_der_+1": {
+   "pid": "R1-H-M3_arandela",
+   "pos": [
+    47.2,
+    208.0,
+    27.5
+   ]
+  },
+  "tuerca_vl53_der_+1": {
+   "pid": "R1-H-M3_tuerca",
+   "pos": [
+    47.2,
+    208.0,
+    27.0
+   ]
+  },
+  "di_mangueta": {
+   "pid": "R1-06I_mangueta_Al",
+   "pos": [
+    -86.0,
+    197.0,
+    51.5
+   ]
+  },
+  "di_buje_int": {
+   "pid": "R1-10C_buje_interior_delantero_PLA",
+   "pos": [
+    -96.0,
+    197.0,
+    30.5
+   ]
+  },
+  "di_rueda": {
+   "pid": "R1-09C_rodamiento_6809_rueda",
+   "pos": [
+    -98.5,
+    197.0,
+    30.5
+   ]
+  },
+  "di_llanta": {
+   "pid": "R1-09R_llanta_caucho",
+   "pos": [
+    -98.5,
+    197.0,
+    30.5
+   ]
+  },
+  "di_buje_ext": {
+   "pid": "R1-10D_buje_exterior_delantero_PLA",
+   "pos": [
+    -105.5,
+    197.0,
+    30.5
+   ]
+  },
+  "di_tornillo_buje_0": {
+   "pid": "R1-H-M3x8_cil",
+   "pos": [
+    -108.0,
+    179.9393,
+    40.35
+   ]
+  },
+  "di_tornillo_buje_1": {
+   "pid": "R1-H-M3x8_cil",
+   "pos": [
+    -108.0,
+    214.0607,
+    40.35
+   ]
+  },
+  "di_tornillo_buje_2": {
+   "pid": "R1-H-M3x8_cil",
+   "pos": [
+    -108.0,
+    197.0,
+    10.8
+   ]
+  },
+  "di_prisionero": {
+   "pid": "R1-H-M3x3_prisionero",
+   "pos": [
+    -112.0,
+    197.0,
+    36.0
+   ]
+  },
+  "soporte_vl53_izq": {
+   "pid": "R1-10Q_soporte_VL53_PLA",
+   "pos": [
+    -28.0,
+    0,
+    1.5
+   ]
+  },
+  "vl53_izq": {
+   "pid": "R1-09K_VL53L0X",
+   "pos": [
+    -28.0,
+    207.0,
+    42.6
+   ]
+  },
+  "tornillo_vl53_izq_-1": {
+   "pid": "R1-H-M3x10_cil",
+   "pos": [
+    -47.2,
+    208.0,
+    33.5
+   ]
+  },
+  "arandela_vl53_izq_-1": {
+   "pid": "R1-H-M3_arandela",
+   "pos": [
+    -47.2,
+    208.0,
+    27.5
+   ]
+  },
+  "tuerca_vl53_izq_-1": {
+   "pid": "R1-H-M3_tuerca",
+   "pos": [
+    -47.2,
+    208.0,
+    27.0
+   ]
+  },
+  "tornillo_vl53_izq_+1": {
+   "pid": "R1-H-M3x10_cil",
+   "pos": [
+    -8.8,
+    208.0,
+    33.5
+   ]
+  },
+  "arandela_vl53_izq_+1": {
+   "pid": "R1-H-M3_arandela",
+   "pos": [
+    -8.8,
+    208.0,
+    27.5
+   ]
+  },
+  "tuerca_vl53_izq_+1": {
+   "pid": "R1-H-M3_tuerca",
+   "pos": [
+    -8.8,
+    208.0,
+    27.0
+   ]
+  },
+  "bandeja_base": {
+   "pid": "R1-08A_bandeja_base_PLA",
+   "pos": [
+    0,
+    0,
+    1.5
+   ]
+  },
+  "deck_computo": {
+   "pid": "R1-08B_deck_computo_PLA",
+   "pos": [
+    0,
+    0,
+    65.5
+   ]
+  },
+  "sep43_-1_-9": {
+   "pid": "R1-04S_sep_hex_43",
+   "pos": [
+    -56.0,
+    -9.0,
+    22.5
+   ]
+  },
+  "tornillo_sep43_abajo_-1_-9": {
+   "pid": "R1-H-M3x6_avell",
+   "pos": [
+    -56.0,
+    -9.0,
+    19.5
+   ]
+  },
+  "tornillo_sep43_arriba_-1_-9": {
+   "pid": "R1-H-M3x6_avell",
+   "pos": [
+    -56.0,
+    -9.0,
+    67.9
+   ]
+  },
+  "sep43_-1_42": {
+   "pid": "R1-04S_sep_hex_43",
+   "pos": [
+    -56.0,
+    42.0,
+    22.5
+   ]
+  },
+  "tornillo_sep43_abajo_-1_42": {
+   "pid": "R1-H-M3x6_avell",
+   "pos": [
+    -56.0,
+    42.0,
+    19.5
+   ]
+  },
+  "tornillo_sep43_arriba_-1_42": {
+   "pid": "R1-H-M3x6_avell",
+   "pos": [
+    -56.0,
+    42.0,
+    67.9
+   ]
+  },
+  "sep43_1_-9": {
+   "pid": "R1-04S_sep_hex_43",
+   "pos": [
+    56.0,
+    -9.0,
+    22.5
+   ]
+  },
+  "tornillo_sep43_abajo_1_-9": {
+   "pid": "R1-H-M3x6_avell",
+   "pos": [
+    56.0,
+    -9.0,
+    19.5
+   ]
+  },
+  "tornillo_sep43_arriba_1_-9": {
+   "pid": "R1-H-M3x6_avell",
+   "pos": [
+    56.0,
+    -9.0,
+    67.9
+   ]
+  },
+  "sep43_1_42": {
+   "pid": "R1-04S_sep_hex_43",
+   "pos": [
+    56.0,
+    42.0,
+    22.5
+   ]
+  },
+  "tornillo_sep43_abajo_1_42": {
+   "pid": "R1-H-M3x6_avell",
+   "pos": [
+    56.0,
+    42.0,
+    19.5
+   ]
+  },
+  "tornillo_sep43_arriba_1_42": {
+   "pid": "R1-H-M3x6_avell",
+   "pos": [
+    56.0,
+    42.0,
+    67.9
+   ]
+  },
+  "abrazadera_tr_44": {
+   "pid": "R1-10F_abrazadera_motor_acero",
+   "pos": [
+    40.0,
+    20.7846,
+    42.5
+   ]
+  },
+  "inserto_cuna_tr_44_-1": {
+   "pid": "R1-H-M3_inserto",
+   "pos": [
+    44.0,
+    3.3846,
+    42.5
+   ]
+  },
+  "tornillo_abrazadera_tr_44_-1": {
+   "pid": "R1-H-M3x8_cil",
+   "pos": [
+    44.0,
+    3.3846,
+    44.0
+   ]
+  },
+  "inserto_cuna_tr_44_+1": {
+   "pid": "R1-H-M3_inserto",
+   "pos": [
+    44.0,
+    38.1846,
+    42.5
+   ]
+  },
+  "tornillo_abrazadera_tr_44_+1": {
+   "pid": "R1-H-M3x8_cil",
+   "pos": [
+    44.0,
+    38.1846,
+    44.0
+   ]
+  },
+  "abrazadera_tr_18": {
+   "pid": "R1-10F_abrazadera_motor_acero",
+   "pos": [
+    14.0,
+    20.7846,
+    42.5
+   ]
+  },
+  "inserto_cuna_tr_18_-1": {
+   "pid": "R1-H-M3_inserto",
+   "pos": [
+    18.0,
+    3.3846,
+    42.5
+   ]
+  },
+  "tornillo_abrazadera_tr_18_-1": {
+   "pid": "R1-H-M3x8_cil",
+   "pos": [
+    18.0,
+    3.3846,
+    44.0
+   ]
+  },
+  "inserto_cuna_tr_18_+1": {
+   "pid": "R1-H-M3_inserto",
+   "pos": [
+    18.0,
+    38.1846,
+    42.5
+   ]
+  },
+  "tornillo_abrazadera_tr_18_+1": {
+   "pid": "R1-H-M3x8_cil",
+   "pos": [
+    18.0,
+    38.1846,
+    44.0
+   ]
+  },
+  "abrazadera_dir_124": {
+   "pid": "R1-10F_abrazadera_motor_acero",
+   "pos": [
+    0,
+    120.0,
+    51.5
+   ]
+  },
+  "inserto_cuna_dir_124_-1": {
+   "pid": "R1-H-M3_inserto",
+   "pos": [
+    -17.4,
+    124.0,
+    51.5
+   ]
+  },
+  "tornillo_abrazadera_dir_124_-1": {
+   "pid": "R1-H-M3x8_cil",
+   "pos": [
+    -17.4,
+    124.0,
+    53.0
+   ]
+  },
+  "inserto_cuna_dir_124_+1": {
+   "pid": "R1-H-M3_inserto",
+   "pos": [
+    17.4,
+    124.0,
+    51.5
+   ]
+  },
+  "tornillo_abrazadera_dir_124_+1": {
+   "pid": "R1-H-M3x8_cil",
+   "pos": [
+    17.4,
+    124.0,
+    53.0
+   ]
+  },
+  "abrazadera_dir_148": {
+   "pid": "R1-10F_abrazadera_motor_acero",
+   "pos": [
+    0,
+    144.0,
+    51.5
+   ]
+  },
+  "inserto_cuna_dir_148_-1": {
+   "pid": "R1-H-M3_inserto",
+   "pos": [
+    -17.4,
+    148.0,
+    51.5
+   ]
+  },
+  "tornillo_abrazadera_dir_148_-1": {
+   "pid": "R1-H-M3x8_cil",
+   "pos": [
+    -17.4,
+    148.0,
+    53.0
+   ]
+  },
+  "inserto_cuna_dir_148_+1": {
+   "pid": "R1-H-M3_inserto",
+   "pos": [
+    17.4,
+    148.0,
+    51.5
+   ]
+  },
+  "tornillo_abrazadera_dir_148_+1": {
+   "pid": "R1-H-M3x8_cil",
+   "pos": [
+    17.4,
+    148.0,
+    53.0
+   ]
+  },
+  "puente_bat_55": {
+   "pid": "R1-10G_puente_baterias_PLA",
+   "pos": [
+    0,
+    55.0,
+    1.5
+   ]
+  },
+  "inserto_puente_55_-1": {
+   "pid": "R1-H-M3_inserto",
+   "pos": [
+    -73.75,
+    55.0,
+    22.5
+   ]
+  },
+  "tornillo_puente_55_-1": {
+   "pid": "R1-H-M3x8_avell",
+   "pos": [
+    -73.75,
+    55.0,
+    19.5
+   ]
+  },
+  "inserto_puente_55_+1": {
+   "pid": "R1-H-M3_inserto",
+   "pos": [
+    73.75,
+    55.0,
+    22.5
+   ]
+  },
+  "tornillo_puente_55_+1": {
+   "pid": "R1-H-M3x8_avell",
+   "pos": [
+    73.75,
+    55.0,
+    19.5
+   ]
+  },
+  "puente_bat_95": {
+   "pid": "R1-10G_puente_baterias_PLA",
+   "pos": [
+    0,
+    95.0,
+    1.5
+   ]
+  },
+  "inserto_puente_95_-1": {
+   "pid": "R1-H-M3_inserto",
+   "pos": [
+    -73.75,
+    95.0,
+    22.5
+   ]
+  },
+  "tornillo_puente_95_-1": {
+   "pid": "R1-H-M3x8_avell",
+   "pos": [
+    -73.75,
+    95.0,
+    19.5
+   ]
+  },
+  "inserto_puente_95_+1": {
+   "pid": "R1-H-M3_inserto",
+   "pos": [
+    73.75,
+    95.0,
+    22.5
+   ]
+  },
+  "tornillo_puente_95_+1": {
+   "pid": "R1-H-M3x8_avell",
+   "pos": [
+    73.75,
+    95.0,
+    19.5
+   ]
+  },
+  "clip_-30_135": {
+   "pid": "R1-10H_clip_cable_PLA",
+   "pos": [
+    -30.0,
+    135.0,
+    22.5
+   ]
+  },
+  "inserto_clip_-30_135": {
+   "pid": "R1-H-M3_inserto",
+   "pos": [
+    -30.0,
+    135.0,
+    22.5
+   ]
+  },
+  "tornillo_clip_-30_135": {
+   "pid": "R1-H-M3x8_avell",
+   "pos": [
+    -30.0,
+    135.0,
+    19.5
+   ]
+  },
+  "clip_-30_165": {
+   "pid": "R1-10H_clip_cable_PLA",
+   "pos": [
+    -30.0,
+    165.0,
+    22.5
+   ]
+  },
+  "inserto_clip_-30_165": {
+   "pid": "R1-H-M3_inserto",
+   "pos": [
+    -30.0,
+    165.0,
+    22.5
+   ]
+  },
+  "tornillo_clip_-30_165": {
+   "pid": "R1-H-M3x8_avell",
+   "pos": [
+    -30.0,
+    165.0,
+    19.5
+   ]
+  },
+  "clip_30_135": {
+   "pid": "R1-10H_clip_cable_PLA",
+   "pos": [
+    30.0,
+    135.0,
+    22.5
+   ]
+  },
+  "inserto_clip_30_135": {
+   "pid": "R1-H-M3_inserto",
+   "pos": [
+    30.0,
+    135.0,
+    22.5
+   ]
+  },
+  "tornillo_clip_30_135": {
+   "pid": "R1-H-M3x8_avell",
+   "pos": [
+    30.0,
+    135.0,
+    19.5
+   ]
+  },
+  "clip_30_165": {
+   "pid": "R1-10H_clip_cable_PLA",
+   "pos": [
+    30.0,
+    165.0,
+    22.5
+   ]
+  },
+  "inserto_clip_30_165": {
+   "pid": "R1-H-M3_inserto",
+   "pos": [
+    30.0,
+    165.0,
+    22.5
+   ]
+  },
+  "tornillo_clip_30_165": {
+   "pid": "R1-H-M3x8_avell",
+   "pos": [
+    30.0,
+    165.0,
+    19.5
+   ]
+  },
+  "bateria_samsung": {
+   "pid": "R1-09E_bateria_samsung",
+   "pos": [
+    0,
+    81.0,
+    22.5
+   ]
+  },
+  "caja_azul": {
+   "pid": "R1-09F_caja_azul",
+   "pos": [
+    0,
+    75.0,
+    39.1
+   ]
+  },
+  "pcb": {
+   "pid": "R1-09I_PCB_114x100",
+   "pos": [
+    0,
+    52.0,
+    67.9
+   ]
+  },
+  "l298n": {
+   "pid": "R1-09G_L298N",
+   "pos": [
+    -32.0,
+    26.0,
+    69.5
+   ]
+  },
+  "hc06": {
+   "pid": "R1-09J_HC06_acostado",
+   "pos": [
+    34.0,
+    18.0,
+    69.5
+   ]
+  },
+  "tang": {
+   "pid": "R1-09H_Tang_Nano_9K",
+   "pos": [
+    0,
+    78.0,
+    69.5
+   ]
+  },
+  "buzzer": {
+   "pid": "R1-10J_buzzer_12mm",
+   "pos": [
+    48.0,
+    45.0,
+    69.5
+   ]
+  },
+  "led_rojo": {
+   "pid": "R1-10K_LED_rojo_5mm",
+   "pos": [
+    45.0,
+    90.0,
+    69.5
+   ]
+  },
+  "led_verde": {
+   "pid": "R1-10L_LED_verde_5mm",
+   "pos": [
+    52.0,
+    90.0,
+    69.5
+   ]
+  },
+  "sep13_0": {
+   "pid": "R1-04S_sep_hex_13",
+   "pos": [
+    -14.0,
+    199.0,
+    58.5
+   ]
+  },
+  "tornillo_mastil_0": {
+   "pid": "R1-H-M3x6_cil",
+   "pos": [
+    -14.0,
+    199.0,
+    55.5
+   ]
+  },
+  "tornillo_placa_servo_0": {
+   "pid": "R1-H-M3x8_avell",
+   "pos": [
+    -14.0,
+    199.0,
+    75.5
+   ]
+  },
+  "sep13_1": {
+   "pid": "R1-04S_sep_hex_13",
+   "pos": [
+    14.0,
+    199.0,
+    58.5
+   ]
+  },
+  "tornillo_mastil_1": {
+   "pid": "R1-H-M3x6_cil",
+   "pos": [
+    14.0,
+    199.0,
+    55.5
+   ]
+  },
+  "tornillo_placa_servo_1": {
+   "pid": "R1-H-M3x8_avell",
+   "pos": [
+    14.0,
+    199.0,
+    75.5
+   ]
+  },
+  "soporte_servo": {
+   "pid": "R1-10M_soporte_servo_PLA",
+   "pos": [
+    0,
+    0,
+    1.5
+   ]
+  },
+  "servo_radar": {
+   "pid": "R1-09L_servo_radar",
+   "pos": [
+    0,
+    209.0,
+    59.6
+   ]
+  },
+  "tornillo_servo_-1": {
+   "pid": "R1-H-M2x8_autorroscante",
+   "pos": [
+    -19.1,
+    209.0,
+    78.0
+   ]
+  },
+  "tornillo_servo_+1": {
+   "pid": "R1-H-M2x8_autorroscante",
+   "pos": [
+    8.7,
+    209.0,
+    78.0
+   ]
+  },
+  "rad_bocina": {
+   "pid": "R1-10P_bocina_servo",
+   "pos": [
+    0,
+    209.0,
+    86.6
+   ]
+  },
+  "rad_soporte": {
+   "pid": "R1-10N_soporte_HC-SR04_PLA",
+   "pos": [
+    0,
+    209.0,
+    90.6
+   ]
+  },
+  "rad_tornillo_bocina_-1": {
+   "pid": "R1-H-M2x4_autorroscante",
+   "pos": [
+    -10.0,
+    209.0,
+    89.1
+   ]
+  },
+  "rad_tornillo_bocina_+1": {
+   "pid": "R1-H-M2x4_autorroscante",
+   "pos": [
+    10.0,
+    209.0,
+    89.1
+   ]
+  },
+  "rad_hc_sr04": {
+   "pid": "R1-09M_HC-SR04",
+   "pos": [
+    0,
+    209.0,
+    93.6
+   ]
+  }
+ }
+}

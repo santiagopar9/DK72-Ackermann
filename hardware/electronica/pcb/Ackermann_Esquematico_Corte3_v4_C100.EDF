@@ -1,0 +1,865 @@
+(PCB Ackermann_Esquematico_Corte3_v4_C100
+ (parser
+  (space_in_quoted_tokens on)
+  (host_cad ARES)
+  (host_version 9.0 SP2)
+ )
+ (resolution mm 100000)
+ (unit mm)
+ (structure
+  (boundary (rect pcb -48.32080 -74.05080 134.05080 9.95580))
+  (boundary (path signal 0.10160 33.00000 -74.00000 134.00000 -74.00000 134.00000 3.00000
+   33.00000 3.00000 33.00000 -74.00000))
+  (flip_style mirror_first)
+  (layer TOP (type signal) (direction off))
+  (layer I1 (type signal) (direction off))
+  (layer I2 (type signal) (direction off))
+  (layer I3 (type signal) (direction off))
+  (layer I4 (type signal) (direction off))
+  (layer I5 (type signal) (direction off))
+  (layer I6 (type signal) (direction off))
+  (layer I7 (type signal) (direction off))
+  (layer I8 (type signal) (direction off))
+  (layer I9 (type signal) (direction off))
+  (layer I10 (type signal) (direction off))
+  (layer I11 (type signal) (direction off))
+  (layer I12 (type signal) (direction off))
+  (layer I13 (type signal) (direction off))
+  (layer I14 (type signal) (direction off))
+  (layer BOT (type signal) (direction orthogonal))
+  (grid via  0.63500)
+  (grid wire 0.63500)
+  (control
+   (via_at_smd off)
+   (off_grid on)
+  )
+  (via
+   "$VIA#0_SIGNAL"
+   (spare
+    "$VIA#0_POWER"
+    PS2
+   )
+  )
+  (rule
+   (width 0.25400)
+   (clearance 0.38100)
+   (clearance 0.25400 (type wire_via))
+   (clearance 0.25400 (type wire_smd))
+   (clearance 0.25400 (type wire_pin))
+   (clearance 0.25400 (type wire_wire))
+   (clearance 0.25400 (type via_pin))
+   (clearance 0.25400 (type via_via))
+   (clearance 0.25400 (type via_smd))
+  )
+ )
+ (placement
+  (component TANGNANO9K_U1 (place U1 44.54000 -20.14000 front 0))
+  (component "CONN-SIL4_ENC_TRACCION" (place ENC_TRACCION 75.00000 -10.00000 front 0
+  ))
+  (component "CONN-SIL4_ENC_DIRECCION" (place ENC_DIRECCION 81.00000 -4.00000 front 0
+  ))
+  (component "CONN-SIL5_AS5600" (place AS5600 128.00000 -14.00000 front 270))
+  (component "CONN-SIL5_VL53L0X_IZQ" (place VL53L0X_IZQ 116.00000 -21.00000 front 90
+  ))
+  (component "CONN-SIL5_VL53L0X_DER" (place VL53L0X_DER 122.00000 -21.00000 front 90
+  ))
+  (component "CONN-SIL4_HC06_BLUETOOTH" (place HC06_BLUETOOTH 73.00000 -50.00000 front 180
+  ))
+  (component "CONN-SIL4_HCSR04" (place HCSR04 76.00000 -58.00000 front 0))
+  (component "CONN-SIL3_SERVO_SG90" (place SERVO_SG90 83.00000 -52.00000 front 0))
+  (component "CONN-SIL1_TP_SDA" (place TP_SDA 113.00000 -30.00000 front 0))
+  (component "CONN-SIL1_TP_SCL" (place TP_SCL 116.00000 -34.00000 front 0))
+  (component "CONN-SIL1_TP_3V3" (place TP_3V3 124.00000 -31.00000 front 0))
+  (component "CONN-SIL1_TP_GND" (place TP_GND 124.00000 -34.00000 front 0))
+  (component "ELEC-RAD50M_CAP_470UF" (place CAP_470UF 72.00000 -67.69870 front 0))
+  (component "CONN-SIL2_ENTRADA_5V" (place ENTRADA_5V 90.00000 -67.00000 front 0))
+  (component "CONN-SIL2_PUENTE_5V" (place PUENTE_5V 90.00000 -58.00000 front 270))
+  (component RES40_R3 (place R3 98.00000 -61.00000 front 0))
+  (component RES40_R_ECHO_2K (place R_ECHO_2K 98.00000 -66.00000 front 0))
+  (component RES40_R7 (place R7 108.00000 -54.00000 front 0))
+  (component RES40_R8 (place R8 113.00000 -27.00000 front 90))
+  (component "CONN-SIL8_$NONAME0" (place $NONAME0 -47.00000 8.00000 front 0))
+  (component TB6612_MODULO_DRV1 (place DRV1 57.15000 0.00000 front 270))
+  (component "CONN-SIL2_ENTRADA_BATERIA" (place ENTRADA_BATERIA 63.50000 -1.27000 front 270
+  ))
+  (component "CONN-SIL2_MOTOR_DIRECCION" (place MOTOR_DIRECCION 68.58000 -1.27000 front 270
+  ))
+  (component "CONN-SIL2_MOTOR_TRACCION" (place MOTOR_TRACCION 74.93000 -1.27000 front 270
+  ))
+ )
+ (library
+  (image TANGNANO9K_U1 (side front)
+   (outline (rect TOP -8.30580 -24.81580 61.64580 1.32080))
+   (pin PS0 (rotate 0) 0 55.88000 -22.86000)
+   (pin PS0 (rotate 0) 1 40.64000 -22.86000)
+   (pin PS0 (rotate 0) 2 7.62000 0.00000)
+   (pin PS0 (rotate 0) 3 10.16000 0.00000)
+   (pin PS0 (rotate 0) 4 12.70000 0.00000)
+   (pin PS0 (rotate 0) 5 15.24000 0.00000)
+   (pin PS0 (rotate 0) 6 17.78000 0.00000)
+   (pin PS0 (rotate 0) 7 20.32000 0.00000)
+   (pin PS0 (rotate 0) 8 48.26000 -22.86000)
+   (pin PS0 (rotate 0) 9 50.80000 -22.86000)
+   (pin PS0 (rotate 0) 10 22.86000 0.00000)
+   (pin PS0 (rotate 0) 11 25.40000 0.00000)
+   (pin PS0 (rotate 0) 12 30.48000 0.00000)
+   (pin PS0 (rotate 0) 13 2.54000 0.00000)
+   (pin PS0 (rotate 0) 14 0.00000 0.00000)
+   (pin PS0 (rotate 0) 15 -2.54000 0.00000)
+   (pin PS0 (rotate 0) 16 5.08000 0.00000)
+   (pin PS0 (rotate 0) 17 27.94000 0.00000)
+   (pin PS0 (rotate 0) 18 33.02000 0.00000)
+   (pin PS0 (rotate 0) 19 35.56000 0.00000)
+   (pin PS0 (rotate 0) 20 43.18000 -22.86000)
+   (pin PS0 (rotate 0) 21 45.72000 -22.86000)
+   (pin PS0 (rotate 0) 22 38.10000 0.00000)
+   (pin PS0 (rotate 0) 23 40.64000 0.00000)
+   (pin PS0 (rotate 0) 24 43.18000 0.00000)
+   (pin PS0 (rotate 0) 25 45.72000 0.00000)
+   (pin PS0 (rotate 0) 26 48.26000 0.00000)
+   (pin PS0 (rotate 0) 27 50.80000 0.00000)
+   (pin PS0 (rotate 0) 28 -2.54000 -22.86000)
+   (pin PS0 (rotate 0) 29 53.34000 0.00000)
+   (pin PS0 (rotate 0) 30 55.88000 0.00000)
+   (pin PS0 (rotate 0) 31 38.10000 -22.86000)
+   (pin PS0 (rotate 0) 32 35.56000 -22.86000)
+   (pin PS0 (rotate 0) 33 33.02000 -22.86000)
+   (pin PS0 (rotate 0) 34 30.48000 -22.86000)
+   (pin PS0 (rotate 0) 35 27.94000 -22.86000)
+   (pin PS0 (rotate 0) 36 25.40000 -22.86000)
+   (pin PS0 (rotate 0) 37 22.86000 -22.86000)
+   (pin PS0 (rotate 0) 38 20.32000 -22.86000)
+   (pin PS0 (rotate 0) 39 17.78000 -22.86000)
+   (pin PS0 (rotate 0) 40 15.24000 -22.86000)
+   (pin PS0 (rotate 0) 41 12.70000 -22.86000)
+   (pin PS0 (rotate 0) 42 10.16000 -22.86000)
+   (pin PS0 (rotate 0) 43 7.62000 -22.86000)
+   (pin PS0 (rotate 0) 44 5.08000 -22.86000)
+   (pin PS0 (rotate 0) 45 2.54000 -22.86000)
+   (pin PS0 (rotate 0) 46 0.00000 -22.86000)
+   (pin PS0 (rotate 0) 47 53.34000 -22.86000)
+  )
+  (image "CONN-SIL4_ENC_TRACCION" (side front)
+   (outline (rect TOP -1.32080 -1.32080 8.94080 1.32080))
+   (pin PS1 (rotate 0) 0 0.00000 0.00000)
+   (pin PS1 (rotate 0) 1 2.54000 0.00000)
+   (pin PS1 (rotate 0) 2 5.08000 0.00000)
+   (pin PS1 (rotate 0) 3 7.62000 0.00000)
+  )
+  (image "CONN-SIL4_ENC_DIRECCION" (side front)
+   (outline (rect TOP -1.32080 -1.32080 8.94080 1.32080))
+   (pin PS1 (rotate 0) 0 0.00000 0.00000)
+   (pin PS1 (rotate 0) 1 2.54000 0.00000)
+   (pin PS1 (rotate 0) 2 5.08000 0.00000)
+   (pin PS1 (rotate 0) 3 7.62000 0.00000)
+  )
+  (image "CONN-SIL5_AS5600" (side front)
+   (outline (rect TOP -1.32080 -1.32080 11.48080 1.32080))
+   (pin PS1 (rotate 0) 0 0.00000 0.00000)
+   (pin PS1 (rotate 0) 1 2.54000 0.00000)
+   (pin PS1 (rotate 0) 2 5.08000 0.00000)
+   (pin PS1 (rotate 0) 3 7.62000 0.00000)
+   (pin PS1 (rotate 0) 4 10.16000 0.00000)
+  )
+  (image "CONN-SIL5_VL53L0X_IZQ" (side front)
+   (outline (rect TOP -1.32080 -1.32080 11.48080 1.32080))
+   (pin PS1 (rotate 0) 0 0.00000 0.00000)
+   (pin PS1 (rotate 0) 1 2.54000 0.00000)
+   (pin PS1 (rotate 0) 2 5.08000 0.00000)
+   (pin PS1 (rotate 0) 3 7.62000 0.00000)
+   (pin PS1 (rotate 0) 4 10.16000 0.00000)
+  )
+  (image "CONN-SIL5_VL53L0X_DER" (side front)
+   (outline (rect TOP -1.32080 -1.32080 11.48080 1.32080))
+   (pin PS1 (rotate 0) 0 0.00000 0.00000)
+   (pin PS1 (rotate 0) 1 2.54000 0.00000)
+   (pin PS1 (rotate 0) 2 5.08000 0.00000)
+   (pin PS1 (rotate 0) 3 7.62000 0.00000)
+   (pin PS1 (rotate 0) 4 10.16000 0.00000)
+  )
+  (image "CONN-SIL4_HC06_BLUETOOTH" (side front)
+   (outline (rect TOP -1.32080 -1.32080 8.94080 1.32080))
+   (pin PS1 (rotate 0) 0 0.00000 0.00000)
+   (pin PS1 (rotate 0) 1 2.54000 0.00000)
+   (pin PS1 (rotate 0) 2 5.08000 0.00000)
+   (pin PS1 (rotate 0) 3 7.62000 0.00000)
+  )
+  (image "CONN-SIL4_HCSR04" (side front)
+   (outline (rect TOP -1.32080 -1.32080 8.94080 1.32080))
+   (pin PS1 (rotate 0) 0 0.00000 0.00000)
+   (pin PS1 (rotate 0) 1 2.54000 0.00000)
+   (pin PS1 (rotate 0) 2 5.08000 0.00000)
+   (pin PS1 (rotate 0) 3 7.62000 0.00000)
+  )
+  (image "CONN-SIL3_SERVO_SG90" (side front)
+   (outline (rect TOP -1.32080 -1.32080 6.40080 1.32080))
+   (pin PS1 (rotate 0) 0 0.00000 0.00000)
+   (pin PS1 (rotate 0) 1 2.54000 0.00000)
+   (pin PS1 (rotate 0) 2 5.08000 0.00000)
+  )
+  (image "CONN-SIL1_TP_SDA" (side front)
+   (outline (rect TOP -1.32080 -1.32080 1.32080 1.32080))
+   (pin PS1 (rotate 0) 0 0.00000 0.00000)
+  )
+  (image "CONN-SIL1_TP_SCL" (side front)
+   (outline (rect TOP -1.32080 -1.32080 1.32080 1.32080))
+   (pin PS1 (rotate 0) 0 0.00000 0.00000)
+  )
+  (image "CONN-SIL1_TP_3V3" (side front)
+   (outline (rect TOP -1.32080 -1.32080 1.32080 1.32080))
+   (pin PS1 (rotate 0) 0 0.00000 0.00000)
+  )
+  (image "CONN-SIL1_TP_GND" (side front)
+   (outline (rect TOP -1.32080 -1.32080 1.32080 1.32080))
+   (pin PS1 (rotate 0) 0 0.00000 0.00000)
+  )
+  (image "ELEC-RAD50M_CAP_470UF" (side front)
+   (outline (rect TOP -2.72504 -5.36224 7.74904 5.11184))
+   (pin PS2 (rotate 0) 0 0.00000 0.00000)
+   (pin PS2 (rotate 0) 1 5.00000 0.00000)
+  )
+  (image "CONN-SIL2_ENTRADA_5V" (side front)
+   (outline (rect TOP -1.32080 -1.32080 3.86080 1.32080))
+   (pin PS1 (rotate 0) 0 0.00000 0.00000)
+   (pin PS1 (rotate 0) 1 2.54000 0.00000)
+  )
+  (image "CONN-SIL2_PUENTE_5V" (side front)
+   (outline (rect TOP -1.32080 -1.32080 3.86080 1.32080))
+   (pin PS1 (rotate 0) 0 0.00000 0.00000)
+   (pin PS1 (rotate 0) 1 2.54000 0.00000)
+  )
+  (image RES40_R3 (side front)
+   (outline (rect TOP -0.88900 -0.88900 11.04900 0.88900))
+   (pin PS3 (rotate 0) 0 0.00000 0.00000)
+   (pin PS3 (rotate 0) 1 10.16000 0.00000)
+  )
+  (image RES40_R_ECHO_2K (side front)
+   (outline (rect TOP -0.88900 -0.88900 11.04900 0.88900))
+   (pin PS3 (rotate 0) 0 0.00000 0.00000)
+   (pin PS3 (rotate 0) 1 10.16000 0.00000)
+  )
+  (image RES40_R7 (side front)
+   (outline (rect TOP -0.88900 -0.88900 11.04900 0.88900))
+   (pin PS3 (rotate 0) 0 0.00000 0.00000)
+   (pin PS3 (rotate 0) 1 10.16000 0.00000)
+  )
+  (image RES40_R8 (side front)
+   (outline (rect TOP -0.88900 -0.88900 11.04900 0.88900))
+   (pin PS3 (rotate 0) 0 0.00000 0.00000)
+   (pin PS3 (rotate 0) 1 10.16000 0.00000)
+  )
+  (image "CONN-SIL8_$NONAME0" (side front)
+   (outline (rect TOP -1.32080 -1.32080 19.10080 1.32080))
+   (pin PS1 (rotate 0) 0 0.00000 0.00000)
+   (pin PS1 (rotate 0) 1 2.54000 0.00000)
+   (pin PS1 (rotate 0) 2 5.08000 0.00000)
+   (pin PS1 (rotate 0) 3 7.62000 0.00000)
+   (pin PS1 (rotate 0) 4 10.16000 0.00000)
+   (pin PS1 (rotate 0) 5 12.70000 0.00000)
+   (pin PS1 (rotate 0) 6 15.24000 0.00000)
+   (pin PS1 (rotate 0) 7 17.78000 0.00000)
+  )
+  (image TB6612_MODULO_DRV1 (side front)
+   (outline (rect TOP -1.14300 -18.92300 16.38300 1.14300))
+   (pin PS2 (rotate 0) 0 0.00000 0.00000)
+   (pin PS2 (rotate 0) 1 0.00000 -2.54000)
+   (pin PS2 (rotate 0) 2 0.00000 -5.08000)
+   (pin PS2 (rotate 0) 3 0.00000 -7.62000)
+   (pin PS2 (rotate 0) 4 0.00000 -10.16000)
+   (pin PS2 (rotate 0) 5 0.00000 -12.70000)
+   (pin PS2 (rotate 0) 6 0.00000 -15.24000)
+   (pin PS2 (rotate 0) 7 0.00000 -17.78000)
+   (pin PS2 (rotate 0) 8 15.24000 0.00000)
+   (pin PS2 (rotate 0) 9 15.24000 -2.54000)
+   (pin PS2 (rotate 0) 10 15.24000 -5.08000)
+   (pin PS2 (rotate 0) 11 15.24000 -7.62000)
+   (pin PS2 (rotate 0) 12 15.24000 -10.16000)
+   (pin PS2 (rotate 0) 13 15.24000 -12.70000)
+   (pin PS2 (rotate 0) 14 15.24000 -15.24000)
+   (pin PS2 (rotate 0) 15 15.24000 -17.78000)
+  )
+  (image "CONN-SIL2_ENTRADA_BATERIA" (side front)
+   (outline (rect TOP -1.32080 -1.32080 3.86080 1.32080))
+   (pin PS1 (rotate 0) 0 0.00000 0.00000)
+   (pin PS1 (rotate 0) 1 2.54000 0.00000)
+  )
+  (image "CONN-SIL2_MOTOR_DIRECCION" (side front)
+   (outline (rect TOP -1.32080 -1.32080 3.86080 1.32080))
+   (pin PS1 (rotate 0) 0 0.00000 0.00000)
+   (pin PS1 (rotate 0) 1 2.54000 0.00000)
+  )
+  (image "CONN-SIL2_MOTOR_TRACCION" (side front)
+   (outline (rect TOP -1.32080 -1.32080 3.86080 1.32080))
+   (pin PS1 (rotate 0) 0 0.00000 0.00000)
+   (pin PS1 (rotate 0) 1 2.54000 0.00000)
+  )
+  (padstack PS0 (absolute on)
+   (shape (circle TOP 2.00660 0 0))
+   (shape (circle I1 2.00660 0 0))
+   (shape (circle I2 2.00660 0 0))
+   (shape (circle I3 2.00660 0 0))
+   (shape (circle I4 2.00660 0 0))
+   (shape (circle I5 2.00660 0 0))
+   (shape (circle I6 2.00660 0 0))
+   (shape (circle I7 2.00660 0 0))
+   (shape (circle I8 2.00660 0 0))
+   (shape (circle I9 2.00660 0 0))
+   (shape (circle I10 2.00660 0 0))
+   (shape (circle I11 2.00660 0 0))
+   (shape (circle I12 2.00660 0 0))
+   (shape (circle I13 2.00660 0 0))
+   (shape (circle I14 2.00660 0 0))
+   (shape (circle BOT 2.00660 0 0))
+  )
+  (padstack PS1 (absolute on)
+   (shape (rect TOP -1.01600 -1.01600 1.01600 1.01600))
+   (shape (rect I1 -1.01600 -1.01600 1.01600 1.01600))
+   (shape (rect I2 -1.01600 -1.01600 1.01600 1.01600))
+   (shape (rect I3 -1.01600 -1.01600 1.01600 1.01600))
+   (shape (rect I4 -1.01600 -1.01600 1.01600 1.01600))
+   (shape (rect I5 -1.01600 -1.01600 1.01600 1.01600))
+   (shape (rect I6 -1.01600 -1.01600 1.01600 1.01600))
+   (shape (rect I7 -1.01600 -1.01600 1.01600 1.01600))
+   (shape (rect I8 -1.01600 -1.01600 1.01600 1.01600))
+   (shape (rect I9 -1.01600 -1.01600 1.01600 1.01600))
+   (shape (rect I10 -1.01600 -1.01600 1.01600 1.01600))
+   (shape (rect I11 -1.01600 -1.01600 1.01600 1.01600))
+   (shape (rect I12 -1.01600 -1.01600 1.01600 1.01600))
+   (shape (rect I13 -1.01600 -1.01600 1.01600 1.01600))
+   (shape (rect I14 -1.01600 -1.01600 1.01600 1.01600))
+   (shape (rect BOT -1.01600 -1.01600 1.01600 1.01600))
+  )
+  (padstack PS2 (absolute on)
+   (shape (circle TOP 2.28600 0 0))
+   (shape (circle I1 2.28600 0 0))
+   (shape (circle I2 2.28600 0 0))
+   (shape (circle I3 2.28600 0 0))
+   (shape (circle I4 2.28600 0 0))
+   (shape (circle I5 2.28600 0 0))
+   (shape (circle I6 2.28600 0 0))
+   (shape (circle I7 2.28600 0 0))
+   (shape (circle I8 2.28600 0 0))
+   (shape (circle I9 2.28600 0 0))
+   (shape (circle I10 2.28600 0 0))
+   (shape (circle I11 2.28600 0 0))
+   (shape (circle I12 2.28600 0 0))
+   (shape (circle I13 2.28600 0 0))
+   (shape (circle I14 2.28600 0 0))
+   (shape (circle BOT 2.28600 0 0))
+  )
+  (padstack PS3 (absolute on)
+   (shape (circle TOP 1.77800 0 0))
+   (shape (circle I1 1.77800 0 0))
+   (shape (circle I2 1.77800 0 0))
+   (shape (circle I3 1.77800 0 0))
+   (shape (circle I4 1.77800 0 0))
+   (shape (circle I5 1.77800 0 0))
+   (shape (circle I6 1.77800 0 0))
+   (shape (circle I7 1.77800 0 0))
+   (shape (circle I8 1.77800 0 0))
+   (shape (circle I9 1.77800 0 0))
+   (shape (circle I10 1.77800 0 0))
+   (shape (circle I11 1.77800 0 0))
+   (shape (circle I12 1.77800 0 0))
+   (shape (circle I13 1.77800 0 0))
+   (shape (circle I14 1.77800 0 0))
+   (shape (circle BOT 1.77800 0 0))
+  )
+  (padstack "$VIA#0_SIGNAL" (absolute on)
+   (shape (circle TOP 0.76200 0 0))
+   (shape (circle I1 0.76200 0 0))
+   (shape (circle I2 0.76200 0 0))
+   (shape (circle I3 0.76200 0 0))
+   (shape (circle I4 0.76200 0 0))
+   (shape (circle I5 0.76200 0 0))
+   (shape (circle I6 0.76200 0 0))
+   (shape (circle I7 0.76200 0 0))
+   (shape (circle I8 0.76200 0 0))
+   (shape (circle I9 0.76200 0 0))
+   (shape (circle I10 0.76200 0 0))
+   (shape (circle I11 0.76200 0 0))
+   (shape (circle I12 0.76200 0 0))
+   (shape (circle I13 0.76200 0 0))
+   (shape (circle I14 0.76200 0 0))
+   (shape (circle BOT 0.76200 0 0))
+  )
+  (padstack "$VIA#0_POWER" (absolute on)
+   (shape (circle TOP 0.76200 0 0))
+   (shape (circle I1 0.76200 0 0))
+   (shape (circle I2 0.76200 0 0))
+   (shape (circle I3 0.76200 0 0))
+   (shape (circle I4 0.76200 0 0))
+   (shape (circle I5 0.76200 0 0))
+   (shape (circle I6 0.76200 0 0))
+   (shape (circle I7 0.76200 0 0))
+   (shape (circle I8 0.76200 0 0))
+   (shape (circle I9 0.76200 0 0))
+   (shape (circle I10 0.76200 0 0))
+   (shape (circle I11 0.76200 0 0))
+   (shape (circle I12 0.76200 0 0))
+   (shape (circle I13 0.76200 0 0))
+   (shape (circle I14 0.76200 0 0))
+   (shape (circle BOT 0.76200 0 0))
+  )
+ )
+ (network
+  (net "+3V3"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_POWER"
+    )
+   )
+    (pins U1-0 ENC_TRACCION-0 ENC_DIRECCION-0 AS5600-4 VL53L0X_IZQ-4 VL53L0X_DER-4 TP_3V3-0
+    DRV1-1)
+  )
+  (net "+5V"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_POWER"
+    )
+   )
+   (pins U1-1 HC06_BLUETOOTH-0 HCSR04-0 PUENTE_5V-0)
+  )
+  (net "5V_SERVO"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins SERVO_SG90-1 CAP_470UF-0 ENTRADA_5V-1 PUENTE_5V-1)
+  )
+  (net "A01"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins DRV1-3 MOTOR_TRACCION-0)
+  )
+  (net "A02"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins DRV1-4 MOTOR_TRACCION-1)
+  )
+  (net "B01"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins DRV1-6 MOTOR_DIRECCION-0)
+  )
+  (net "B02"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins DRV1-5 MOTOR_DIRECCION-1)
+  )
+  (net "ECHO"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins U1-8 R3-1 R_ECHO_2K-0)
+  )
+  (net "ECHO_5V"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins HCSR04-2 R3-0)
+  )
+  (net "ENA"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins U1-2 DRV1-8)
+  )
+  (net "ENB"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins U1-11 DRV1-14)
+  )
+  (net "ENC_F_A"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins U1-23 ENC_DIRECCION-2)
+  )
+  (net "ENC_F_B"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins U1-24 ENC_DIRECCION-3)
+  )
+  (net "ENC_R_A"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins U1-19 ENC_TRACCION-2)
+  )
+  (net "ENC_R_B"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins U1-22 ENC_TRACCION-3)
+  )
+  (net "GND"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_POWER"
+    )
+   )
+    (pins U1-47 ENC_TRACCION-1 ENC_DIRECCION-1 AS5600-0 AS5600-3 VL53L0X_IZQ-3 VL53L0X_DER-3
+     HC06_BLUETOOTH-1 HCSR04-3 SERVO_SG90-0 TP_GND-0 CAP_470UF-1 ENTRADA_5V-0 R_ECHO_2K-1
+    R7-1 DRV1-2 DRV1-7 DRV1-15 ENTRADA_BATERIA-1)
+  )
+  (net "IN1"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins U1-3 DRV1-9)
+  )
+  (net "IN2"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins U1-6 DRV1-10)
+  )
+  (net "IN3"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins U1-7 DRV1-12)
+  )
+  (net "IN4"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins U1-10 DRV1-13)
+  )
+  (net "SCL"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins U1-4 TP_SCL-0 R8-0)
+  )
+  (net "SCL_B"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins AS5600-1 VL53L0X_IZQ-2 VL53L0X_DER-2 R8-1)
+  )
+  (net "SDA"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins U1-5 AS5600-2 VL53L0X_IZQ-1 VL53L0X_DER-1 TP_SDA-0)
+  )
+  (net "SERVO"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins U1-20 SERVO_SG90-2)
+  )
+  (net "STBY"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins U1-9 R7-0 DRV1-11)
+  )
+  (net "TRIG"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins U1-21 HCSR04-1)
+  )
+  (net "UART_RX"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins U1-37 HC06_BLUETOOTH-2)
+  )
+  (net "UART_TX"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins U1-38 HC06_BLUETOOTH-3)
+  )
+  (net "VM"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins DRV1-0 ENTRADA_BATERIA-0)
+  )
+  (net "XSHUT_L"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins U1-13 VL53L0X_IZQ-0)
+  )
+  (net "XSHUT_R"
+   (circuit
+    (use_layer BOT)
+    (use_via
+     "$VIA#0_SIGNAL"
+    )
+   )
+   (pins U1-14 VL53L0X_DER-0)
+  )
+  (class POWER
+   "+3V3"
+   "+5V"
+   "GND"
+   (rule
+    (width 1.27000)
+    (clearance 0.38100)
+    (clearance 0.25400 (type wire_via))
+    (clearance 0.25400 (type wire_smd))
+    (clearance 0.25400 (type wire_pin))
+    (clearance 0.25400 (type wire_wire))
+    (clearance 0.25400 (type via_pin))
+    (clearance 0.25400 (type via_via))
+    (clearance 0.25400 (type via_smd))
+   )
+  )
+  (class SIGNAL
+   "5V_SERVO"
+   "A01"
+   "A02"
+   "B01"
+   "B02"
+   "ECHO"
+   "ECHO_5V"
+   "ENA"
+   "ENB"
+   "ENC_F_A"
+   "ENC_F_B"
+   "ENC_R_A"
+   "ENC_R_B"
+   "IN1"
+   "IN2"
+   "IN3"
+   "IN4"
+   "SCL"
+   "SCL_B"
+   "SDA"
+   "SERVO"
+   "STBY"
+   "TRIG"
+   "UART_RX"
+   "UART_TX"
+   "VM"
+   "XSHUT_L"
+   "XSHUT_R"
+   "{NC}"
+   "{VOID}"
+   (rule
+    (width 0.76200)
+    (clearance 0.38100)
+    (clearance 0.25400 (type wire_via))
+    (clearance 0.25400 (type wire_smd))
+    (clearance 0.25400 (type wire_pin))
+    (clearance 0.25400 (type wire_wire))
+    (clearance 0.25400 (type via_pin))
+    (clearance 0.25400 (type via_via))
+    (clearance 0.25400 (type via_smd))
+   )
+  )
+ )
+ (wiring
+  (wire (path BOT 0.76200 116.00000 -10.84000 122.00000 -10.84000) (net "+3V3"))
+  (wire (path BOT 0.76200 124.00000 -31.00000 125.77170 -31.00000) (net "+3V3"))
+   (wire (path BOT 0.76200 125.77170 -31.00000 125.89870 -31.12700 125.89870 -35.42680
+   118.32550 -43.00000 100.42000 -43.00000) (net "+3V3"))
+   (wire (path BOT 0.76200 85.18000 -43.00000 85.18000 -43.13890 78.31890 -50.00000 73.00000 -50.00000
+  ) (net "+5V"))
+  (wire (path BOT 0.76200 76.12870 -56.09960 76.00000 -56.22830) (net "+5V"))
+   (wire (path BOT 0.76200 73.00000 -51.77170 76.12870 -54.90040 76.12870 -56.09960)
+   (net "+5V"))
+  (wire (path BOT 0.76200 73.00000 -50.00000 73.00000 -51.77170) (net "+5V"))
+  (wire (path BOT 0.76200 76.00000 -56.22830 76.00000 -58.00000) (net "+5V"))
+   (wire (path BOT 0.50800 91.75310 -59.50270 91.75310 -60.35860 91.57170 -60.54000)
+   (net "5V_SERVO"))
+   (wire (path BOT 0.50800 91.75310 -59.50270 98.55460 -59.50270 99.45860 -60.40670 99.45860 -61.65310
+   94.11170 -67.00000) (net "5V_SERVO"))
+  (wire (path BOT 0.50800 94.11170 -67.00000 92.54000 -67.00000) (net "5V_SERVO"))
+   (wire (path BOT 0.50800 85.54000 -53.57170 88.57160 -53.57170 91.75310 -56.75320 91.75310 -59.50270
+  ) (net "5V_SERVO"))
+  (wire (path BOT 0.50800 91.57170 -60.54000 90.00000 -60.54000) (net "5V_SERVO"))
+  (wire (path BOT 0.50800 85.54000 -52.00000 85.54000 -53.57170) (net "5V_SERVO"))
+   (wire (path BOT 0.50800 92.80000 -43.00000 92.80000 -49.88480 103.45760 -60.54240
+  ) (net "ECHO"))
+  (wire (path BOT 0.50800 103.45760 -60.54240 103.91520 -61.00000) (net "ECHO"))
+  (wire (path BOT 0.50800 103.45760 -60.54240 98.00000 -66.00000) (net "ECHO"))
+  (wire (path BOT 0.50800 103.91520 -61.00000 108.16000 -61.00000) (net "ECHO"))
+  (wire (path BOT 0.50800 81.08000 -58.00000 81.08000 -59.57170) (net "ECHO_5V"))
+   (wire (path BOT 0.50800 81.08000 -59.57170 83.62000 -62.11170 96.88830 -62.11170 98.00000 -61.00000
+  ) (net "ECHO_5V"))
+   (wire (path BOT 0.50800 85.18000 -20.14000 86.08000 -19.24000 86.08000 -4.00000) (net "ENC_F_A")
+  )
+  (wire (path BOT 0.50800 88.62000 -5.57170 88.62000 -4.00000) (net "ENC_F_B"))
+   (wire (path BOT 0.50800 87.72000 -20.14000 87.72000 -6.47170 88.62000 -5.57170) (net "ENC_F_B")
+  )
+   (wire (path BOT 0.50800 80.10000 -20.14000 80.08000 -20.12000 80.08000 -10.00000)
+   (net "ENC_R_A"))
+  (wire (path BOT 0.50800 82.62000 -11.57170 82.62000 -10.00000) (net "ENC_R_B"))
+   (wire (path BOT 0.50800 82.64000 -20.14000 82.64000 -11.59170 82.62000 -11.57170)
+   (net "ENC_R_B"))
+   (wire (path BOT 0.50800 116.00000 -15.92000 113.92000 -15.92000 113.00000 -16.84000
+  ) (net "SCL_B"))
+  (wire (path BOT 0.50800 122.00000 -15.92000 116.00000 -15.92000) (net "SCL_B"))
+  (wire (path BOT 0.50800 111.05880 -21.82950 114.42830 -18.46000) (net "SDA"))
+   (wire (path BOT 0.50800 111.05880 -21.82950 111.05880 -28.63050 112.42830 -30.00000
+  ) (net "SDA"))
+   (wire (path BOT 0.50800 59.78000 -20.14000 61.46950 -21.82950 111.05880 -21.82950
+  ) (net "SDA"))
+  (wire (path BOT 0.50800 123.57170 -18.46000 124.19170 -19.08000) (net "SDA"))
+  (wire (path BOT 0.50800 124.19170 -19.08000 125.46090 -19.08000) (net "SDA"))
+  (wire (path BOT 0.50800 125.46090 -19.08000 128.00000 -19.08000) (net "SDA"))
+  (wire (path BOT 0.50800 122.00000 -18.46000 123.57170 -18.46000) (net "SDA"))
+  (wire (path BOT 0.50800 116.00000 -18.46000 122.00000 -18.46000) (net "SDA"))
+  (wire (path BOT 0.50800 114.42830 -18.46000 116.00000 -18.46000) (net "SDA"))
+   (wire (path BOT 0.50800 87.72000 -43.00000 88.08000 -43.36000 88.08000 -52.00000)
+   (net "SERVO"))
+   (wire (path BOT 0.50800 67.40000 -43.00000 67.92000 -43.52000 67.92000 -50.00000)
+   (net "UART_RX"))
+   (wire (path BOT 0.76200 88.22830 -58.00000 90.00000 -58.00000) (net "+5V") (type protect)
+  )
+   (wire (path BOT 0.76200 76.12870 -56.09960 77.35035 -54.87795 85.10625 -54.87795 88.22830 -58.00000
+  ) (net "+5V") (type protect))
+   (wire (path BOT 0.76200 81.00000 -4.00000 81.00000 -1.57660) (net "+3V3") (type protect)
+  )
+   (wire (path BOT 0.76200 81.00000 -1.57660 82.79542 0.21882 103.16948 0.21882 114.22830 -10.84000
+  ) (net "+3V3") (type protect))
+   (wire (path BOT 0.76200 114.22830 -10.84000 116.00000 -10.84000) (net "+3V3") (type protect)
+  )
+   (wire (path BOT 0.50800 92.54000 -67.00000 92.54000 -69.50290 90.98469 -71.05821 89.53095 -71.05821
+    89.52090 -71.06826 75.36956 -71.06826 72.00000 -67.69870) (net "5V_SERVO") (type protect)
+  )
+   (wire (path BOT 0.50800 78.54000 -59.57170 78.54000 -58.00000) (net "TRIG") (type protect)
+  )
+   (wire (path BOT 0.50800 90.26000 -43.00000 86.46000 -39.20000 40.26465 -39.20000 38.45494 -41.00971
+    38.45494 -47.62100 51.84362 -61.00968 77.10202 -61.00968 78.54000 -59.57170) (net "TRIG")
+   (type protect))
+   (wire (path BOT 0.50800 64.86000 -43.00000 64.86000 -45.42569 66.13317 -46.69886 66.13317 -47.74979
+   65.38000 -48.50296 65.38000 -50.00000) (net "UART_TX") (type protect))
+   (wire (path BOT 0.50800 44.54000 -20.14000 61.50000 -37.10000 118.35777 -37.10000
+    120.50000 -34.95777 120.50000 -28.80000 122.00000 -27.30000 122.00000 -21.00000)
+   (net "XSHUT_R") (type protect))
+   (wire (path BOT 0.50800 47.08000 -20.14000 62.56354 -35.62354 117.37646 -35.62354
+    118.93473 -34.06527 118.93473 -25.50643 116.00000 -22.57170) (net "XSHUT_L") (type protect)
+  )
+   (wire (path BOT 0.50800 116.00000 -22.57170 116.00000 -21.00000) (net "XSHUT_L") (type protect)
+  )
+   (wire (path BOT 0.50800 112.42830 -30.00000 113.00000 -30.00000) (net "SDA") (type protect)
+  )
+   (wire (path BOT 1.27000 128.00000 -24.16000 124.00000 -28.16000 124.00000 -31.00000
+  ) (net "+3V3") (type protect))
+   (wire (path BOT 1.27000 122.00000 -10.84000 129.57481 -10.84000) (net "+3V3") (type protect)
+  )
+   (wire (path BOT 1.27000 129.57481 -10.84000 131.23913 -12.50432) (net "+3V3") (type protect)
+  )
+   (wire (path BOT 1.27000 131.23913 -12.50432 131.23913 -21.80667) (net "+3V3") (type protect)
+  )
+   (wire (path BOT 1.27000 131.23913 -21.80667 128.88580 -24.16000) (net "+3V3") (type protect)
+  )
+   (wire (path BOT 1.27000 128.88580 -24.16000 128.00000 -24.16000) (net "+3V3") (type protect)
+  )
+   (wire (path BOT 0.76200 128.88580 -24.16000 128.47290 -24.57290) (net "+3V3") (type protect)
+  )
+   (wire (path BOT 0.50800 128.00000 -16.54000 127.96427 -16.57573 124.94015 -16.57573
+   124.28442 -15.92000 122.00000 -15.92000) (net "SCL_B") (type protect))
+   (wire (path BOT 1.27000 75.00000 -10.00000 75.00000 -6.67022 77.67022 -4.00000 81.00000 -4.00000
+  ) (net "+3V3") (type protect))
+   (wire (path BOT 0.76200 116.25432 -30.91848 116.25432 -32.70019 116.00000 -32.95451
+   116.00000 -34.00000) (net "SCL") (type protect))
+   (wire (path BOT 0.76200 116.25432 -30.91848 116.25432 -29.38202) (net "SCL") (type protect)
+  )
+   (wire (path BOT 0.76200 116.25432 -29.38202 113.87230 -27.00000) (net "SCL") (type protect)
+  )
+   (wire (path BOT 0.50800 57.24000 -20.14000 69.32586 -32.22586 114.94694 -32.22586
+   116.25432 -30.91848) (net "SCL") (type protect))
+   (wire (path BOT 0.50800 113.87230 -27.00000 113.00000 -27.00000) (net "SCL") (type protect)
+  )
+  (via PS2 -11.43000 -48.26000 (net {NC-1}) (type protect))
+ )
+)

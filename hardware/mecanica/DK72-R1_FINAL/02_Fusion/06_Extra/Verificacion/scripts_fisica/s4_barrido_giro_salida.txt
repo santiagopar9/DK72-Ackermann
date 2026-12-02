@@ -1,0 +1,8 @@
+==============================================================================================================
+F. GIRO PROPIO: (A) eje + engrane + bujes + ruedas + tornillos giran +theta; (B) engrane de motor + eje del motor + prisionero giran -theta (1:1);
+   theta = 0..345 paso 15; todo lo demas fijo. Se prueban (A,fijo), (B,fijo) y (A,B).
+   A (19): buje_ext_tras_der, buje_ext_tras_izq, buje_int_tras_der, buje_int_tras_izq, eje_trasero, engrane_eje, llanta_tras_der, llanta_tras_izq, prisionero_buje_tras_der, prisionero_buje_tras_izq, prisionero_engrane_eje, rueda_tras_der, rueda_tras_izq, tornillo_buje_tras_der_0, tornillo_buje_tras_der_1, tornillo_buje_tras_der_2, tornillo_buje_tras_izq_0, tornillo_buje_tras_izq_1, tornillo_buje_tras_izq_2
+   B (3): engrane_motor, eje_motor_tr, prisionero_engrane_motor
+   -> sin interferencias en ninguna de las 24 fases (A x fijo, B x fijo, A x B)
+   [t=84s]
+FIN  t=84s

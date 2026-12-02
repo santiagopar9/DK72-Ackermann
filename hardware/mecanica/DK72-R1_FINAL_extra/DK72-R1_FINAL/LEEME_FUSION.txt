@@ -1,0 +1,16 @@
+FUSION - ENSAMBLE MOVIL DK72-R1 (ver y mover piñon, cremallera, bielas, manguetas, tracción y radar)
+
+OPCION RAPIDA (recomendada)
+  Abre 02_Fusion\01_Ensamble\DK72-R1_ensamble_movil.f3d en Autodesk Fusion. Trae los 238 componentes con colores, 13 uniones y 2 enlaces de movimiento.
+  En el navegador abre "Relaciones > Uniones", clic derecho en una unión > "Editar valor de unión" (o arrastra la pieza).
+
+OPCION REGENERAR
+  Shift+S (Scripts y complementos) > "+" > "Script o complemento del dispositivo" > carpeta 01_Ensamble > DK72_R1_movil > Ejecutar.
+
+PRUEBA AUTOMATICA (fusion_log.txt, 0 fallos)
+  Piñon 45 grados -> cremallera 6.283 mm -> rueda interior 26.94 / exterior 20.69 grados (CAD: igual)
+  Piñon 58 grados -> cremallera 8.098 mm (tope) -> interior 42.54 / exterior 26.47 grados (CAD a 8.1 mm: 42.56 / 26.48)
+  Engrane motor 90 grados -> eje trasero -90 grados (1:1 invertido).   Radar +-90 grados.
+
+NOTA: en Drive solo estan los archivos pequeños; la carpeta completa (168 MB, 492 archivos) esta en el PC:
+  Descargas\carro-ackermann\Tercer_Corte\DK72-R1_FINAL

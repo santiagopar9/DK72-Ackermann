@@ -1,0 +1,106 @@
+==============================================================================================================
+1. MASA Y CENTRO DE MASA recalculados desde el CAD (colocaciones a 0 grados + masa por pieza de tabla_piezas_R1.csv)
+   masa total = 1656.8 g [S] ; CG = (x 4.10, y 83.12 desde el eje trasero, z 42.56 sobre el piso) mm [RV metodo / S masas]
+   centro_de_masa_R1.txt dice: masa 1657, x=4.5, y=82.9, z=42.6 -> discrepancia: dx -0.40 dy 0.22 dz -0.04 mm
+   (el CG ya incluye el desplazamiento DZ_LLANTA = 3.0 mm de la llanta: sin el seria z = 39.56)
+   reparto estatico: eje trasero 57.8 % (9.39 N) ; delantero 42.2 % (6.86 N) ; por rueda trasera 4.70 N, delantera 3.43 N
+   desplazamiento lateral del CG: 4.10 mm (hacia +X = derecha). Efecto: la rueda derecha carga 4.02 % mas que la izquierda
+   sensibilidad del CG a las masas [D] de las baterias (Samsung 200 g, caja azul 150 g; la nota de la tabla dice que la Samsung podria pesar 34 o 60 g):
+      Samsung x1.0, azul x1.0 : masa 1657 g, CG y=83.1 z=42.6 -> carga trasera 57.8 %
+      Samsung x0.3, azul x1.0 : masa 1517 g, CG y=83.3 z=43.6 -> carga trasera 57.7 %
+      Samsung x0.3, azul x0.5 : masa 1442 g, CG y=83.8 z=43.2 -> carga trasera 57.5 %
+      Samsung x1.5, azul x1.5 : masa 1832 g, CG y=82.7 z=42.3 -> carga trasera 58.0 %
+   masa por tipo (g): calculados CAD (volumen x densidad): 1144, comprados/envolventes [S/D]: 512
+==============================================================================================================
+2. TRACCION: reduccion, velocidad y fuerza en el piso
+   engrane de eje 16T / engrane de motor 16T, modulo 1.5, distancia entre centros 24.000 mm (= d_p 24.0) -> relacion i = 1.000 [RV]
+   radio de rodadura r = Ø64/2 = 32 mm [S: caucho de 3 mm es [D]; con carga baja ~0.5 mm]
+   Motor JGA25-130: la tabla/params solo dicen '130' en el nombre (rpm nominales a la tension nominal del vendedor [I]); tension, par, corriente: [D].
+        rpm    v (m/s)   v (km/h)
+         50      0.168       0.60
+         80      0.268       0.97
+        100      0.335       1.21
+        130      0.436       1.57
+   -> a 130 rpm la velocidad maxima en recta es 0.44 m/s (1.6 km/h) [I, depende de la tension y la carga]
+   Fuerza de traccion F = eta*T/r (eta = 0.95 engrane de acero [S]) para par de salida T [D]:
+      T (kg.cm)    T (N.m)        F (N)        F/(m g)
+            1.0      0.098         2.91          0.179
+            2.0      0.196         5.82          0.358
+            3.0      0.294         8.73          0.537
+            5.0      0.490        14.56          0.896
+            8.0      0.785        23.29          1.433
+   Limite de traccion (eje trasero con 57.8 % del peso, ambas ruedas) con mu del caucho [S] rango 0.4 .. 1.0:
+      mu    F_max (N)   a_max (m/s2)      pend. tan   pend. (grados) v_derrape(R=0.265)
+     0.4         3.76           2.48          0.253             14.2         1.02
+     0.6         5.64           3.91          0.398             21.7         1.25
+     0.8         7.52           5.48          0.559             29.2         1.44
+     1.0         9.39           7.23          0.737             36.4         1.61
+   Vuelco hacia atras (wheelie) en pendiente: tan(theta) = y_cg/h = 1.95 -> 62.9 grados (no limita)
+   Con el motor como limite: sin(theta) = (F - F_rodadura)/(m g). F_rodadura = Crr m g, Crr [S] 0.02-0.05 -> 0.33 - 0.81 N
+==============================================================================================================
+3. ESTABILIDAD EN CURVA (modelo de cuerpo rigido, CG a h = 42.6 mm, via de contacto t = 204 mm)
+   factor de estabilidad estatico t/(2h) = 2.40 (el vuelco ocurre a a_lat = 2.40 g ; el derrape a mu g = 0.4 .. 1.0 g) -> primero DERRAPA, no vuelca [RV formula]
+   int(deg)  R_cg (mm)     v_vuelco v_derrape(mu=.6) v_derrape(mu=1) a_lat a 0.44m/s
+         10     1422.0         5.78         2.89           3.73          0.014 g
+         20      671.2         3.97         1.99           2.57          0.029 g
+         30      399.7         3.07         1.53           1.98          0.049 g
+         35      318.7         2.74         1.37           1.77          0.062 g
+         40      257.6         2.46         1.23           1.59          0.077 g
+   -> a la velocidad maxima (0.44 m/s a 130 rpm) la aceleracion lateral es < 0.1 g: sin riesgo de vuelco ni derrape [RV formula / S velocidad]
+==============================================================================================================
+4. GIRO CON EJE TRASERO RIGIDO (sin diferencial): ambas ruedas traseras van clavadas al mismo eje (prisioneros en el plano D)
+   int(deg) R_int_rueda R_ext_rueda   R_centro  dif v (+-%) par de arrastre*
+         10     1318.9     1522.9     1420.9          7.2        0.575 N.m
+         20      566.1      770.1      668.1         15.3        0.575 N.m
+         30      296.3      500.3      398.3         25.6        0.575 N.m
+         35      217.0      421.0      319.0         32.0        0.575 N.m
+         40      157.7      361.7      259.7         39.3        0.575 N.m
+   * si las dos ruedas traseras patinan al maximo (mu=0.6): M_opuesto = 2*mu*N_rueda*(via/2) = 0.575 N.m. Par de guinada maximo que pueden dar las 2 delanteras: mu*N_del*L = 0.811 N.m (mu=.6)
+   -> el eje rigido consume ~71 % de la capacidad de giro de las ruedas delanteras si las traseras saturan (S): el carro SUBVIRA (radio real > radio de Ackermann)
+==============================================================================================================
+5. FUERZAS DE LA DIRECCION (parado, rueda sin rodar: la huella arrastra en un arco de radio SCRUB = 16 mm alrededor del pivote)
+   carga por rueda delantera N = 3.43 N [RV]
+      mu par kingpin (N.m) F_biela 0deg (N) F_biela 40deg (N) F_cremallera 40deg par piñon 40deg (kg.cm)
+     0.4         0.0219             1.27             9.22              10.08               0.82
+     0.6         0.0329             1.90            13.83              15.11               1.23
+     0.8         0.0439             2.53            18.44              20.15               1.64
+     1.0         0.0549             3.17            23.05              25.19               2.05
+   (modelo: par de arrastre de la huella = mu*N*SCRUB por rueda; el par de giro propio de la huella es mucho menor por huella de ~7 mm [S]. Los 2.38 y 19.95 mm son las palancas del CAD a 40 grados.)
+==============================================================================================================
+6. RESISTENCIA DE MATERIALES (cargas del CAD; el par del motor T es [D] y se barre)
+   Eje trasero Ø8: I = 201.1 mm4, W = 50.3 mm3 (seccion D ~40.2 mm3 [S]). Apoyos 608ZZ en x = +-90.5 ; ruedas en x = +-102 (voladizo 11.5 mm) ; engrane en x = 77.5
+   a) peso en la rueda: N = 4.70 N en voladizo 11.5 mm -> M = 54.0 N.mm ; sigma = 1.34 MPa
+   b) lateral en curva (mu=0.6): Fy = 2.82 N a r = 32 mm del eje -> par en el eje M = 90.2 N.mm (sigma 2.24 MPa)
+   c) engrane de eje: carga tangencial Ft = T/r_p (r_p = 12 mm), radial Fr = Ft tan20 ; reaccion en los rodamientos y flecha del eje (apoyado, L = 181 mm, a = 168.0, b = 13.0)
+       T(kg.cm)    Ft (N)   |F| (N) M_max N.mm  sigma_flex tau_torsion  flecha (mm)  R_rod_max N
+            2.0      16.3      17.4       210         5.2         2.4       0.0036         16.1
+            5.0      40.9      43.5       525        13.0         6.1       0.0090         40.4
+            8.0      65.4      69.6       839        20.9         9.8       0.0145         64.6
+           12.0      98.1     104.4      1259        31.3        14.6       0.0217         96.9
+      -> acero Ø8 (sigma_f admisible >> 100 MPa): coeficiente de seguridad > 10 incluso con T = 12 kg.cm. Flecha del eje < 0.02 mm: no afecta el engrane.
+   d) Rodamiento 608ZZ: catalogo (SKF 608, de memoria; confirmar): C = 3.45 kN, C0 = 1.37 kN [S]. Carga maxima calculada < 0.15 kN -> P/C0 < 0.11 ; vida L10 >> 1e6 rev.
+      Rodamiento 6809-2RS rueda: C y C0 del fabricante [D] (orden 3-5 kN); carga 4.7 N por rueda -> sobrado. Lo que SI importa en una rueda-rodamiento es el momento de vuelco por el empuje lateral:
+      Fy*r = 90.2 N.mm sobre un aro de solo 7 mm de ancho -> inclinacion del aro exterior por holgura radial interna (10-25 um [D]) del orden de 0.2-0.5 grados (camber/toe elastico). BAJO.
+   e) Dientes (Lewis), Y(16T, 20 grados) = 0.296 [S, tabla estandar], sigma_adm acero 12L14 = 150 MPa, aluminio 6061-T6 = 95 MPa [S, fatiga/seguridad]
+      piñon de direccion 16T m1 (cara 5 mm)          Ft_adm =  222.0 N -> par adm =  1.78 N.m =  18.1 kg.cm
+      engrane de motor 16T m1.5 (cara 5 mm)          Ft_adm =  333.0 N -> par adm =  4.00 N.m =  40.7 kg.cm
+      engrane de eje 16T m1.5 (cara 8 mm)            Ft_adm =  532.8 N -> par adm =  6.39 N.m =  65.2 kg.cm
+      diente de cremallera Al (raiz 2.48 mm, altura 2.25 mm, contacto 5 mm; carga en la punta): Ft_adm = 217 N
+      contacto Hertz piñon-cremallera con Ft =  20 N : p0 = 164 MPa (6061-T6 Al: aprox 2.8*sigma_y = 770 MPa admisible estatico; vida de fatiga menor)
+      contacto Hertz piñon-cremallera con Ft =  60 N : p0 = 284 MPa (6061-T6 Al: aprox 2.8*sigma_y = 770 MPa admisible estatico; vida de fatiga menor)
+      contacto Hertz piñon-cremallera con Ft = 150 N : p0 = 450 MPa (6061-T6 Al: aprox 2.8*sigma_y = 770 MPa admisible estatico; vida de fatiga menor)
+   f) Biela de acero 8 x 3 mm, L = 46 mm entre centros (agujeros Ø3.2)
+      Euler K=1.0 articulada-articulada (arandela+tuerca sin restriccion) Pcr dentro del plano = 125376 N ; FUERA del plano = 17631.0 N
+      Euler K=0.7 parcialmente empotrada (apriete de la tuerca) [S]       Pcr dentro del plano = 255869 N ; FUERA del plano = 35981.5 N
+      traccion: A_neta = 14.4 mm2 -> a sigma_y(acero a confirmar, 250 MPa [S]) soporta 3600 N
+      carga en la biela interior a 40 grados (tabla 5, mu 0.6-1.0): ver columna F_biela 40deg ; RETORNO al centro = COMPRESION (el piñon empuja la biela)
+   g) Espigon Ø5 de la mangueta (aluminio 6061, sigma_adm 95 MPa [S]); carga vertical N_del = 3.43 N en la mitad de la rueda a 6.5 mm de la pierna
+      M = 22.3 N.mm ; sigma = 1.82 MPa ; con factor dinamico x5 (golpe) = 9.1 MPa -> Cs = 10
+      pierna 4 x 11 mm, lateral Fy (mu 1.0) a ~27 mm de altura: sigma = 1.4 MPa
+   h) PLA [S]: E = 3000 MPa (XY), sigma_adm = 20 MPa (impresion 3D, ancho de capa); NO es dato del CAD
+      guia de cremallera: Ft_piñon =  20 N -> componente radial 7.6 N sobre 317 mm2 = 0.024 MPa (PLA admite >10) OK
+      guia de cremallera: Ft_piñon =  60 N -> componente radial 22.1 N sobre 317 mm2 = 0.070 MPa (PLA admite >10) OK
+      guia de cremallera: Ft_piñon = 150 N -> componente radial 54.9 N sobre 317 mm2 = 0.173 MPa (PLA admite >10) OK
+      bandeja como viga (apoyos y~19 y y~197, L = 178 mm, carga = peso total 16.3 N, I = 1385 mm4 con placa + 2 costillas): flecha 0.29 mm ; sigma = 0.49 MPa ; con x3 dinamico: 0.86 mm / 1.5 MPa
+      placa del servo/radar (PLA 4 mm, 50 x 23): peso servo+radar 20 g; a 5 g dinamicos 0.98 N sobre 2 mastiles de acero M3 (13 mm): trivial
+   i) Torsion de reaccion del motor de traccion (par T) sobre la placa de aluminio: 2xM3 a 17 mm: F por tornillo = T/(2*8.5 mm) -> T = 5 kg.cm: 29 N (cortante M3: > 3 kN) OK

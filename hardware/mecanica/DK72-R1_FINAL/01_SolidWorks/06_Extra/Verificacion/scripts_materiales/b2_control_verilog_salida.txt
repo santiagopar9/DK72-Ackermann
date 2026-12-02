@@ -1,0 +1,54 @@
+== control_traccion: duty para cada setpoint y velocidad real (cuentas/50 ms) ==
+sp\v_real     0    20    50    90   127   200   255
+sp=   5       50    50    50    50    61    97   125
+sp=  20       50    50    50    50    53    90   117
+sp=  50       50    50    50    50    50    75   102
+sp=  90       50    50    50    50    50    55    82
+sp= 127       63    53    50    50    50    50    64
+sp= -50       50    50    50    50    50    75   102
+-> con v_real=0 el duty maximo para sp<=127 es 63 (de 255) ; con v_real >> sp el duty SUBE (retroalimentacion positiva)
+-> la zona muerta TOL no se aplica: con v_real == sp el duty sigue siendo 50 (DUTY_MIN)
+
+== control_direccion: duty vs error (grados) ==
+error=  3  duty= 60 (23.4 %)
+error=  5  duty= 60 (23.4 %)
+error= 10  duty= 60 (23.4 %)
+error= 20  duty= 60 (23.4 %)
+error= 40  duty= 60 (23.4 %)
+error= 80  duty= 60 (23.4 %)
+error=160  duty= 60 (23.4 %)
+error=240  duty= 60 (23.4 %)
+error=254  duty= 63 (24.6 %)
+-> con errores <= 240 grados el duty es SIEMPRE 60/255 (23.4 %): lazo ON/OFF con banda muerta de +-2 grados. Error maximo util en el carro: ~40 grados (duty_prop=10)
+
+== as5600_a_grados ==
+crudo=   0 -> -128 grados (flotante: -128)
+crudo=1024 ->  -90 grados (flotante:  -90)
+crudo=1900 ->  -14 grados (flotante:  -14)
+crudo=2048 ->    0 grados (flotante:    0)
+crudo=2200 ->   13 grados (flotante:   13)
+crudo=3072 ->   90 grados (flotante:   90)
+crudo=4095 ->  127 grados (flotante:  127)
+-> si el AS5600 no responde (angulo_crudo queda en 0, reset del driver) => angulo_real = -128
+-> motor de direccion pedido hacia la derecha (in2) mientras 'puede_der'=True ; el lazo empuja contra el tope hasta que alguien lo apague
+-> envoltura (wrap): centro mecanico en crudo=4000 y giro de +10 grados (crudo=4000+114=4114 -> 18): lee -128 grados (esperado +10)
+
+== logica_auto con distancias ==
+izq=    0 der=    0 -> RETROCEDER
+izq=  800 der=  800 -> AVANZAR v=90 th=0
+izq=  300 der=  900 -> AVANZAR v=26 th=18
+izq=  150 der=  150 -> AVANZAR v=0 th=0
+izq=   99 der=   99 -> RETROCEDER
+izq=65535 der=65535 -> AVANZAR v=90 th=0
+izq= 8190 der= 8190 -> AVANZAR v=90 th=0
+-> con (0,0) (VL53 nunca 'listo') el modo Auto retrocede 500 ms, vuelve a evaluar y repite: bucle de reversa infinito
+
+== relacion giro del piñon (grados) -> rueda interior/exterior (CAD rev3) ==
+rueda interior  5  exterior  4.71  carrera  1.46 mm  piñon  10.5 grados  (pinon/interior = 2.09)
+rueda interior 10  exterior  8.88  carrera  2.81 mm  piñon  20.1 grados  (pinon/interior = 2.01)
+rueda interior 15  exterior 12.54  carrera  4.03 mm  piñon  28.9 grados  (pinon/interior = 1.93)
+rueda interior 20  exterior 15.69  carrera  5.10 mm  piñon  36.6 grados  (pinon/interior = 1.83)
+rueda interior 30  exterior 20.42  carrera  6.73 mm  piñon  48.2 grados  (pinon/interior = 1.61)
+rueda interior 35  exterior 21.94  carrera  7.26 mm  piñon  52.0 grados  (pinon/interior = 1.49)
+rueda interior 40  exterior 22.86  carrera  7.58 mm  piñon  54.3 grados  (pinon/interior = 1.36)
+-> LIMITE_GRADOS=20 aplicado al eje del piñon => carrera 2.79 mm => rueda interior solo 9.9 grados (CAD pide 35 nominal / 40 max)

@@ -1,0 +1,4 @@
+   +12.00         0.0000       0.0471
+   -> maximo volumen de interferencia en todo el barrido: 0.0000 mm3 ; distancia minima piñon-cremallera en |s|<=7.7 mm: 0.0463 mm ; maxima: 0.0473
+   [t=52s]
+FIN  t=52s

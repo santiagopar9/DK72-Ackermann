@@ -1,0 +1,28 @@
+DK72-R1  -  CARRO ACKERMANN + FPGA TANG NANO 9K   |   VERSION FINAL (rev3b, con topes axiales de traccion)
+
+>>> ARCHIVO PRINCIPAL: 00_ABRIR_ESTE__ENSAMBLE_COMPLETO_*.step (el carro completo, 242 piezas con colores). Todo lo demas es apoyo.
+Estudiante: santiagopar9  |  Ing. Mecatronica, UMNG   |   Unidades: mm   |   Origen: centro del eje trasero proyectado al piso
+
+CARPETA Autodesk Fusion
+  01_Ensamble/     ensamble completo (STEP a 0, 35 y 40 grados de giro) + DK72-R1_ensamble_movil.f3d (ensamble con uniones) y el script DK72_R1_movil.py; ver LEEME_FUSION.txt
+  02_Piezas_STEP/  76 piezas y tornilleria en STEP (incluye 3 nuevas: R1-03C collar de tope, R1-03D y R1-03E arandelas de empuje)
+  03_Vistas/       32 vistas (frente, atras, laterales, isometricas, explosionados)
+  04_Planos/       planos formato universidad: por pieza (76), por ensamble (13) y los dos PDF completos
+  05_Informacion/  tabla de medidas por pieza, calculos, informes
+  06_Extra/        Fuente_parametrica (codigo Python/CadQuery que genera todo desde r1_params.py) y Verificacion (informes de fisica y materiales)
+
+TOPES AXIALES DE LA TRACCION (rev3b)
+  - Collar de acero (R1-03C) en el lado izquierdo del eje trasero, a 0,2 mm de la chumacera izquierda, con prisionero M3x3 sobre el plano D.
+  - Arandela de empuje R1-03D (0,2 mm) entre el cuello del engrane de eje y la chumacera derecha; R1-03E (0,4 mm) entre la placa del motor y el engrane del motor.
+  - Entrada de dientes y distancia entre centros (24,000 mm) sin cambio: la traccion gira igual. Verificado: 0 interferencias a 0/35/40 grados, holgura minima 0,15 mm.
+  - El engrane del motor sigue sujeto hacia afuera solo por su prisionero (no hay espacio para un tope exterior sin un puente).
+
+SINCRONIA SOLIDWORKS - FUSION
+  Los dos modelos salen del MISMO archivo de parametros (06_Extra/Fuente_parametrica/r1_params.py). Si cambias una medida: editas r1_params.py,
+  python3 generar_todo.py, copias los STEP nuevos a las dos carpetas y verificar_sincronia.py debe dar SINCRONIA: OK.
+  Un cambio hecho a mano dentro de un programa no viaja solo: pasalo a r1_params.py y regenera.
+
+CONVENCION DE EJES
+  Carro:  +X derecha, +Y frente, +Z arriba (Fusion). SolidWorks: Y arriba, (x,y,z)carro -> (-x, z, y).
+
+ROTULOS: [RV] requisito verificado | [I] interpretacion | [S] supuesto | [D] dato desconocido (por medir).

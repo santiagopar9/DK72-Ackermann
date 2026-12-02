@@ -1,0 +1,75 @@
+====================================================================================================
+1. VALIDACION de common.giro_signed contra ensamble_r1._aplicar_giro_direccion (giro a la derecha)
+   angulo  5: max |dR|,|dt| = 0.00e+00
+   angulo 10: max |dR|,|dt| = 0.00e+00
+   angulo 20: max |dR|,|dt| = 0.00e+00
+   angulo 30: max |dR|,|dt| = 0.00e+00
+   angulo 35: max |dR|,|dt| = 0.00e+00
+   angulo 40: max |dR|,|dt| = 0.00e+00
+   -> giro_signed reproduce a ensamble_r1 con error maximo 0.00e+00 [RV]
+====================================================================================================
+2. PARAMETROS DE LA RELACION PINON-CREMALLERA [RV, de r1_params]
+   radio primitivo piñon = 8.000 mm (m=1.0, z=16)  ->  0.13963 mm de cremallera por grado de piñon  (= 8.000 mm/rad)
+   zona dentada de la cremallera = 11 dientes x 3.1416 mm = 34.56 mm  (x = +-17.28 desde el centro de la cremallera)
+   semi-ancho de contacto piñon/cremallera (circulo de cabeza r=9.0 vs punta de diente a +1.0): +-5.66 mm
+   -> carrera maxima por DENTADO (el piñon aun engrana el ultimo diente) = +-11.62 mm  [RV, formula]
+   carrera parametro CARRERA_MAX = 8.0 mm; largo cremallera = 76 mm
+====================================================================================================
+3. CINEMATICA MEDIDA EN EL CAD (colocaciones reales), giro a la derecha (+) y a la izquierda (-)
+   cmd |  int_CAD  ext_CAD | int_form ext_form |  rack_mm | pin_deg  mm/deg |   ideal_K     err_K | err_VIA |    ICR_x    ICR_y
+    +0 |   -0.000   -0.000 |    0.000    0.000 |   +0.000 |   +0.00     nan |     0.000    +0.000 |  +0.000 |      nan      nan
+    +5 |    5.000    4.709 |    5.000    4.709 |   -1.462 |  +10.47  0.1396 |     4.647    +0.062 |  +0.122 |   2854.7   -45.23
+   +10 |   10.000    8.878 |   10.000    8.878 |   -2.812 |  +20.14  0.1396 |     8.688    +0.190 |  +0.397 |   1420.9   -38.38
+   +15 |   15.000   12.538 |   15.000   12.538 |   -4.032 |  +28.88  0.1396 |    12.251    +0.287 |  +0.692 |    925.7   -27.99
+   +20 |   20.000   15.693 |   20.000   15.693 |   -5.104 |  +36.55  0.1396 |    15.440    +0.253 |  +0.886 |    668.1   -14.86
+   +25 |   25.000   18.328 |   25.000   18.328 |   -6.010 |  +43.04  0.1396 |    18.335    -0.007 |  +0.872 |    507.9     0.26
+   +30 |   30.000   20.420 |   30.000   20.420 |   -6.734 |  +48.23  0.1396 |    21.000    -0.579 |  +0.554 |    398.3    16.70
+   +35 |   35.000   21.941 |   35.000   21.941 |   -7.263 |  +52.02  0.1396 |    23.487    -1.546 |  -0.151 |    319.0    33.85
+   +40 |   40.000   22.862 |   40.000   22.862 |   -7.584 |  +54.32  0.1396 |    25.841    -2.979 |  -1.317 |    259.7    51.23
+    -5 |    5.000    4.709 |    5.000    4.709 |   +1.462 |  -10.47  0.1396 |     4.647    +0.062 |  +0.122 |  -2854.7   -45.23
+   -20 |   20.000   15.693 |   20.000   15.693 |   +5.104 |  -36.55  0.1396 |    15.440    +0.253 |  +0.886 |   -668.1   -14.86
+   -40 |   40.000   22.862 |   40.000   22.862 |   +7.584 |  -54.32  0.1396 |    25.841    -2.979 |  -1.317 |   -259.7    51.23
+   int/ext_CAD = guinada medida de las manguetas (grados horarios; en giro a izquierda se reporta en magnitud y 'interior' = rueda izquierda).
+   ideal_K: cot(ext) - cot(int) = K_PIV/L  (K_PIV = distancia entre pivotes = 172 mm).  err_K = ext_CAD - ideal.  err_VIA: usando VIA=204 (referencia).
+   ICR_x/ICR_y: interseccion de los ejes de las dos ruedas delanteras (CAD). Ackermann perfecto => ICR_y = 0 (sobre el eje trasero).
+====================================================================================================
+4. SIGNOS / SENTIDO DE GIRO / CERO RECTO [RV]
+   0 grados: yaw manguetas der/izq = -0.000000 / -0.000000 ; yaw ruedas = -0.000000 / -0.000000 ; rack x = 0.000000
+   +20 (derecha): yaw der=+20.00 izq=+15.69 (ambas horarias, positivas), rack dx=-5.10 -> la cremallera va hacia -X
+   -20 (izquierda): yaw der=-15.69 izq=-20.00 (ambas antihorarias, negativas), rack dx=+5.10 -> la cremallera va hacia +X
+   +20: vector de avance de la rueda derecha = (0.342, 0.940)  (x>0 = gira a la derecha)
+   -20: vector de avance de la rueda derecha = (-0.270, 0.963)  (x>0 = gira a la derecha)
+====================================================================================================
+5. COINCIDENCIA DE LOS PASADORES DE LAS BIELAS (CAD) a cada angulo: distancia entre el extremo de la biela y su agujero [RV]
+   (rack: agujero en x = +-E_RACK de la cremallera; mangueta: agujero (px,py) = (-+ARM_R sin30, -ARM_R cos30) en su sistema local)
+    +0: der(rack 0.000, brazo 0.000)  izq(rack 0.000, brazo 0.000) mm ; largos biela der/izq = 46.000 / 46.000
+   +10: der(rack 0.000, brazo 0.000)  izq(rack 0.000, brazo 0.000) mm ; largos biela der/izq = 46.000 / 46.000
+   +20: der(rack 0.000, brazo 0.000)  izq(rack 0.000, brazo 0.000) mm ; largos biela der/izq = 46.000 / 46.000
+   +30: der(rack 0.000, brazo 0.000)  izq(rack 0.000, brazo 0.000) mm ; largos biela der/izq = 46.000 / 46.000
+   +35: der(rack 0.000, brazo 0.000)  izq(rack 0.000, brazo 0.000) mm ; largos biela der/izq = 46.000 / 46.000
+   +40: der(rack 0.000, brazo 0.000)  izq(rack 0.000, brazo 0.000) mm ; largos biela der/izq = 46.000 / 46.000
+   -10: der(rack 0.000, brazo 0.000)  izq(rack 0.000, brazo 0.000) mm ; largos biela der/izq = 46.000 / 46.000
+   -20: der(rack 0.000, brazo 0.000)  izq(rack 0.000, brazo 0.000) mm ; largos biela der/izq = 46.000 / 46.000
+   -30: der(rack 0.000, brazo 0.000)  izq(rack 0.000, brazo 0.000) mm ; largos biela der/izq = 46.000 / 46.000
+   -40: der(rack 0.000, brazo 0.000)  izq(rack 0.000, brazo 0.000) mm ; largos biela der/izq = 46.000 / 46.000
+   -> peor desajuste de pasadores = 0.0000 mm [RV]
+====================================================================================================
+6. PALANCA EFECTIVA DE LA BIELA (punto muerto) y alcance cinematico mas alla de 40 grados [RV, formula]
+   brazo = vector pivote->pasador; palanca = |brazo x u_biela| (torque en la mangueta por newton de biela); 'mu' = angulo de transmision.
+  int      ext     rack palanca_d palanca_i      mu_d      mu_i
+    0    -0.00     0.00     17.32     17.32      60.0      60.0
+    5     5.00     4.71     16.15     18.22      53.8      65.7
+   10    10.00     8.88     14.75     18.86      47.5      70.5
+   15    15.00    12.54     13.13     19.29      41.0      74.7
+   20    20.00    15.69     11.31     19.58      34.4      78.3
+   25    25.00    18.33      9.30     19.76      27.7      81.2
+   30    30.00    20.42      7.12     19.87      20.8      83.4
+   35    35.00    21.94      4.80     19.92      13.9      85.0
+   40    40.00    22.86      2.38     19.95       6.8      86.0
+   (a 0 grados la palanca es ARM_R*cos(30) = 17.32 mm por brazo; se pierde palanca al acercarse a 90 grados de brazo: toggle)
+====================================================================================================
+7. CIRCULO DE GIRO desde la interseccion de los ejes delanteros (OJO: ese punto NO esta sobre el eje trasero por el error de Ackermann; el centro de giro real es s1d_radio_giro.py) [RV]
+   angulo 35: ICR = (319.0, 33.9) mm ; radio del centro del eje trasero = 320.8 mm ; rueda trasera interior = 217.0 ; exterior = 421.0 ; modelo bicicleta (params.radio_giro) = 383.3
+      circulo de giro del carro (todos los vertices del ensamble): radio exterior 467.6 mm (di_mangueta) ; radio interior 204.4 mm (eje_trasero) -> pasillo 263.2 mm
+   angulo 40: ICR = (259.7, 51.2) mm ; radio del centro del eje trasero = 264.7 mm ; rueda trasera interior = 157.7 ; exterior = 361.7 ; modelo bicicleta (params.radio_giro) = 336.8
+      circulo de giro del carro (todos los vertices del ensamble): radio exterior 406.2 mm (di_mangueta) ; radio interior 150.0 mm (buje_ext_tras_der) -> pasillo 256.2 mm

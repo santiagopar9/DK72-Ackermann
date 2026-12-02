@@ -1,0 +1,18 @@
+Archivo                            Orientacion      X mm     Y mm     Z mm  Apoyo mm2  Cant
+Arandela_M4                        tal cual          9.0      9.0      1.0         49     1
+C2_Soporte_Interior_Der            +90 sobre Y      20.0     17.0      8.0        180     1
+C2_Soporte_Interior_Izq            +90 sobre Y      20.0     17.0      8.0        180     1
+C_Soporte_Varillas_Der             +90 sobre X      20.0     20.0     12.0        264     1
+C_Soporte_Varillas_Izq             +90 sobre X      20.0     20.0     12.0        264     1
+Rodamiento_624ZZ                   tal cual         13.0     13.0      5.0        120     1
+Separador_M3_hex_21                +90 sobre X       6.4     21.0      5.5         67     1
+Tornillo_M3x10                     tal cual          5.5      5.5     13.0         24     1
+Tornillo_M3x12                     tal cual          5.5      5.5     15.0         24     1
+Tornillo_M3x25                     tal cual          5.5      5.5     27.0         24     1
+Tornillo_M3x6                      tal cual          5.5      5.5      9.0         24     1
+Tornillo_M3x8                      tal cual          5.5      5.5     11.0         24     1
+Tornillo_M3x8_mangueta             tal cual          5.5      5.5     11.0         24     1
+Tornillo_M4x28                     tal cual          7.0      7.0     32.0         38     1
+Tuerca_M3                          tal cual          6.4      5.5      2.4         19     1
+Tuerca_M4                          tal cual          8.1      7.0      3.2         30     1
+Varilla_D6x45                      +90 sobre Y      45.0      6.0      6.0         37     1

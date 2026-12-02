@@ -1,0 +1,83 @@
+// =====================================================================
+// tangnano9k_corte3.cst  -  DK72, Corte 3
+// Fuente de verdad: PCB_pinout_4.pdf (Camila, 15-nov-2026)
+// Propuesta de Patricia. Los NOMBRES de puerto deben coincidir EXACTO
+// con los de top.v del repositorio (no verificado: repo privado).
+// Regla: TODO puerto de top.v debe tener IO_LOC aqui. Si falta uno,
+// Gowin lo coloca solo en cualquier pin libre (incluso HDMI 68-75).
+// Bancos: 0, 1 y 2 = 3.3 V (LVCMOS33). Banco 3 = 1.8 V (solo rst_n).
+// Opcion de proyecto requerida: "Use SSPI as regular IO" (pin 54).
+// =====================================================================
+
+// -------- reloj y reset (sin cambios, no pasan por la PCB) --------
+IO_LOC  "clk"                 52;   // cristal 27 MHz de la placa
+IO_PORT "clk"                 IO_TYPE=LVCMOS33;
+IO_LOC  "rst_n"               3;    // boton S2, banco 3 = 1.8 V
+IO_PORT "rst_n"               IO_TYPE=LVCMOS18 PULL_MODE=UP;
+
+// ===================== HILERA IZQUIERDA (sin cambios) =================
+
+// -------- J1: driver A, traccion (L298N canal A / TB6612 A) --------
+IO_LOC  "ena_trasero"         25;   // PWM  (PWMA en TB6612)
+IO_PORT "ena_trasero"         IO_TYPE=LVCMOS33;
+IO_LOC  "in1_trasero"         29;   // sentido (AIN1)
+IO_PORT "in1_trasero"         IO_TYPE=LVCMOS33;
+IO_LOC  "in2_trasero"         30;   // sentido (AIN2)
+IO_PORT "in2_trasero"         IO_TYPE=LVCMOS33;
+
+// -------- J2: driver B, direccion (L298N canal B / TB6612 B) --------
+IO_LOC  "in3_delantero"       26;   // sentido (BIN1)
+IO_PORT "in3_delantero"       IO_TYPE=LVCMOS33;
+IO_LOC  "in4_delantero"       33;   // sentido (BIN2)
+IO_PORT "in4_delantero"       IO_TYPE=LVCMOS33;
+IO_LOC  "enb_delantero"       34;   // PWM  (PWMB)
+IO_PORT "enb_delantero"       IO_TYPE=LVCMOS33;
+
+// -------- I2C compartido: AS5600 (0x36) + 2x VL53L0X --------
+// Sin R5/R6 en la placa: dependen de las pull-ups de los modulos.
+IO_LOC  "scl"                 27;
+IO_PORT "scl"                 IO_TYPE=LVCMOS33;
+IO_LOC  "sda"                 28;
+IO_PORT "sda"                 IO_TYPE=LVCMOS33;
+
+// -------- XSHUT de los VL53L0X --------
+IO_LOC  "xshut_izquierdo"     36;
+IO_PORT "xshut_izquierdo"     IO_TYPE=LVCMOS33;
+IO_LOC  "xshut_derecho"       37;
+IO_PORT "xshut_derecho"       IO_TYPE=LVCMOS33;
+
+// -------- J3/J4: encoders (pull-up interno, como en el Corte 2) --------
+IO_LOC  "encoder_a_trasero"   42;
+IO_PORT "encoder_a_trasero"   IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "encoder_b_trasero"   51;
+IO_PORT "encoder_b_trasero"   IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "encoder_a_delantero" 53;
+IO_PORT "encoder_a_delantero" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "encoder_b_delantero" 54;   // grupo SSPI: requiere la opcion de arriba
+IO_PORT "encoder_b_delantero" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// ===================== HILERA DERECHA (NUEVO) =========================
+
+// -------- J11: HC-06 (antes 35 / 40) --------
+IO_LOC  "uart_rx"             76;   // <- TXD del HC-06. IOT37B, banco 0
+IO_PORT "uart_rx"             IO_TYPE=LVCMOS33 PULL_MODE=UP;   // linea en reposo = 1
+IO_LOC  "uart_tx"             77;   // -> RXD del HC-06. IOT37A, banco 0
+IO_PORT "uart_tx"             IO_TYPE=LVCMOS33;
+
+// -------- J13: servo SG90 (antes 41) --------
+IO_LOC  "servo_pwm"           48;   // IOR24B, banco 1
+IO_PORT "servo_pwm"           IO_TYPE=LVCMOS33;
+
+// -------- J12: HC-SR04 (antes 57 / 38) --------
+IO_LOC  "us_trig"             49;   // banco 1
+IO_PORT "us_trig"             IO_TYPE=LVCMOS33;
+IO_LOC  "us_echo"             31;   // banco 2, llega por el divisor R3/R4
+IO_PORT "us_echo"             IO_TYPE=LVCMOS33 PULL_MODE=NONE; // R4 ya fija el 0
+
+// -------- J18: STBY del TB6612 (antes 39) --------
+IO_LOC  "stby"                32;   // IOB15B, banco 2. R7 lo baja a 0 en el arranque
+IO_PORT "stby"                IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+
+// -------- ELIMINADOS respecto al .cst del 6-oct (quitarlos tambien de top.v) --------
+// debug_joy_atras 41, switch_fuente 38, buzzer 39,
+// led_direccional_izq 55, led_direccional_der 56

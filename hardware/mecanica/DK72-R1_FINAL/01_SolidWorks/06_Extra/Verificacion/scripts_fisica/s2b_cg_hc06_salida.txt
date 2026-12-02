@@ -1,0 +1,2 @@
+HC-06 posicion antigua (34, 18) = la de tabla_piezas.py: masa 1656.8 g, CG x=4.49 y=82.85 z=42.56
+HC-06 en su sitio actual (-47, 74.5): masa 1656.8 g, CG x=4.10 y=83.12 z=42.56

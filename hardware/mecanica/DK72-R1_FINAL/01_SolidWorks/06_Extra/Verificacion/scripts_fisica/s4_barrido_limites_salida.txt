@@ -1,0 +1,11 @@
+==============================================================================================================
+G. LIMITES de la direccion mas alla de 40 grados: solo cremallera/piñon/bielas colocadas a mano (el lazo cierra hasta el punto muerto).
+   (ver s1b_toggle.py para el limite cinematico exacto; aqui se verifica si algo del CAD choca ANTES de ese limite)
+   interior 40.2: interferencias nuevas 0 []
+   interior 40.5: interferencias nuevas 1 ['perno_ARMD x placa_dir_sup 0.11']
+   interior 41.0: interferencias nuevas 1 ['perno_ARMD x placa_dir_sup 0.65']
+   interior 42.0: interferencias nuevas 1 ['perno_ARMD x placa_dir_sup 2.46']
+   interior 43.0: interferencias nuevas 2 ['biela_der x sep25_1_194 0.06', 'perno_ARMD x placa_dir_sup 4.91']
+   interior 44.0: interferencias nuevas 2 ['biela_der x sep25_1_194 0.65', 'perno_ARMD x placa_dir_sup 7.78']
+   interior 44.7: interferencias nuevas 2 ['biela_der x sep25_1_194 1.46', 'perno_ARMD x placa_dir_sup 9.91']
+FIN  t=34s

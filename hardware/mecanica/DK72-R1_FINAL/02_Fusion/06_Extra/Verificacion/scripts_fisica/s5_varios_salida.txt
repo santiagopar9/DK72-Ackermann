@@ -1,0 +1,30 @@
+==============================================================================================================
+A. HOLGURAS DE LAS RUEDAS DELANTERAS (llanta, rodamiento, bujes, mangueta, tornillos del buje) CONTRA TODO LO QUE NO ES SU GRUPO, a 0, +-20, +-35, +-40
+   angulo  +0: D.mangueta -> placa_dir_inf 1.50 mm | I.mangueta -> placa_dir_inf 1.50 mm | D.buje_int -> placa_dir_inf 6.00 mm | I.buje_int -> placa_dir_inf 6.00 mm
+   angulo +20: D.mangueta -> placa_dir_inf 1.50 mm | I.mangueta -> placa_dir_inf 1.51 mm | D.buje_int -> placa_dir_inf 6.00 mm | I.buje_int -> placa_dir_inf 6.01 mm
+   angulo -20: I.mangueta -> placa_dir_inf 1.50 mm | D.mangueta -> placa_dir_inf 1.51 mm | I.buje_int -> placa_dir_inf 6.00 mm | D.buje_int -> placa_dir_inf 6.01 mm
+   angulo +35: I.mangueta -> placa_dir_inf 1.50 mm | D.mangueta -> placa_dir_inf 1.50 mm | D.llanta -> bandeja_base 5.64 mm | I.buje_int -> placa_dir_inf 6.00 mm
+   angulo -35: D.mangueta -> placa_dir_inf 1.50 mm | I.mangueta -> placa_dir_inf 1.50 mm | I.llanta -> bandeja_base 5.64 mm | D.buje_int -> placa_dir_inf 6.00 mm
+   angulo +40: I.mangueta -> placa_dir_inf 1.50 mm | D.mangueta -> placa_dir_inf 1.52 mm | D.llanta -> bandeja_base 4.15 mm | I.buje_int -> placa_dir_inf 6.00 mm
+   angulo -40: D.mangueta -> placa_dir_inf 1.50 mm | I.mangueta -> placa_dir_inf 1.52 mm | I.llanta -> bandeja_base 4.15 mm | D.buje_int -> placa_dir_inf 6.00 mm
+==============================================================================================================
+B. ALTURA LIBRE Y PISO (z = 0) a 0 grados
+   puntos mas bajos (todas las piezas): dd_llanta z=-0.00, di_llanta z=-0.00, llanta_tras_der z=-0.00, llanta_tras_izq z=-0.00, dd_rueda z=3.00, di_rueda z=3.00
+   puntos mas bajos del CHASIS (sin ruedas/bujes/manguetas): tornillo_buje_tras_der_2 z=9.55, tornillo_buje_tras_izq_2 z=9.55, engrane_eje z=18.51, chumacera_der z=19.00, chumacera_izq z=19.00, bandeja_base z=21.00
+   llantas: z minimo = llanta_tras_der -0.000, llanta_tras_izq -0.000, dd_llanta -0.000, di_llanta -0.000
+   -> la llanta toca el piso (z=0) ; distancia libre del chasis = 9.6 mm [RV]
+==============================================================================================================
+C. DATOS EXACTOS DE EJES Y PUNTOS PARA LAS RELACIONES DE POSICION (sistema del CARRO; SolidWorks: X_sw=-x, Y_sw=z, Z_sw=y)  [RV de r1_params]
+   Eje trasero            : recta por (0, 0, 32.0) direccion X ; apoyos 608 en x = +-90.5 ; ruedas traseras en x = +-102.0
+   Motor de traccion      : eje por (x, 20.785, 44.000) direccion X (inclinado 30 grados respecto a la linea eje-frente) ; punta del eje en x = 81.5
+   Engranes de traccion   : engrane_eje centro (x=73.5..81.5) ; engrane_motor x=73.5..78.5 ; 16T m=1.5 ; d primitivo 24 ; distancia entre centros 24.000 ; relacion 16:16 SENTIDOS OPUESTOS
+   Piñon / eje dirección  : eje por (0, y, 53.0) direccion Y ; cara del piñon y = 178.68..183.68 ; 16T m=1, d primitivo 16 ; recorrido de cremallera por vuelta = 50.265 mm
+   Cremallera             : linea primitiva z = 45.0 ; y de la barra = 175.68..183.68 (centro Y_RACK_CENTRO = 179.68) ; x = +-38 (76 mm), zona dentada +-17.28 ; pasadores en x = +-30
+   Pasadores de brazo     : (+-76.00, 179.68) a 0 grados ; pasadores de cremallera (+-30.0, 179.68) ; BIELA_L = 46.0 ; plano de las bielas z = 53.0..56.0
+   Pivotes (kingpin)      : ejes verticales por (+-86, 197) ; perno M4 de z=29 a 64 ; mangueta z=35..53 ; casquillos 3 y 4 mm
+   Rueda delantera        : eje por el pivote a z = 32, direccion X girada la guinada ; espigon Ø5 x = 95.5..117.0 ; rodamiento 6809 x = 98.5..105.5
+   Radar (SG90)           : eje vertical por (0, 209.0) ; bocina z = 88.1 ; barrido +-90 ; positivo = antihorario visto desde arriba
+   Plano del piso         : z = 0 (las 4 llantas lo tocan)
+==============================================================================================================
+D. RANGOS de las manguetas (guinada medida, grados horarios +) para el LIMITE ANGULAR de la relacion
+   mangueta derecha: de -22.86 (giro izq. 40) a 40.00 (giro der. 40) ; mangueta izquierda: de -40.00 a 22.86 ; cremallera: de 7.584 a -7.584 mm ; piñon: +-54.32 grados
