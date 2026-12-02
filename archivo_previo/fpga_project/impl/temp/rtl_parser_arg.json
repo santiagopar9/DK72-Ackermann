@@ -1,0 +1,52 @@
+{
+    "Device": "GW1NR-9C",
+    "Files": [
+        {
+            "Path": "C:/Users/Santiago/Downloads/fpga_project/src/eje_delantero_posicion.v",
+            "Type": "verilog"
+        },
+        {
+            "Path": "C:/Users/Santiago/Downloads/fpga_project/src/eje_trasero_sentido.v",
+            "Type": "verilog"
+        },
+        {
+            "Path": "C:/Users/Santiago/Downloads/fpga_project/src/eje_trasero_velocidad.v",
+            "Type": "verilog"
+        },
+        {
+            "Path": "C:/Users/Santiago/Downloads/fpga_project/src/fake_ads1115.v",
+            "Type": "verilog"
+        },
+        {
+            "Path": "C:/Users/Santiago/Downloads/fpga_project/src/i2c_ads1115.v",
+            "Type": "verilog"
+        },
+        {
+            "Path": "C:/Users/Santiago/Downloads/fpga_project/src/joystick_decoder.v",
+            "Type": "verilog"
+        },
+        {
+            "Path": "C:/Users/Santiago/Downloads/fpga_project/src/pwm.v",
+            "Type": "verilog"
+        },
+        {
+            "Path": "C:/Users/Santiago/Downloads/fpga_project/src/quad_decoder.v",
+            "Type": "verilog"
+        },
+        {
+            "Path": "C:/Users/Santiago/Downloads/fpga_project/src/top.v",
+            "Type": "verilog"
+        },
+        {
+            "Path": "C:/Users/Santiago/Downloads/fpga_project/src/eje_delantero_sentido.v",
+            "Type": "verilog"
+        }
+    ],
+    "IncludePath": [
+    ],
+    "LoopLimit": 2000,
+    "ResultFile": "C:/Users/Santiago/Downloads/fpga_project/impl/temp/rtl_parser.result",
+    "Top": "",
+    "VerilogStd": "verilog_2001",
+    "VhdlStd": "vhdl_93"
+}

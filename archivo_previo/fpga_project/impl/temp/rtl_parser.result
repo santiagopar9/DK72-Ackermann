@@ -1,0 +1,92 @@
+[
+    {
+        "InstFile": "C:/Users/Santiago/Downloads/fpga_project/src/eje_delantero_posicion.v",
+        "InstLine": 1,
+        "InstName": "eje_delantero_posicion",
+        "ModuleFile": "C:/Users/Santiago/Downloads/fpga_project/src/eje_delantero_posicion.v",
+        "ModuleLine": 1,
+        "ModuleName": "eje_delantero_posicion"
+    },
+    {
+        "InstFile": "C:/Users/Santiago/Downloads/fpga_project/src/top.v",
+        "InstLine": 6,
+        "InstName": "top",
+        "ModuleFile": "C:/Users/Santiago/Downloads/fpga_project/src/top.v",
+        "ModuleLine": 6,
+        "ModuleName": "top",
+        "SubInsts": [
+            {
+                "InstFile": "C:/Users/Santiago/Downloads/fpga_project/src/top.v",
+                "InstLine": 54,
+                "InstName": "lector_joystick",
+                "ModuleFile": "C:/Users/Santiago/Downloads/fpga_project/src/i2c_ads1115.v",
+                "ModuleLine": 8,
+                "ModuleName": "i2c_ads1115"
+            },
+            {
+                "InstFile": "C:/Users/Santiago/Downloads/fpga_project/src/top.v",
+                "InstLine": 77,
+                "InstName": "decodificador",
+                "ModuleFile": "C:/Users/Santiago/Downloads/fpga_project/src/joystick_decoder.v",
+                "ModuleLine": 13,
+                "ModuleName": "joystick_decoder"
+            },
+            {
+                "InstFile": "C:/Users/Santiago/Downloads/fpga_project/src/top.v",
+                "InstLine": 96,
+                "InstName": "trasero_sentido",
+                "ModuleFile": "C:/Users/Santiago/Downloads/fpga_project/src/eje_trasero_sentido.v",
+                "ModuleLine": 1,
+                "ModuleName": "eje_trasero_sentido"
+            },
+            {
+                "InstFile": "C:/Users/Santiago/Downloads/fpga_project/src/top.v",
+                "InstLine": 104,
+                "InstName": "trasero_velocidad",
+                "ModuleFile": "C:/Users/Santiago/Downloads/fpga_project/src/eje_trasero_velocidad.v",
+                "ModuleLine": 1,
+                "ModuleName": "eje_trasero_velocidad"
+            },
+            {
+                "InstFile": "C:/Users/Santiago/Downloads/fpga_project/src/top.v",
+                "InstLine": 112,
+                "InstName": "pwm_trasero",
+                "ModuleFile": "C:/Users/Santiago/Downloads/fpga_project/src/pwm.v",
+                "ModuleLine": 6,
+                "ModuleName": "pwm"
+            },
+            {
+                "InstFile": "C:/Users/Santiago/Downloads/fpga_project/src/top.v",
+                "InstLine": 119,
+                "InstName": "delantero_sentido",
+                "ModuleFile": "C:/Users/Santiago/Downloads/fpga_project/src/eje_delantero_sentido.v",
+                "ModuleLine": 1,
+                "ModuleName": "eje_delantero_sentido"
+            },
+            {
+                "InstFile": "C:/Users/Santiago/Downloads/fpga_project/src/top.v",
+                "InstLine": 133,
+                "InstName": "decoder_trasero",
+                "ModuleFile": "C:/Users/Santiago/Downloads/fpga_project/src/quad_decoder.v",
+                "ModuleLine": 14,
+                "ModuleName": "quad_decoder"
+            },
+            {
+                "InstFile": "C:/Users/Santiago/Downloads/fpga_project/src/top.v",
+                "InstLine": 142,
+                "InstName": "decoder_delantero",
+                "ModuleFile": "C:/Users/Santiago/Downloads/fpga_project/src/quad_decoder.v",
+                "ModuleLine": 14,
+                "ModuleName": "quad_decoder"
+            },
+            {
+                "InstFile": "C:/Users/Santiago/Downloads/fpga_project/src/top.v",
+                "InstLine": 158,
+                "InstName": "pwm_delantero",
+                "ModuleFile": "C:/Users/Santiago/Downloads/fpga_project/src/pwm.v",
+                "ModuleLine": 6,
+                "ModuleName": "pwm"
+            }
+        ]
+    }
+]

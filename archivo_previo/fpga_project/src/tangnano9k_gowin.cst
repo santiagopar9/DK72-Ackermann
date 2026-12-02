@@ -1,0 +1,76 @@
+// tangnano9k.cst
+// Constraints de pines fisicos para el proyecto carrito (Tang Nano 9K, GW1NR-9C).
+// Generado a partir de la tabla de pines ya verificada contra la serigrafia
+// fisica de la placa. Coincide exactamente con los nombres de puerto de
+// top.v -- no cambies un nombre en uno sin cambiarlo en el otro.
+
+// -------- reloj y reset --------
+IO_LOC  "clk"           52;
+IO_PORT "clk"           IO_TYPE=LVCMOS33;
+
+IO_LOC  "rst_n"         3;
+IO_PORT "rst_n"         IO_TYPE=LVCMOS18 PULL_MODE=UP;
+
+// -------- interruptor general y finales de carrera --------
+// PULL_MODE=UP + switch/NC hacia GND: en reposo leen 1, activados leen 0.
+IO_LOC  "en_general"    41;
+IO_PORT "en_general"    IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+IO_LOC  "limite_izq"    35;
+IO_PORT "limite_izq"    IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+IO_LOC  "limite_der"    40;
+IO_PORT "limite_der"    IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// -------- encoders de los motores --------
+IO_LOC  "encoder_a_trasero"    42;
+IO_PORT "encoder_a_trasero"    IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+IO_LOC  "encoder_b_trasero"    51;
+IO_PORT "encoder_b_trasero"    IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+IO_LOC  "encoder_a_delantero"  53;
+IO_PORT "encoder_a_delantero"  IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+IO_LOC  "encoder_b_delantero"  54;
+IO_PORT "encoder_b_delantero"  IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// -------- I2C hacia el ADS1115 --------
+IO_LOC  "scl"           27;
+IO_PORT "scl"           IO_TYPE=LVCMOS33;
+
+IO_LOC  "sda"           28;
+IO_PORT "sda"           IO_TYPE=LVCMOS33;
+
+// -------- L298N, canal A: eje trasero (traccion) --------
+IO_LOC  "in1_trasero"   29;
+IO_PORT "in1_trasero"   IO_TYPE=LVCMOS33;
+
+IO_LOC  "in2_trasero"   30;
+IO_PORT "in2_trasero"   IO_TYPE=LVCMOS33;
+
+IO_LOC  "ena_trasero"   25;
+IO_PORT "ena_trasero"   IO_TYPE=LVCMOS33;
+
+// -------- L298N, canal B: eje delantero (direccion) --------
+IO_LOC  "in3_delantero" 26;
+IO_PORT "in3_delantero" IO_TYPE=LVCMOS33;
+
+IO_LOC  "in4_delantero" 33;
+IO_PORT "in4_delantero" IO_TYPE=LVCMOS33;
+
+IO_LOC  "enb_delantero" 34;
+IO_PORT "enb_delantero" IO_TYPE=LVCMOS33;
+
+// -------- LEDs de debug del joystick (integrados en la placa, activos en bajo) --------
+IO_LOC  "led_izq"       11;
+IO_PORT "led_izq"       IO_TYPE=LVCMOS18;
+
+IO_LOC  "led_der"       13;
+IO_PORT "led_der"       IO_TYPE=LVCMOS18;
+
+IO_LOC  "led_f"         14;
+IO_PORT "led_f"         IO_TYPE=LVCMOS18;
+
+IO_LOC  "led_r"         15;
+IO_PORT "led_r"         IO_TYPE=LVCMOS18;

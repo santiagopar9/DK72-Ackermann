@@ -1,0 +1,23 @@
+<?xml version="1" encoding="UTF-8"?>
+<!DOCTYPE gowin-fpga-project>
+<Project>
+    <Template>FPGA</Template>
+    <Version>5</Version>
+    <Device name="GW1NR-9C" pn="GW1NR-LV9QN88PC6/I5">gw1nr9c-004</Device>
+    <FileList>
+        <File path="src/eje_delantero_posicion.v" type="file.verilog" enable="1"/>
+        <File path="src/eje_delantero_sentido.v" type="file.verilog" enable="1"/>
+        <File path="src/eje_trasero_sentido.v" type="file.verilog" enable="1"/>
+        <File path="src/eje_trasero_velocidad.v" type="file.verilog" enable="1"/>
+        <File path="src/fake_ads1115.v" type="file.verilog" enable="1"/>
+        <File path="src/i2c_ads1115.v" type="file.verilog" enable="1"/>
+        <File path="src/joystick_decoder.v" type="file.verilog" enable="1"/>
+        <File path="src/pwm.v" type="file.verilog" enable="1"/>
+        <File path="src/quad_decoder.v" type="file.verilog" enable="1"/>
+        <File path="src/top.v" type="file.verilog" enable="1"/>
+        <File path="src/tangnano9k_gowin.cst" type="file.cst" enable="1"/>
+        <File path="src/build.ps1" type="file.other" enable="1"/>
+        <File path="src/sim_encoder.out" type="file.other" enable="1"/>
+        <File path="src/tb_quad_decoder.vcd" type="file.other" enable="1"/>
+    </FileList>
+</Project>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Module name="top" Lut="22" T_Register="102(0)" T_Alu="22(0)" T_Lut="231(22)">
+ <SubModule name="lector_joystick" Register="94" Alu="15" Lut="151" T_Register="94(94)" T_Alu="15(15)" T_Lut="151(151)"/>
+ <SubModule name="trasero_sentido" Lut="2" T_Lut="2(2)"/>
+ <SubModule name="pwm_trasero" Register="8" Lut="50" T_Register="8(8)" T_Lut="50(50)"/>
+ <SubModule name="delantero_sentido" Lut="2" T_Lut="2(2)"/>
+ <SubModule name="pwm_delantero" Alu="7" Lut="4" T_Alu="7(7)" T_Lut="4(4)"/>
+</Module>
