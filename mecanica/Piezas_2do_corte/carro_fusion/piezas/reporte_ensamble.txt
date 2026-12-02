@@ -1,0 +1,110 @@
+Ensamble completo del carro (rev. 7, chasis partido)
+A2_Chasis_Q1_Del_Der: 61153.79 mm3 (esperado 61153.79) OK | 46 agujeros M3 en el total, recorte de rueda (89.0, 70.5, 101.0, 147.5)
+A2_Chasis_Q2_Del_Izq: 60148.79 mm3 (esperado 60148.79) OK | 46 agujeros M3 en el total, recorte de rueda (89.0, 70.5, 101.0, 147.5)
+A2_Chasis_Q3_Tras_Der: 59568.96 mm3 (esperado 59568.96) OK | 46 agujeros M3 en el total, recorte de rueda (89.0, 70.5, 101.0, 147.5)
+A2_Chasis_Q4_Tras_Izq: 58692.64 mm3 (esperado 58692.64) OK | 46 agujeros M3 en el total, recorte de rueda (89.0, 70.5, 101.0, 147.5)
+B_Soporte_Motor_Direccion: 14952.40 mm3 (esperado 14958.40) OK
+D_Cremallera: 15222.18 mm3 (esperado 15222.18) OK
+E_Pinon: 2765.80 mm3 (esperado 2765.80) OK
+J_Soporte_Motor_Traccion: 15240.40 mm3 (esperado 15246.40) OK
+M_Eje_Trasero: 2901.83 mm3 (esperado 2901.83) OK
+N_Soporte_AS5600: 7070.40 mm3 (esperado 7070.40) OK
+C_Soporte_Varillas_Izq: 2424.07 mm3 (esperado 2424.09) OK
+C_Soporte_Varillas_Der: 2424.07 mm3 (esperado 2424.09) OK
+C2_Soporte_Interior_Izq: 1416.10 mm3 (esperado 1416.10) OK
+C2_Soporte_Interior_Der: 1416.10 mm3 (esperado 1416.10) OK
+F_Biela_Izq: 1660.93 mm3 (esperado 1659.41) OK
+G_Mangueta_Izq: 1277.47 mm3 (esperado 1277.56) OK
+F_Biela_Der: 1660.93 mm3 (esperado 1661.78) OK
+G_Mangueta_Der: 1277.47 mm3 (esperado 1277.56) OK
+K_Engrane_Eje: 3357.57 mm3 (esperado 3357.57) OK
+K_Engrane_Motor: 3357.57 mm3 (esperado 3357.57) OK
+L_Llanta_Trasera_Der: 32192.10 mm3 (esperado 32192.10) OK
+L_Llanta_Trasera_Izq: 32192.10 mm3 (esperado 32192.10) OK
+Centrado chip AS5600: X 0.000, Z 27.000 (eje del piñon X 0, Z 27), Y 139.42..141.17 -> OK
+Centrado PCB AS5600: X 0.000, Z 27.000 (eje del piñon X 0, Z 27), Y 141.17..142.77 -> OK
+Centrado iman: X 0.000, Z 27.000 (eje del piñon X 0, Z 27), Y 134.92..137.42 -> OK
+Separacion cara del iman - cara del chip: 2.000 mm (objetivo 2.0; el AS5600 pide 0.5 a 3 mm) OK
+O1_Union_Y: 9420.44 mm3 (esperado 9420.44) OK
+O2_Union_X_Del: 3788.15 mm3 (esperado 3788.15) OK
+O3_Union_B: 4358.15 mm3 (esperado 4358.15) OK
+O4_Union_N: 1868.15 mm3 (esperado 1868.15) OK
+O5_Union_X_Tras: 8814.22 mm3 (esperado 8814.22) OK
+Herrajes: 128 ocurrencias de 13 tipos
+Interferencias de volumen (solo piezas impresas): 0
+Interferencias de volumen (todas las piezas y herrajes): 16
+  - B_Soporte_Motor_Direccion_1  x  Tornillo_M3x12_4  (3.618 mm3)
+  - B_Soporte_Motor_Direccion_1  x  Tornillo_M3x12_4  (3.618 mm3)
+  - J_Soporte_Motor_Traccion_1  x  Tornillo_M3x12_4  (3.618 mm3)
+  - J_Soporte_Motor_Traccion_1  x  Tornillo_M3x12_4  (3.618 mm3)
+  - N_Soporte_AS5600_1  x  Tornillo_M3x6_4  (3.032 mm3)
+  - N_Soporte_AS5600_1  x  Tornillo_M3x6_4  (3.032 mm3)
+  - N_Soporte_AS5600_1  x  Tornillo_M3x6_4  (3.032 mm3)
+  - N_Soporte_AS5600_1  x  Tornillo_M3x6_4  (3.032 mm3)
+  - G_Mangueta_Izq_1  x  Tornillo_M3x8_mangueta_4  (2.757 mm3)
+  - G_Mangueta_Izq_1  x  Tornillo_M3x8_mangueta_4  (2.757 mm3)
+  - G_Mangueta_Der_1  x  Tornillo_M3x8_mangueta_4  (2.757 mm3)
+  - G_Mangueta_Der_1  x  Tornillo_M3x8_mangueta_4  (2.757 mm3)
+  - Separador_M3_hex_21_2  x  Tornillo_M3x8_24  (28.274 mm3)
+  - Separador_M3_hex_21_2  x  Tornillo_M3x10_24  (42.412 mm3)
+  - Separador_M3_hex_21_2  x  Tornillo_M3x8_24  (28.274 mm3)
+  - Separador_M3_hex_21_2  x  Tornillo_M3x10_24  (42.412 mm3)
+Ocurrencias: 166 | cuerpos: 166 | caja total X -129.5..129.5, Y -150.0..160.0, Z -5.5..59.5
+OK    grupo rigido chasis y piezas fijas
+OK    grupo rigido piñon de direccion + iman + eje del motor
+OK    grupo rigido cremallera + pasadores
+OK    grupo rigido mangueta Der
+OK    grupo rigido llanta delantera Der
+OK    grupo rigido mangueta Izq
+OK    grupo rigido llanta delantera Izq
+OK    grupo rigido engrane del motor de traccion + eje del motor
+OK    grupo rigido eje trasero + engrane + llantas
+OK    junta giro del piñon de direccion
+OK    junta deslizamiento de la cremallera
+OK    junta giro del pivote Der
+OK    junta giro de la llanta delantera Der
+OK    junta giro del pivote Izq
+OK    junta giro de la llanta delantera Izq
+OK    junta giro del piñon de traccion
+OK    junta giro del eje trasero
+OK    vinculo piñon de direccion <-> cremallera (1 rad = 10.5 mm)
+OK    vinculo piñon de traccion <-> eje trasero (1:1, sentidos opuestos)
+OK    vinculo cremallera <-> biela Der (19.9 grados a 7.5 mm)
+OK    vinculo cremallera <-> biela Izq (15.5 grados a 7.5 mm)
+OK    prueba: desplazar la cremallera
+   d=+7.5 mm -> cremallera 7.50 mm; rueda Der -19.90 gr; rueda Izq -15.50 gr
+   d=+3.0 mm -> cremallera 3.00 mm; rueda Der -7.96 gr; rueda Izq -6.20 gr
+   d=-3.0 mm -> cremallera -3.00 mm; rueda Der 7.96 gr; rueda Izq 6.20 gr
+   d=-7.5 mm -> cremallera -7.50 mm; rueda Der 19.90 gr; rueda Izq 15.50 gr
+   (Ackermann ideal: 7.5 mm -> 19.90 / 15.50; 3 mm -> 7.56 / 6.80, rueda interior primero)
+OK    prueba: interferencias con las ruedas giradas al maximo
+   cremallera +7.5 mm: 0 interferencias sin contar roscas
+   cremallera -7.5 mm: 0 interferencias sin contar roscas
+   cremallera +8.0 mm: 0 interferencias sin contar roscas
+      tope +8.0 mm: distancia minima llanta Der - chasis = 4.43 mm (objetivo >= 3) OK
+      tope +8.0 mm: corredera - bloque C_Der = 0.000 mm (0 = apoyada en el tope) OK
+      tope +8.0 mm: distancia minima llanta Izq - chasis = 6.09 mm (objetivo >= 3) OK
+      tope +8.0 mm: corredera - bloque C2_Izq = 0.000 mm (0 = apoyada en el tope) OK
+   cremallera -8.0 mm: 0 interferencias sin contar roscas
+      tope -8.0 mm: distancia minima llanta Der - chasis = 4.07 mm (objetivo >= 3) OK
+      tope -8.0 mm: corredera - bloque C2_Der = 0.000 mm (0 = apoyada en el tope) OK
+      tope -8.0 mm: distancia minima llanta Izq - chasis = 6.49 mm (objetivo >= 3) OK
+      tope -8.0 mm: corredera - bloque C_Izq = 0.000 mm (0 = apoyada en el tope) OK
+OK    prueba: girar el piñon de direccion
+   piñon 0.5 rad -> cremallera -5.24 mm; rueda Der 13.91 gr; rueda Izq 10.83 gr
+OK    prueba: girar el piñon de traccion
+   piñon de traccion 90 gr -> eje trasero -90.00 gr, engrane del eje -90.00 gr, llanta trasera Der -90.00 gr
+OK    herraje Arandela_M4: 49.10 mm3 por pieza
+OK    herraje Rodamiento_624ZZ: 600.83 mm3 por pieza
+OK    herraje Separador_M3_hex_21: 550.14 mm3 por pieza
+OK    herraje Tornillo_M3x10: 141.96 mm3 por pieza
+OK    herraje Tornillo_M3x12: 156.10 mm3 por pieza
+OK    herraje Tornillo_M3x25: 240.92 mm3 por pieza
+OK    herraje Tornillo_M3x6: 113.69 mm3 por pieza
+OK    herraje Tornillo_M3x8: 127.82 mm3 por pieza
+OK    herraje Tornillo_M3x8_mangueta: 127.82 mm3 por pieza
+OK    herraje Tornillo_M4x28: 505.80 mm3 por pieza
+OK    herraje Tuerca_M3: 45.91 mm3 por pieza
+OK    herraje Tuerca_M4: 95.58 mm3 por pieza
+OK    herraje Varilla_D6x45: 1272.35 mm3 por pieza
+FINAL: 29 partes impresas, 8 compradas/referencia, 17 de tornilleria y topes (carpeta final)

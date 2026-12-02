@@ -1,0 +1,589 @@
+<title>Netlist Carrito Ackermann</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+  :root{
+    --bg: #f3f6f3;
+    --bg-raised: #ffffff;
+    --ink: #172119;
+    --ink-soft: #4b5850;
+    --line: #d3ddd5;
+    --line-soft: #e5ece6;
+    --accent: #0f6b4c;
+    --accent-soft: #e2f0e8;
+    --accent-ink: #0a4a35;
+
+    --ok-bg: #e2f0e8; --ok-ink: #146c43; --ok-dot:#1f9d5c;
+    --doc-bg: #eef2fb; --doc-ink: #33508f; --doc-dot:#4d6fc4;
+    --pend-bg: #fdeee0; --pend-ink: #9a4d12; --pend-dot:#e08a2b;
+
+    --c-i2c: #1c8c8c;
+    --c-power: #c1432e;
+    --c-motor: #b8722e;
+    --c-uart: #6a5aa8;
+    --c-encoder: #8c4f7a;
+    --c-digital: #2f7a4f;
+
+    --shadow: 0 1px 2px rgba(20,30,24,.06), 0 6px 20px -8px rgba(20,30,24,.18);
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #121713;
+      --bg-raised: #182019;
+      --ink: #e7ece8;
+      --ink-soft: #a9b6ac;
+      --line: #2b362e;
+      --line-soft: #202a23;
+      --accent: #4fb98a;
+      --accent-soft: #1b2d24;
+      --accent-ink: #7fd2a8;
+
+      --ok-bg: #17301f; --ok-ink: #7fd2a8; --ok-dot:#3fbd7d;
+      --doc-bg: #182338; --doc-ink: #9db3ef; --doc-dot:#6f8fdb;
+      --pend-bg: #32210f; --pend-ink: #f0ac6a; --pend-dot:#e08a2b;
+
+      --c-i2c: #4fc9c9;
+      --c-power: #f0715a;
+      --c-motor: #e0a165;
+      --c-uart: #a597e0;
+      --c-encoder: #d089bd;
+      --c-digital: #6bc492;
+
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px -10px rgba(0,0,0,.5);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #121713;
+    --bg-raised: #182019;
+    --ink: #e7ece8;
+    --ink-soft: #a9b6ac;
+    --line: #2b362e;
+    --line-soft: #202a23;
+    --accent: #4fb98a;
+    --accent-soft: #1b2d24;
+    --accent-ink: #7fd2a8;
+
+    --ok-bg: #17301f; --ok-ink: #7fd2a8; --ok-dot:#3fbd7d;
+    --doc-bg: #182338; --doc-ink: #9db3ef; --doc-dot:#6f8fdb;
+    --pend-bg: #32210f; --pend-ink: #f0ac6a; --pend-dot:#e08a2b;
+
+    --c-i2c: #4fc9c9;
+    --c-power: #f0715a;
+    --c-motor: #e0a165;
+    --c-uart: #a597e0;
+    --c-encoder: #d089bd;
+    --c-digital: #6bc492;
+
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px -10px rgba(0,0,0,.5);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'IBM Plex Sans', system-ui, sans-serif;
+    font-size:15px; line-height:1.55;
+  }
+  h1,h2,h3{font-family:'IBM Plex Mono','IBM Plex Sans',monospace; text-wrap:balance; margin:0;}
+  code, .mono, table{font-family:'IBM Plex Mono', monospace;}
+  a{color:var(--accent-ink);}
+
+  .wrap{max-width:960px; margin:0 auto; padding:0 24px 80px;}
+
+  header.top{
+    border-bottom:1px solid var(--line);
+    background:var(--bg-raised);
+    position:sticky; top:0; z-index:5;
+  }
+  .top-inner{max-width:960px; margin:0 auto; padding:18px 24px 14px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent-ink); margin-bottom:6px;
+  }
+  h1{font-size:26px; font-weight:600; letter-spacing:-.01em;}
+  .sub{color:var(--ink-soft); font-size:14px; margin-top:6px; max-width:62ch;}
+
+  nav.jump{
+    display:flex; flex-wrap:wrap; gap:2px 4px; margin-top:14px;
+    border-top:1px solid var(--line-soft); padding-top:12px;
+  }
+  nav.jump a{
+    font-size:12.5px; text-decoration:none; color:var(--ink-soft);
+    padding:5px 10px; border-radius:6px; white-space:nowrap;
+  }
+  nav.jump a:hover{background:var(--accent-soft); color:var(--accent-ink);}
+
+  section{padding:44px 0; border-bottom:1px solid var(--line-soft);}
+  section:last-of-type{border-bottom:none;}
+  .s-head{display:flex; align-items:baseline; gap:12px; margin-bottom:6px;}
+  .s-num{font-family:'IBM Plex Mono',monospace; color:var(--ink-soft); font-size:13px;}
+  h2{font-size:19px; font-weight:600;}
+  .s-desc{color:var(--ink-soft); font-size:13.5px; max-width:66ch; margin:6px 0 22px;}
+
+  /* status pills */
+  .pill{
+    display:inline-flex; align-items:center; gap:5px;
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:600;
+    letter-spacing:.03em; padding:2px 8px 2px 6px; border-radius:99px; white-space:nowrap;
+  }
+  .pill::before{content:""; width:6px; height:6px; border-radius:50%; flex:none;}
+  .pill.ok{background:var(--ok-bg); color:var(--ok-ink);}
+  .pill.ok::before{background:var(--ok-dot);}
+  .pill.doc{background:var(--doc-bg); color:var(--doc-ink);}
+  .pill.doc::before{background:var(--doc-dot);}
+  .pill.pend{background:var(--pend-bg); color:var(--pend-ink);}
+  .pill.pend::before{background:var(--pend-dot);}
+
+  .legend{display:flex; flex-wrap:wrap; gap:8px 18px; margin:18px 0 0; font-size:12px; color:var(--ink-soft);}
+  .legend span{display:inline-flex; align-items:center; gap:6px;}
+
+  /* tables */
+  .tbl-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--bg-raised); box-shadow:var(--shadow);}
+  table{width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums;}
+  thead th{
+    text-align:left; font-weight:600; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--ink-soft); padding:10px 14px; border-bottom:1px solid var(--line); white-space:nowrap;
+  }
+  tbody td{padding:10px 14px; border-bottom:1px solid var(--line-soft); vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:var(--accent-soft);}
+  td.pin{font-weight:600; color:var(--accent-ink);}
+  td.sig{font-weight:500;}
+  .note{font-family:'IBM Plex Sans',sans-serif; color:var(--ink-soft); font-size:12px;}
+  .grp-title{
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:600; letter-spacing:.05em;
+    text-transform:uppercase; color:var(--ink-soft); margin:26px 0 8px; display:flex; align-items:center; gap:8px;
+  }
+  .grp-title:first-child{margin-top:0;}
+  .grp-title .swatch{width:10px; height:10px; border-radius:3px; flex:none;}
+
+  /* diagram */
+  figure{margin:0;}
+  .diagram-card{
+    border:1px solid var(--line); border-radius:12px; background:var(--bg-raised);
+    box-shadow:var(--shadow); padding:18px 18px 8px;
+  }
+  svg.diagram{width:100%; height:auto; display:block;}
+  figcaption{font-size:12.5px; color:var(--ink-soft); padding:12px 4px 4px;}
+
+  /* passives */
+  .grid-cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px;}
+  .card{
+    border:1px solid var(--line); border-radius:10px; background:var(--bg-raised); box-shadow:var(--shadow);
+    padding:14px 16px;
+  }
+  .card h3{font-size:13px; font-weight:600; margin-bottom:4px;}
+  .card .qty{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--accent-ink); margin-bottom:6px; display:block;}
+  .card p{margin:0; font-size:12.5px; color:var(--ink-soft); line-height:1.5;}
+
+  /* assembly order */
+  ol.steps{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0;}
+  ol.steps li{
+    display:grid; grid-template-columns:34px 1fr; gap:14px;
+    padding:14px 0; border-bottom:1px solid var(--line-soft); align-items:start;
+  }
+  ol.steps li:last-child{border-bottom:none;}
+  ol.steps .n{
+    font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:13px;
+    color:var(--accent-ink); background:var(--accent-soft); border-radius:8px;
+    width:34px; height:34px; display:flex; align-items:center; justify-content:center;
+  }
+  ol.steps .step-title{font-weight:600; font-size:14px; margin-bottom:2px;}
+  ol.steps .step-body{font-size:13px; color:var(--ink-soft); max-width:66ch;}
+
+  /* pending callout */
+  .callout{
+    border:1px solid #e0a15650; border-radius:12px; background:var(--pend-bg);
+    padding:18px 20px; box-shadow:var(--shadow);
+  }
+  .callout h3{font-size:13px; color:var(--pend-ink); margin-bottom:10px; font-weight:600;}
+  .callout ul{margin:0; padding-left:18px; font-size:13px; color:var(--ink);}
+  .callout li{margin-bottom:8px;}
+  .callout li:last-child{margin-bottom:0;}
+
+  footer{max-width:960px; margin:0 auto; padding:30px 24px 60px; color:var(--ink-soft); font-size:12px;}
+</style>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="eyebrow">Carro Ackermann · Tang Nano 9K</div>
+    <h1>Netlist y plan de conexiones para la PCB</h1>
+    <p class="sub">Guía de referencia para armar el esquemático en EasyEDA a partir de <code>top.v</code> / <code>tangnano9k.cst</code> del Segundo Corte. No es un archivo para importar — es la tabla completa para transcribir cable por cable.</p>
+    <nav class="jump">
+      <a href="#estado">Estado del BOM</a>
+      <a href="#diagrama">Diagrama de bloques</a>
+      <a href="#bus-i2c">Bus I²C</a>
+      <a href="#netlist">Netlist completo</a>
+      <a href="#pasivos">Componentes pasivos</a>
+      <a href="#easyeda">Manual EasyEDA</a>
+      <a href="#armado">Orden de armado</a>
+      <a href="#pendientes">Pendientes</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section id="estado">
+    <div class="s-head"><span class="s-num">01</span><h2>Estado del BOM</h2></div>
+    <p class="s-desc">Antes de rutear nada, esto es lo que hay en mano contra lo que falta llegar. Verificado contra <code>top.v</code> del Segundo Corte y lo confirmado en conversación.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Componente</th><th>Cant.</th><th>Estado</th><th>Nota</th></tr></thead>
+        <tbody>
+          <tr><td class="sig">Tang Nano 9K (GW1NR-9)</td><td>1</td><td><span class="pill ok">en mano</span></td><td class="note">—</td></tr>
+          <tr><td class="sig">L298N (doble puente H)</td><td>1</td><td><span class="pill ok">en mano</span></td><td class="note">un solo módulo alcanza para los 2 motores</td></tr>
+          <tr><td class="sig">ADS1115</td><td>1</td><td><span class="pill ok">en mano</span></td><td class="note">ADC 16 bits, I²C</td></tr>
+          <tr><td class="sig">Joystick analógico 2 ejes</td><td>1</td><td><span class="pill ok">en mano</span></td><td class="note">—</td></tr>
+          <tr><td class="sig">JGA25-370 con encoder (tracción)</td><td>1</td><td><span class="pill ok">en mano</span></td><td class="note">—</td></tr>
+          <tr><td class="sig">JGA25-370 (dirección)</td><td>1</td><td><span class="pill ok">en mano</span></td><td class="note">su encoder se cablea pero no participa del lazo — ver §Netlist</td></tr>
+          <tr><td class="sig">Buzzer</td><td>1</td><td><span class="pill ok">en mano</span></td><td class="note">—</td></tr>
+          <tr><td class="sig">HC-06 (Bluetooth)</td><td>1</td><td><span class="pill doc">confirmar</span></td><td class="note">documentado por Camila, no confirmado por vos directamente</td></tr>
+          <tr><td class="sig">AS5600 + imán diametral</td><td>1</td><td><span class="pill pend">pendiente comprar</span></td><td class="note">el imán es una pieza aparte del sensor</td></tr>
+          <tr><td class="sig">VL53L0X</td><td>2</td><td><span class="pill pend">pendiente comprar</span></td><td class="note">front-left / front-right</td></tr>
+          <tr><td class="sig">OLED SSD1306 (I²C)</td><td>1</td><td><span class="pill pend">pendiente comprar</span></td><td class="note">confirmar que sea variante I²C, no SPI</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="diagrama">
+    <div class="s-head"><span class="s-num">02</span><h2>Diagrama de bloques</h2></div>
+    <p class="s-desc">Agrupado por dominio de señal, no por ubicación física. El color de cada línea es el mismo en la tabla de netlist de más abajo.</p>
+    <div class="diagram-card">
+      <figure>
+        <svg class="diagram" viewBox="0 0 980 560" role="img" aria-label="Diagrama de bloques: Tang Nano 9K en el centro, conectado por I2C a ADS1115/AS5600/2xVL53L0X/OLED a la izquierda, por PWM y sentido al L298N y los dos motores a la derecha, por UART al HC-06 abajo a la derecha, con encoders realimentando desde los motores, alimentación en la base, y señalización (LEDs direccionales y buzzer) abajo a la izquierda.">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <g font-family="IBM Plex Mono, monospace" font-size="11.5">
+
+            <!-- Tang Nano central -->
+            <rect x="410" y="230" width="160" height="100" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+            <text x="490" y="270" text-anchor="middle" font-weight="700" font-size="13">TANG NANO 9K</text>
+            <text x="490" y="288" text-anchor="middle" font-size="10" fill="var(--ink-soft)">GW1NR-9C · 27MHz</text>
+            <text x="490" y="304" text-anchor="middle" font-size="10" fill="var(--ink-soft)">clk 52 · rst_n 3</text>
+
+            <!-- I2C bus devices (left) -->
+            <g stroke="var(--c-i2c)" fill="none">
+              <line x1="410" y1="255" x2="230" y2="90" stroke-width="1.6" marker-end="url(#arrow)"/>
+              <line x1="410" y1="255" x2="230" y2="160" stroke-width="1.6" marker-end="url(#arrow)"/>
+              <line x1="410" y1="270" x2="230" y2="270" stroke-width="1.6" marker-end="url(#arrow)"/>
+              <line x1="410" y1="285" x2="230" y2="380" stroke-width="1.6" marker-end="url(#arrow)"/>
+              <line x1="410" y1="300" x2="230" y2="450" stroke-width="1.6" marker-end="url(#arrow)"/>
+            </g>
+            <text x="330" y="150" fill="var(--c-i2c)" font-size="10" text-anchor="middle">SDA 28 / SCL 27 (bus compartido)</text>
+
+            <g fill="var(--bg-raised)" stroke="var(--c-i2c)" stroke-width="1.5">
+              <rect x="60" y="60" width="170" height="42" rx="8"/>
+              <rect x="60" y="140" width="170" height="42" rx="8"/>
+              <rect x="60" y="250" width="170" height="42" rx="8"/>
+              <rect x="60" y="360" width="170" height="42" rx="8"/>
+              <rect x="60" y="430" width="170" height="42" rx="8"/>
+            </g>
+            <g fill="currentColor" text-anchor="middle">
+              <text x="145" y="76">ADS1115</text>
+              <text x="145" y="90" font-size="9.5" fill="var(--ink-soft)">0x48 · joystick físico</text>
+              <text x="145" y="156">AS5600</text>
+              <text x="145" y="170" font-size="9.5" fill="var(--ink-soft)">0x36 · ángulo dirección</text>
+              <text x="145" y="266">VL53L0X izq.</text>
+              <text x="145" y="280" font-size="9.5" fill="var(--ink-soft)">0x29→0x30 · front-left</text>
+              <text x="145" y="376">VL53L0X der.</text>
+              <text x="145" y="390" font-size="9.5" fill="var(--ink-soft)">0x29 · front-right</text>
+              <text x="145" y="446">OLED SSD1306</text>
+              <text x="145" y="460" font-size="9.5" fill="var(--ink-soft)">0x3C · estado en vivo</text>
+            </g>
+
+            <!-- L298N + motors (right) -->
+            <g stroke="var(--c-motor)" fill="none">
+              <line x1="570" y1="255" x2="740" y2="180" stroke-width="1.6" marker-end="url(#arrow)"/>
+              <line x1="570" y1="300" x2="740" y2="240" stroke-width="1.6" marker-end="url(#arrow)"/>
+            </g>
+            <text x="655" y="200" fill="var(--c-motor)" font-size="9.5" text-anchor="middle">IN1/IN2/ENA 29,30,25</text>
+            <text x="655" y="255" fill="var(--c-motor)" font-size="9.5" text-anchor="middle">IN3/IN4/ENB 26,33,34</text>
+
+            <rect x="740" y="150" width="150" height="130" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
+            <text x="815" y="175" text-anchor="middle" font-weight="700">L298N</text>
+            <text x="815" y="192" text-anchor="middle" font-size="9.5" fill="var(--ink-soft)">doble puente H</text>
+
+            <g stroke="var(--c-power)" stroke-width="2.4" fill="none">
+              <line x1="890" y1="185" x2="960" y2="185" marker-end="url(#arrow)"/>
+              <line x1="890" y1="245" x2="960" y2="245" marker-end="url(#arrow)"/>
+            </g>
+            <g fill="var(--bg-raised)" stroke="currentColor" stroke-width="1.5">
+              <rect x="900" y="165" width="70" height="38" rx="6"/>
+              <rect x="900" y="226" width="70" height="38" rx="6"/>
+            </g>
+            <text x="935" y="188" text-anchor="middle" font-size="9.5">Motor</text>
+            <text x="935" y="199" text-anchor="middle" font-size="8.5" fill="var(--ink-soft)">tracción</text>
+            <text x="935" y="249" text-anchor="middle" font-size="9.5">Motor</text>
+            <text x="935" y="260" text-anchor="middle" font-size="8.5" fill="var(--ink-soft)">dirección</text>
+
+            <!-- encoder feedback -->
+            <g stroke="var(--c-encoder)" stroke-dasharray="4 3" fill="none">
+              <line x1="900" y1="215" x2="590" y2="330" marker-end="url(#arrow)"/>
+            </g>
+            <text x="760" y="345" fill="var(--c-encoder)" font-size="9.5" text-anchor="middle">encoder tracción A/B 42,51</text>
+
+            <!-- UART / HC-06 -->
+            <g stroke="var(--c-uart)" fill="none">
+              <line x1="530" y1="330" x2="620" y2="430" stroke-width="1.6" marker-end="url(#arrow)"/>
+            </g>
+            <text x="600" y="390" fill="var(--c-uart)" font-size="9.5" text-anchor="middle">RX/TX 35,40 (propuesto)</text>
+            <rect x="620" y="430" width="140" height="50" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
+            <text x="690" y="452" text-anchor="middle" font-weight="700">HC-06</text>
+            <text x="690" y="468" text-anchor="middle" font-size="9.5" fill="var(--ink-soft)">Bluetooth · app móvil</text>
+
+            <!-- señalización -->
+            <g stroke="var(--c-digital)" fill="none">
+              <line x1="440" y1="330" x2="330" y2="500" stroke-width="1.6" marker-end="url(#arrow)"/>
+            </g>
+            <rect x="270" y="500" width="200" height="42" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
+            <text x="370" y="519" text-anchor="middle" font-weight="700" font-size="11">Direccionales + buzzer</text>
+            <text x="370" y="534" text-anchor="middle" font-size="9" fill="var(--ink-soft)">LEDs integrados + buzzer (pin 39)</text>
+
+            <!-- power -->
+            <g stroke="var(--c-power)" stroke-width="2.4" fill="none">
+              <line x1="490" y1="330" x2="490" y2="410" marker-end="url(#arrow)"/>
+              <line x1="815" y1="280" x2="815" y2="410" marker-end="url(#arrow)"/>
+            </g>
+            <rect x="420" y="410" width="470" height="40" rx="8" fill="none" stroke="var(--c-power)" stroke-width="2"/>
+            <text x="655" y="435" text-anchor="middle" font-weight="700" fill="var(--c-power)">ALIMENTACIÓN — batería 12V + buck a 5V</text>
+          </g>
+        </svg>
+      </figure>
+      <figcaption>Líneas por color: <span style="color:var(--c-i2c)">■</span> I²C · <span style="color:var(--c-motor)">■</span> PWM/sentido motor · <span style="color:var(--c-encoder)">■</span> encoder (realimentación) · <span style="color:var(--c-uart)">■</span> UART/Bluetooth · <span style="color:var(--c-digital)">■</span> digital/señalización · <span style="color:var(--c-power)">■</span> alimentación.</figcaption>
+    </div>
+  </section>
+
+  <section id="bus-i2c">
+    <div class="s-head"><span class="s-num">03</span><h2>Bus I²C — 5 dispositivos</h2></div>
+    <p class="s-desc">Un solo bus físico (SDA 28 / SCL 27), arbitrado en round-robin por <code>i2c_arbitro.v</code>. Los dos VL53L0X nacen con la misma dirección de fábrica — por eso el orden de arranque importa.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Dispositivo</th><th>Dirección</th><th>Rol</th></tr></thead>
+        <tbody>
+          <tr><td class="sig">ADS1115</td><td class="pin">0x48</td><td class="note">joystick físico (AIN0=X, AIN1=Y)</td></tr>
+          <tr><td class="sig">AS5600</td><td class="pin">0x36</td><td class="note">ángulo real de dirección, realimentación del lazo de posición</td></tr>
+          <tr><td class="sig">VL53L0X izquierdo</td><td class="pin">0x29 → 0x30</td><td class="note">arranca en la dirección de fábrica, se reasigna por XSHUT antes de habilitar el derecho</td></tr>
+          <tr><td class="sig">VL53L0X derecho</td><td class="pin">0x29</td><td class="note">se mantiene en la dirección de fábrica — solo se habilita después</td></tr>
+          <tr><td class="sig">OLED SSD1306</td><td class="pin">0x3C</td><td class="note">estado en vivo (velocidad / ángulo / modo)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="s-desc" style="margin-top:14px; margin-bottom:0;"><strong>Orden de arranque (XSHUT):</strong> ambos VL53L0X mantienen su línea XSHUT en bajo (deshabilitados) al energizar la placa. <code>vl53l0x_bringup.v</code> habilita primero el izquierdo, le reasigna la dirección a 0x30 por software, y recién entonces habilita el derecho — que se queda en 0x29 porque ya no hay colisión. El detalle fino de esa secuencia vive en <code>vl53l0x_bringup.v</code>; no lo repito acá para no duplicar una fuente que puede cambiar.</p>
+
+    <div class="grp-title" style="margin-top:26px;"><span class="swatch" style="background:var(--c-i2c)"></span>AS5600 — las 7 patas del breakout, no solo I²C</div>
+    <p class="s-desc">El breakout real del AS5600 trae 3 pines más que un módulo I²C genérico. Estos NO van a la Tang Nano — son conexiones locales del propio breakout.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Pata del AS5600</th><th>Va a</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td class="sig">VCC</td><td class="note">3V3 (nunca 5V)</td><td><span class="pill doc">documentado</span></td></tr>
+          <tr><td class="sig">GND</td><td class="note">riel de tierra común</td><td><span class="pill doc">documentado</span></td></tr>
+          <tr><td class="sig">SCL</td><td class="note">bus compartido, pin 27 de la Tang Nano</td><td><span class="pill doc">documentado</span></td></tr>
+          <tr><td class="sig">SDA</td><td class="note">bus compartido, pin 28 de la Tang Nano</td><td><span class="pill doc">documentado</span></td></tr>
+          <tr><td class="sig">DIR</td><td class="note">a GND (punto de partida) — define si el ángulo crece en sentido horario o antihorario. <strong>No dejar flotando.</strong> Si el sentido sale invertido en la prueba, se cambia a VCC o se invierte el signo en <code>as5600_a_grados.v</code>, no hace falta acertar a la primera</td><td><span class="pill pend">decisión de diseño, no medida</span></td></tr>
+          <tr><td class="sig">OUT</td><td class="note">sin conectar — es la salida analógica/PWM alternativa, no se usa porque leemos por I²C</td><td><span class="pill doc">documentado</span></td></tr>
+          <tr><td class="sig">GPO</td><td class="note">probablemente sin conectar para uso normal por I²C — <strong>verificar contra el datasheet del breakout específico que llegue</strong> antes de soldarlo definitivo, no tengo certeza total de su función en esta variante</td><td><span class="pill pend">verificar al recibir el sensor</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="netlist">
+    <div class="s-head"><span class="s-num">04</span><h2>Netlist completo</h2></div>
+    <p class="s-desc">Señal por señal. <span class="pill ok">confirmado</span> = verificado por vos contra la placa física. <span class="pill doc">documentado</span> = consistente en <code>top.v</code>/<code>.cst</code> pero no reconfirmado a ojo. <span class="pill pend">pendiente</span> = sin pin asignado todavía.</p>
+
+    <div class="grp-title"><span class="swatch" style="background:var(--ink-soft)"></span>Alimentación y núcleo</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Señal</th><th>Pin TN9K</th><th>Va a</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td class="sig">clk</td><td class="pin">52</td><td class="note">oscilador interno de la placa — no se cablea</td><td><span class="pill doc">documentado</span></td></tr>
+          <tr><td class="sig">rst_n</td><td class="pin">3</td><td class="note">botón S2 — según <code>top.v</code> ya es el botón integrado de la placa. Verificar en la serigrafía si es así antes de agregar un pulsador externo.</td><td><span class="pill doc">documentado</span></td></tr>
+          <tr><td class="sig">en_general</td><td class="pin">41</td><td class="note">interruptor deslizante a GND, pull-up interno</td><td><span class="pill ok">confirmado</span></td></tr>
+          <tr><td class="sig">3V3</td><td class="note">pos. 24</td><td class="note">alimenta ADS1115, AS5600, VL53L0X×2, OLED — nunca 5V</td><td><span class="pill doc">documentado</span></td></tr>
+          <tr><td class="sig">GND</td><td class="note">pos. 23</td><td class="note">riel de tierra común — une lógica y potencia en un solo punto</td><td><span class="pill doc">documentado</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grp-title"><span class="swatch" style="background:var(--c-motor)"></span>L298N — tracción y dirección</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Señal</th><th>Pin TN9K</th><th>Va a</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td class="sig">ena_trasero (PWM)</td><td class="pin">25</td><td class="note">L298N ENA — quitar jumper de fábrica</td><td><span class="pill ok">confirmado</span></td></tr>
+          <tr><td class="sig">in1_trasero</td><td class="pin">29</td><td class="note">L298N IN1</td><td><span class="pill doc">documentado</span></td></tr>
+          <tr><td class="sig">in2_trasero</td><td class="pin">30</td><td class="note">L298N IN2</td><td><span class="pill ok">confirmado</span></td></tr>
+          <tr><td class="sig">in3_delantero</td><td class="pin">26</td><td class="note">L298N IN3</td><td><span class="pill ok">confirmado</span></td></tr>
+          <tr><td class="sig">in4_delantero</td><td class="pin">33</td><td class="note">L298N IN4</td><td><span class="pill ok">confirmado</span></td></tr>
+          <tr><td class="sig">enb_delantero (PWM)</td><td class="pin">34</td><td class="note">L298N ENB — quitar jumper de fábrica</td><td><span class="pill ok">confirmado</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grp-title"><span class="swatch" style="background:var(--c-encoder)"></span>Encoders</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Señal</th><th>Pin TN9K</th><th>Va a</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td class="sig">encoder_a_trasero</td><td class="pin">42</td><td class="note">canal A, motor de tracción — alimenta el lazo de velocidad</td><td><span class="pill ok">confirmado</span></td></tr>
+          <tr><td class="sig">encoder_b_trasero</td><td class="pin">51</td><td class="note">canal B, motor de tracción</td><td><span class="pill ok">confirmado</span></td></tr>
+          <tr><td class="sig">encoder_a_delantero</td><td class="pin">53</td><td class="note">canal A, motor de dirección — cableado pero NO usado por el lazo (lo reemplaza el AS5600); opcional</td><td><span class="pill doc">documentado</span></td></tr>
+          <tr><td class="sig">encoder_b_delantero</td><td class="pin">54</td><td class="note">canal B, motor de dirección — mismo caso, opcional</td><td><span class="pill doc">documentado</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grp-title"><span class="swatch" style="background:var(--c-i2c)"></span>Bus I²C compartido</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Señal</th><th>Pin TN9K</th><th>Va a</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td class="sig">scl</td><td class="pin">27</td><td class="note">bus compartido: ADS1115 + AS5600 + VL53L0X×2 + OLED</td><td><span class="pill ok">confirmado</span></td></tr>
+          <tr><td class="sig">sda</td><td class="pin">28</td><td class="note">ídem</td><td><span class="pill doc">documentado</span></td></tr>
+          <tr><td class="sig">xshut_izquierdo</td><td class="pin">36</td><td class="note">habilita/reasigna el VL53L0X izquierdo</td><td><span class="pill ok">confirmado</span></td></tr>
+          <tr><td class="sig">xshut_derecho</td><td class="pin">37</td><td class="note">habilita el VL53L0X derecho, después del izquierdo</td><td><span class="pill ok">confirmado</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grp-title"><span class="swatch" style="background:var(--c-uart)"></span>Bluetooth (HC-06) y selector</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Señal</th><th>Pin TN9K</th><th>Va a</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td class="sig">uart_rx</td><td class="pin">35 <span class="note">(propuesto)</span></td><td class="note">TX del HC-06 → RX de la FPGA. Pin libre desde que se quitó <code>limite_izq</code>, pero falta reflejarlo en el <code>.cst</code></td><td><span class="pill pend">pendiente en .cst</span></td></tr>
+          <tr><td class="sig">uart_tx</td><td class="pin">40 <span class="note">(propuesto)</span></td><td class="note">RX del HC-06 ← TX de la FPGA. Mismo caso, era <code>limite_der</code></td><td><span class="pill pend">pendiente en .cst</span></td></tr>
+          <tr><td class="sig">switch_fuente</td><td class="pin">38</td><td class="note">0 = joystick físico, 1 = app — interruptor de 2 posiciones</td><td><span class="pill ok">confirmado</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grp-title"><span class="swatch" style="background:var(--c-digital)"></span>Señalización</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Señal</th><th>Pin TN9K</th><th>Va a</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td class="sig">led_direccional_izq</td><td class="pin">—</td><td class="note">pensado para reusar un LED integrado de la placa — pero el <code>.cst</code> actual no tiene un <code>IO_LOC</code> con este nombre exacto (ver §Pendientes)</td><td><span class="pill pend">nombre sin resolver</span></td></tr>
+          <tr><td class="sig">led_direccional_der</td><td class="pin">—</td><td class="note">mismo caso</td><td><span class="pill pend">nombre sin resolver</span></td></tr>
+          <tr><td class="sig">buzzer</td><td class="pin">39</td><td class="note">reversa — patrón intermitente</td><td><span class="pill ok">confirmado</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="pasivos">
+    <div class="s-head"><span class="s-num">05</span><h2>Componentes pasivos</h2></div>
+    <p class="s-desc">Nada de resistencias externas de pull-down en <code>en_general</code>/<code>limite_izq</code>/<code>limite_der</code> — se usa el pull-up interno ya validado en protoboard (ver contradicción resuelta en la guía anterior). <code>limite_izq</code>/<code>limite_der</code> ya no existen como señales en el Segundo Corte.</p>
+    <div class="grid-cards">
+      <div class="card"><span class="qty">×2 · 4.7kΩ</span><h3>Pull-up I²C</h3><p>SDA y SCL a 3.3V. Solo si NINGÚN módulo del bus ya las trae integradas — con 5 dispositivos en paralelo, duplicar pull-ups baja demasiado la resistencia equivalente.</p></div>
+      <div class="card"><span class="qty">×5 · 100nF</span><h3>Desacople cerámico</h3><p>Uno junto a cada módulo I²C: ADS1115, AS5600, VL53L0X×2, OLED.</p></div>
+      <div class="card"><span class="qty">×1 · 100nF</span><h3>Desacople de entrada</h3><p>Junto a la entrada de alimentación de la Tang Nano.</p></div>
+      <div class="card"><span class="qty">×1 · 470µF/25V</span><h3>Electrolítico de filtro</h3><p>En la entrada de 12V, amortigua los picos de corriente de los motores.</p></div>
+      <div class="card"><span class="qty">×1 · 1N5822</span><h3>Diodo Schottky</h3><p>Protección de polaridad inversa en la entrada de 12V.</p></div>
+      <div class="card"><span class="qty">×1 · 2A</span><h3>Portafusible + fusible</h3><p>Protección de sobrecorriente en la entrada de 12V.</p></div>
+      <div class="card"><span class="qty">×1</span><h3>Interruptor SPDT</h3><p><code>en_general</code> — dos posiciones, no pulsador momentáneo.</p></div>
+      <div class="card"><span class="qty">×1</span><h3>Interruptor o pulsador</h3><p><code>switch_fuente</code> — joystick físico vs. app.</p></div>
+      <div class="card"><span class="qty">headers + borneras</span><h3>Regla de cero jumpers</h3><p>Tang Nano, L298N y ADS1115 sobre headers hembra (se enchufan). AS5600, VL53L0X×2, OLED y HC-06 por conector JST fijo, no cable suelto.</p></div>
+      <div class="card"><span class="qty">0805, según haga falta</span><h3>Puentes de 0Ω</h3><p>PCB a 1 sola capa: donde dos pistas necesiten cruzarse sin capa inferior, un puente de resistencia de 0Ω soldada — no es un jumper volante, es un componente fijo más.</p></div>
+    </div>
+    <p class="s-desc" style="margin-top:16px; margin-bottom:0;"><strong>Sin nivelación 5V→3.3V:</strong> AS5600, VL53L0X, ADS1115, OLED SSD1306 y HC-06 son de 3.3V nativo en sus variantes breakout típicas. Confirmar el voltaje exacto del módulo específico al comprarlo — algunas variantes de estos mismos chips se venden pensadas para 5V.</p>
+  </section>
+
+  <section id="easyeda">
+    <div class="s-head"><span class="s-num">06</span><h2>Manual EasyEDA — paso a paso</h2></div>
+    <p class="s-desc">No es un archivo para importar: se arma a mano en el editor, siguiendo esta secuencia. Los nombres de red que se usan acá son los mismos de la tabla de netlist de §4 — cualquiera que lea el esquemático lo puede cruzar directo contra <code>top.v</code>.</p>
+
+    <div class="grp-title"><span class="swatch" style="background:var(--ink-soft)"></span>Fase 1 — Preparar el proyecto</div>
+    <ol class="steps">
+      <li><span class="n">1</span><div><div class="step-title">Crear el proyecto</div><div class="step-body">En easyeda.com: <em>File → New → Project</em>. Nombrarlo <code>PCB_Carro_Ackermann_v2</code> — distinto del proyecto de Corte 1, para no pisar el histórico.</div></div></li>
+      <li><span class="n">2</span><div><div class="step-title">Crear el esquemático</div><div class="step-body">Dentro del proyecto: <em>File → New → Schematic</em>. Todo el cableado se dibuja acá antes de tocar la vista de PCB.</div></div></li>
+    </ol>
+
+    <div class="grp-title" style="margin-top:30px;"><span class="swatch" style="background:var(--ink-soft)"></span>Fase 2 — Buscar y colocar componentes</div>
+    <ol class="steps">
+      <li><span class="n">3</span><div><div class="step-title">Tang Nano 9K</div><div class="step-body">Buscar con <code>Shift+F</code>: "Tang Nano 9K". Si no aparece un símbolo ya hecho, colocarla como 2 headers hembra genéricos <code>Header-Female-2.54_1x24</code> — funcionalmente es lo mismo, la placa solo necesita los agujeros y el espaciado correctos.</div></div></li>
+      <li><span class="n">4</span><div><div class="step-title">L298N y ADS1115</div><div class="step-body">Buscar "L298N module" y "ADS1115" — si no hay símbolo específico, headers genéricos según la distribución de pines real de tu módulo (medila con calibrador antes).</div></div></li>
+      <li><span class="n">5</span><div><div class="step-title">AS5600, VL53L0X ×2, OLED, HC-06</div><div class="step-body">Estos son nuevos en v2, buscalos por nombre exacto del breakout que compres. Si no aparece un símbolo, un header genérico alcanza: <strong>AS5600 necesita 7 pines</strong> (VCC, GND, SCL, SDA, y además DIR, OUT, GPO — ver tabla completa en §3; DIR se conecta a GND, OUT y GPO probablemente quedan sin conectar, a confirmar contra el datasheet del breakout que llegue); OLED necesita 4 (VCC, GND, SCL, SDA); VL53L0X necesita 6 (VCC, GND, SCL, SDA, XSHUT, y el pin GPIO1/INT del sensor, que en este diseño queda <strong>sin conectar</strong> porque el driver sondea por polling, no por interrupción); HC-06 necesita 4 (VCC, GND, TXD, RXD).</div></div></li>
+      <li><span class="n">6</span><div><div class="step-title">Pasivos y conectores</div><div class="step-body">Colocar del catálogo de §5: borneras de tornillo de 2 pines ×3 (entrada 12V, salida motor tracción, salida motor dirección), interruptor <code>SW_SPDT</code> ×2 (<code>en_general</code>, <code>switch_fuente</code>), resistencias, capacitores, diodo Schottky, portafusible.</div></div></li>
+      <li><span class="n">7</span><div><div class="step-title">Distribuir el lienzo</div><div class="step-body">Zona digital/señal (Tang Nano + bus I²C) a la izquierda, zona de potencia (L298N + motores + entrada de 12V) a la derecha — mismo criterio que ya usaba la guía de Corte 1, ahora con 5 dispositivos I²C en vez de 1.</div></div></li>
+    </ol>
+
+    <div class="grp-title" style="margin-top:30px;"><span class="swatch" style="background:var(--c-i2c)"></span>Fase 3 — Dibujar las conexiones (nets)</div>
+    <ol class="steps">
+      <li><span class="n">8</span><div><div class="step-title">Cables cortos con Wire, cables largos con Net Label</div><div class="step-body">Tecla <code>W</code> para trazar una conexión directa. Para las que cruzan mucha distancia (Tang Nano → L298N, por ejemplo), tecla <code>N</code>: poné la misma etiqueta de texto en ambos extremos (ej. <code>in1_trasero</code>) y EasyEDA los trata como conectados sin dibujar la línea — usá exactamente los nombres de señal de §4, no inventes otros.</div></div></li>
+      <li><span class="n">9</span><div><div class="step-title">Bus I²C: una sola red <code>sda</code> y una sola <code>scl</code></div><div class="step-body">Etiquetá <code>sda</code> y <code>scl</code> en los 5 dispositivos (ADS1115, AS5600, VL53L0X×2, OLED) con la misma Net Label — es un bus compartido, no 5 conexiones independientes.</div></div></li>
+      <li><span class="n">10</span><div><div class="step-title">Símbolos de alimentación</div><div class="step-body">Tecla <code>G</code> para GND. Para VCC, usar nombres de red distintos y explícitos por voltaje (<code>3V3</code>, <code>5V</code>, <code>12V</code>) — nunca "VCC" genérico cuando hay tres voltajes distintos en la misma placa.</div></div></li>
+      <li><span class="n">11</span><div><div class="step-title">Pull-ups de I²C, solo si hacen falta</div><div class="step-body">Antes de agregar las 4.7kΩ de §5, revisar con multímetro si alguno de los 5 módulos ya las trae (continuidad entre SDA/SCL y su propio VDD). Con 5 dispositivos en el mismo bus, duplicar pull-ups de más de un módulo baja demasiado la resistencia equivalente.</div></div></li>
+      <li><span class="n">12</span><div><div class="step-title">DRC del esquemático</div><div class="step-body"><em>Design → Check DRC</em>. Corregir cualquier pin sin conectar o red con un solo nodo antes de seguir — más barato corregirlo acá que después de rutear.</div></div></li>
+    </ol>
+
+    <div class="grp-title" style="margin-top:30px;"><span class="swatch" style="background:var(--c-motor)"></span>Fase 4 — Paso a PCB (a una sola capa)</div>
+    <p class="s-desc"><strong>Decisión de diseño: PCB de 1 capa, sin plano de tierra.</strong> Sin capa inferior no se pueden cruzar pistas — algunos cruces van a necesitar un puente con resistencia de 0Ω soldada en la cara superior. Es una técnica normal de placas de una sola capa, distinta de los cables sueltos que rechazó el profesor en Corte 1 (esto queda soldado y fijo, no es un jumper volante) — avisale de antemano para que no los confunda al revisar el esquemático.</p>
+    <ol class="steps">
+      <li><span class="n">13</span><div><div class="step-title">Convertir a PCB</div><div class="step-body"><em>Design → Convert Schematic to PCB</em>. En las propiedades de la placa, confirmar <code>Layers = 1</code> (Top Layer únicamente) antes de rutear nada.</div></div></li>
+      <li><span class="n">14</span><div><div class="step-title">Contorno de la placa</div><div class="step-body">Capa <code>BoardOutline</code>: dibujar un rectángulo, ~100×80mm como punto de partida. Ajustalo al tamaño real del chasis nuevo apenas esté definido en SolidWorks — no lo definas antes, para no rehacer el contorno dos veces.</div></div></li>
+      <li><span class="n">15</span><div><div class="step-title">Ubicar los conectores obligatorios primero</div><div class="step-body">Bornera de 12V y salidas de motor en el borde de la placa; Tang Nano orientada con el puerto USB accesible desde afuera (vas a reprogramarla sin desmontar todo).</div></div></li>
+      <li><span class="n">16</span><div><div class="step-title">Agujeros de montaje</div><div class="step-body">4× <code>MountingHole</code> M3 en las esquinas, alineados a los puntos de anclaje reales del chasis — medí el chasis antes de fijar la posición.</div></div></li>
+      <li><span class="n">17</span><div><div class="step-title">Distribuir pensando en minimizar cruces</div><div class="step-body">Con 1 sola capa, la ubicación de los componentes importa mucho más que en 2 capas: acomodá los 5 dispositivos I²C en el orden en que aparecen en el bus, el L298N y los motores en línea recta desde la Tang Nano, y evitá que las señales de un lado tengan que "atravesar" el grupo de componentes del otro lado. Cuantos menos cruces queden planteados acá, menos puentes de 0Ω vas a necesitar después.</div></div></li>
+    </ol>
+
+    <div class="grp-title" style="margin-top:30px;"><span class="swatch" style="background:var(--c-power)"></span>Fase 5 — Ruteo (1 sola capa)</div>
+    <ol class="steps">
+      <li><span class="n">18</span><div><div class="step-title">Potencia primero</div><div class="step-body">12V, salidas de motor y GND de potencia — 1.5–2mm de ancho mínimo, los JGA25-370 pueden pedir picos de más de 1A al arrancar.</div></div></li>
+      <li><span class="n">19</span><div><div class="step-title">GND como bus, no como plano</div><div class="step-body">Sin capa inferior no hay <em>Copper Area</em> de plano de tierra — el GND se rutea como una pista ancha (1mm o más) que recorre la placa de un extremo al otro, con ramales cortos hacia cada componente. Priorizala apenas termines la potencia: es la red con más conexiones y la más fácil de dejar sin querer con un cruce pendiente.</div></div></li>
+      <li><span class="n">20</span><div><div class="step-title">Señal después</div><div class="step-body">Digitales 0.25–0.3mm; alimentación de 3.3V/5V en 0.5mm.</div></div></li>
+      <li><span class="n">21</span><div><div class="step-title">SDA/SCL cortas y lejos del motor</div><div class="step-body">Con 5 dispositivos I²C en el bus (antes había solo 1), el ruido conmutado del PWM de los motores corrompiendo la lectura es un riesgo mayor que en Corte 1 — mantené estas dos pistas juntas entre sí y alejadas de las de potencia. En 1 capa esto es más difícil de lograr porque no podés "saltar por abajo" — si el bus I²C queda atrapado cerca de una pista de motor, es preferible resolverlo con un puente de 0Ω que dejarlas paralelas y pegadas.</div></div></li>
+      <li><span class="n">22</span><div><div class="step-title">Puentes de 0Ω donde no haya otra opción</div><div class="step-body">Para cada cruce que EasyEDA no te deje resolver sin pasar por la capa inferior: colocá una resistencia de 0Ω (footprint 0805, del catálogo de §5) como puente — corta la pista en dos tramos y conectá cada extremo a un lado de la resistencia. Contá cuántos te terminan haciendo falta: si son muchos (más de 4-5), probablemente valga la pena reconsiderar 2 capas antes de fabricar, porque JLCPCB cobra prácticamente lo mismo por 2 capas que por 1.</div></div></li>
+      <li><span class="n">23</span><div><div class="step-title">DRC de la PCB</div><div class="step-body"><em>Design → Check DRC</em>, corregir espaciados y pistas sin conectar.</div></div></li>
+    </ol>
+
+    <div class="grp-title" style="margin-top:30px;"><span class="swatch" style="background:var(--accent)"></span>Fase 6 — Revisión y fabricación</div>
+    <ol class="steps">
+      <li><span class="n">24</span><div><div class="step-title">Vista 3D</div><div class="step-body"><em>View → 3D View</em>: confirmar que el L298N con su disipador no choque con nada, y que el USB de la Tang Nano y las borneras queden accesibles desde afuera.</div></div></li>
+      <li><span class="n">25</span><div><div class="step-title">Serigrafía</div><div class="step-body">Capa <code>TopSilkLayer</code>: cada componente con su designador visible, y textos junto a cada bornera ("12V IN", "MOTOR TRACCIÓN", "MOTOR DIRECCIÓN").</div></div></li>
+      <li><span class="n">26</span><div><div class="step-title">Generar gerbers</div><div class="step-body"><em>Fabrication → PCB Fabrication File</em>. Antes de mandar a fabricar, subí el ZIP a un visor de gerbers independiente (JLCPCB tiene uno propio, o gerbv) y revisalo capa por capa — en 1 capa, confirmá ahí mismo que no quedó ningún ratline sin rutear (fácil de pasar por alto sin plano de tierra que lo "tape").</div></div></li>
+      <li><span class="n">27</span><div><div class="step-title">Segunda revisión</div><div class="step-body">Mostrale el esquemático a Camila o al profesor antes de fabricar — cuatro ojos detectan errores que dos no ven, y un error de PCB cuesta ~10 días de tránsito corregirlo.</div></div></li>
+    </ol>
+  </section>
+
+  <section id="armado">
+    <div class="s-head"><span class="s-num">07</span><h2>Orden de armado sugerido</h2></div>
+    <p class="s-desc">Por etapas, para poder validar cada una antes de sumar la siguiente — no todo de una vez.</p>
+    <ol class="steps">
+      <li><span class="n">1</span><div><div class="step-title">Tierra común</div><div class="step-body">Riel de GND único. Medir con multímetro continuidad 0Ω entre FPGA, L298N, y cada módulo antes de energizar nada.</div></div></li>
+      <li><span class="n">2</span><div><div class="step-title">Bus I²C con un solo dispositivo</div><div class="step-body">Empezar por el ADS1115 (ya probado desde Corte 1). Confirmar lectura del joystick antes de sumar nada más al bus.</div></div></li>
+      <li><span class="n">3</span><div><div class="step-title">Sumar el AS5600</div><div class="step-body">Confirmar lectura de ángulo independiente del joystick, con el imán ya montado en el eje de dirección.</div></div></li>
+      <li><span class="n">4</span><div><div class="step-title">Sumar los VL53L0X, uno a la vez</div><div class="step-body">Verificar la secuencia de XSHUT y la reasignación de dirección del izquierdo antes de habilitar el derecho.</div></div></li>
+      <li><span class="n">5</span><div><div class="step-title">Sumar el OLED al final del bus</div><div class="step-body">Es el que menos urge para el control — se agrega último para no complicar el diagnóstico de los otros cuatro.</div></div></li>
+      <li><span class="n">6</span><div><div class="step-title">L298N y motores, sin lazos de control todavía</div><div class="step-body">Confirmar el PWM real con osciloscopio o LED antes de cerrar el lazo con <code>control_direccion.v</code>/<code>control_traccion.v</code>.</div></div></li>
+      <li><span class="n">7</span><div><div class="step-title">HC-06 por separado</div><div class="step-body">Probar recepción/envío UART puro antes de integrarlo con <code>protocolo_app.v</code>.</div></div></li>
+      <li><span class="n">8</span><div><div class="step-title">Integración completa con <code>top.v</code></div><div class="step-body">Motores sueltos de ruedas y cremallera todavía.</div></div></li>
+      <li><span class="n">9</span><div><div class="step-title"><code>en_general</code> en 0 → nada debe girar</div><div class="step-body">Activarlo y probar cada eje por separado, joystick físico primero.</div></div></li>
+      <li><span class="n">10</span><div><div class="step-title">Acoplar al mecanismo, a baja velocidad</div><div class="step-body">Recién al final, motores acoplados a ruedas y piñón-cremallera.</div></div></li>
+    </ol>
+  </section>
+
+  <section id="pendientes">
+    <div class="s-head"><span class="s-num">08</span><h2>Pendientes antes de fabricar</h2></div>
+    <div class="callout">
+      <h3>No mandar a JLCPCB hasta resolver esto</h3>
+      <ul>
+        <li><strong>✓ Resuelto:</strong> los 4 pines que faltaban (<code>xshut_izquierdo</code>=36, <code>xshut_derecho</code>=37, <code>switch_fuente</code>=38, <code>buzzer</code>=39) ya están asignados y confirmados con multímetro contra la placa física de Camila — quedan dentro del mismo grupo físico que 33/34/35/40/41, banco de 3.3V correcto.</li>
+        <li><strong>Nombres de LED direccionales sin resolver</strong> — <code>top.v</code> usa <code>led_direccional_izq</code>/<code>led_direccional_der</code>, pero el <code>.cst</code> actual solo tiene <code>IO_LOC</code> para nombres viejos (<code>led_izq</code>, <code>led_der</code>, <code>led_f</code>, <code>led_r</code>, <code>led_in3</code>, <code>led_in4</code>) que ya no existen como puertos. Hay que decidir cuál de esos pines físicos es cada LED direccional y renombrar el <code>.cst</code>.</li>
+        <li><strong><code>uart_rx</code>/<code>uart_tx</code> en 35/40</strong> — propuesto en el comentario de <code>top.v</code>, pero todavía no está reflejado como <code>IO_LOC</code> real en el <code>.cst</code>.</li>
+        <li><strong>Confirmar HC-06 en mano</strong> — documentado por Camila, no confirmado directamente en esta conversación.</li>
+        <li><strong>AS5600 (+ imán), VL53L0X×2, OLED</strong> — pendientes de compra; el netlist ya los contempla pero no hay hardware físico contra el cual verificar footprint/pinout del breakout exacto que llegue.</li>
+        <li><strong><code>rst_n</code> en pin 3</strong> — si de verdad corresponde al botón S2 integrado de la Tang Nano, no hace falta pulsador ni resistencia externa. Confirmar contra la serigrafía antes de agregar el componente de todas formas.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<footer>Fuente: <code>top.v</code> y <code>tangnano9k.cst</code> del Segundo Corte (carpeta <code>camila/carrito2-2</code>), cruzados con <code>Cableado_General_Proyecto.pdf</code> y <code>Guia_PCB_EasyEDA_Ackermann.pdf</code> de la v1. Se actualiza a medida que se resuelven los pendientes de arriba.</footer>

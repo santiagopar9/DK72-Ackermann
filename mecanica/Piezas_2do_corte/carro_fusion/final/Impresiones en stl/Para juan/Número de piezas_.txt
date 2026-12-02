@@ -1,0 +1,52 @@
+LISTA DE MATERIALES DEL CARRO ACKERMANN (generada del ensamble)
+
+PARTES IMPRESAS (cantidad en el carro)
+
+    1 x A2_Chasis_Q3_Tras_Der
+    1 x A2_Chasis_Q4_Tras_Izq
+
+    1 x D_Cremallera
+
+    2 x H_Llanta_Delantera
+    1 x I_Soporte_Rodamiento_Der
+    1 x I_Soporte_Rodamiento_Izq
+    1 x J_Soporte_Motor_Traccion
+    1 x K_Engrane_Eje
+    1 x K_Engrane_Motor
+    1 x L_Llanta_Trasera_Der
+    1 x L_Llanta_Trasera_Izq
+    1 x N_Soporte_AS5600
+    1 x O1_Union_Y
+    1 x O2_Union_X_Del
+    1 x O3_Union_B
+    1 x O4_Union_N
+    1 x O5_Union_X_Tras
+
+PARTES COMPRADAS / DE REFERENCIA
+    1 x AS5600_Chip
+    1 x AS5600_PCB
+    1 x Eje_Motor_Direccion_JGA25
+    1 x Eje_Motor_Traccion_JGA25
+    1 x Iman_D6x2_5
+    1 x M_Eje_Trasero
+    1 x Motor_Direccion_JGA25
+    1 x Motor_Traccion_JGA25
+
+TORNILLERIA, RODAMIENTOS, VARILLAS Y TOPES
+    4 x Arandela_M4
+    1 x C2_Soporte_Interior_Der  (TOPE de la cremallera, impreso)
+    1 x C2_Soporte_Interior_Izq  (TOPE de la cremallera, impreso)
+    1 x C_Soporte_Varillas_Der  (TOPE de la cremallera, impreso)
+    1 x C_Soporte_Varillas_Izq  (TOPE de la cremallera, impreso)
+    8 x Rodamiento_624ZZ
+    2 x Separador_M3_hex_21
+   24 x Tornillo_M3x10
+    4 x Tornillo_M3x12
+    2 x Tornillo_M3x25
+    4 x Tornillo_M3x6
+   24 x Tornillo_M3x8
+    4 x Tornillo_M3x8_mangueta
+    2 x Tornillo_M4x28
+   44 x Tuerca_M3
+    2 x Tuerca_M4
+    4 x Varilla_D6x45

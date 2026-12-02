@@ -1,0 +1,28 @@
+Vinculos y pruebas
+Articulaciones: deslizamiento de la cremallera, giro de la llanta delantera Der, giro de la llanta delantera Izq, giro del eje trasero, giro del pivote Der, giro del pivote Izq, giro del piñon de direccion, giro del piñon de traccion, pasador-ranura Der, pasador-ranura Izq
+   deslizamiento de la cremallera: (no se pudo leer el estado)
+   giro de la llanta delantera Der: (no se pudo leer el estado)
+   giro de la llanta delantera Izq: (no se pudo leer el estado)
+   giro del eje trasero: (no se pudo leer el estado)
+   giro del pivote Der: (no se pudo leer el estado)
+   giro del pivote Izq: (no se pudo leer el estado)
+   giro del piñon de direccion: (no se pudo leer el estado)
+   giro del piñon de traccion: (no se pudo leer el estado)
+   pasador-ranura Der: (no se pudo leer el estado)
+   pasador-ranura Izq: (no se pudo leer el estado)
+Vinculos de movimiento existentes: 0
+Pose inicial: cremallera x=0.000 mm; biela Der 0.00 gr; biela Izq 0.00 gr
+OK    vinculo piñon de direccion <-> cremallera (1 rad = 1.05 cm)
+OK    vinculo piñon de traccion <-> eje trasero (1:1, sentidos opuestos)
+Vinculos de movimiento ahora: 2
+OK    desplazar la cremallera 7.5 mm
+   valor leido: 0.75 | cremallera x=7.500 mm; biela Der 0.00 gr; biela Izq 0.00 gr
+   (Ackermann esperado: biela Der -19.90 / Izq +15.50 grados respecto de la inicial)
+OK    regresar la cremallera a 0
+   cremallera x=0.000 mm; biela Der 0.00 gr; biela Izq 0.00 gr
+OK    girar el piñon de direccion 0.5 rad
+   valor leido: 0.4991641660703783 | cremallera x=5.241 mm; biela Der 0.00 gr; biela Izq 0.00 gr | piñon -90.00 gr (X)
+OK    regresar el piñon de direccion a 0
+OK    girar el piñon de traccion 90 grados
+   eje trasero -90.00 gr, engrane del eje -90.00 gr
+OK    regresar el piñon de traccion a 0

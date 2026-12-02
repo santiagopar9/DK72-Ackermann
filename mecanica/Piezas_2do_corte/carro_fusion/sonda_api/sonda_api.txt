@@ -1,0 +1,107 @@
+Clases adsk.fusion con motion/link/joint/rigid/contact:
+  AsBuiltJoint
+  AsBuiltJointInput
+  AsBuiltJointInput_classType
+  AsBuiltJointList
+  AsBuiltJointList_classType
+  AsBuiltJointVector
+  AsBuiltJoint_classType
+  AsBuiltJoints
+  AsBuiltJoints_classType
+  BallJointMotion
+  BallJointMotion_classType
+  ConfigurationJointSnap
+  ConfigurationJointSnapCell
+  ConfigurationJointSnapCell_classType
+  ConfigurationJointSnapColumn
+  ConfigurationJointSnapColumn_classType
+  ConfigurationJointSnap_classType
+  ConfigurationJointSnaps
+  ConfigurationJointSnaps_classType
+  ContactSet
+  ContactSet_classType
+  ContactSets
+  ContactSets_classType
+  CylindricalJointMotion
+  CylindricalJointMotion_classType
+  InferredJointInput
+  InferredJointInput_classType
+  Joint
+  JointDirections
+  JointGeometry
+  JointGeometryTypes
+  JointGeometry_classType
+  JointGeometry_createByBetweenTwoPlanes
+  JointGeometry_createByCurve
+  JointGeometry_createByCylinderOrConeFace
+  JointGeometry_createByNonPlanarFace
+  JointGeometry_createByPlanarFace
+  JointGeometry_createByPoint
+  JointGeometry_createByProfile
+  JointGeometry_createBySphereFace
+  JointGeometry_createBySplineFace
+  JointGeometry_createByTangentFaceEdge
+  JointGeometry_createByTorusFace
+  JointGeometry_createByTwoEdgeIntersection
+  JointInput
+  JointInput_classType
+  JointKeyPointTypes
+  JointLimits
+  JointLimits_classType
+  JointList
+  JointList_classType
+  JointMotion
+  JointMotionTypes
+  JointMotion_classType
+  JointOrigin
+  JointOriginInput
+  JointOriginInput_classType
+  JointOriginList
+  JointOriginList_classType
+  JointOriginVector
+  JointOrigin_classType
+  JointOrigins
+  JointOrigins_classType
+  JointQuadrantAngleTypes
+  JointTangentFaceEdgePointTypes
+  JointTangentFaceTypes
+  JointTypes
+  JointVector
+  Joint_classType
+  Joints
+  Joints_classType
+  MotionLink
+  MotionLinkInput
+  MotionLinkInput_classType
+  MotionLinkVector
+  MotionLink_classType
+  MotionLinks
+  MotionLinks_classType
+  PinSlotJointMotion
+  PinSlotJointMotion_classType
+  PlanarJointMotion
+  PlanarJointMotion_classType
+  RevoluteJointMotion
+  RevoluteJointMotion_classType
+  RigidGroup
+  RigidGroupList
+  RigidGroupList_classType
+  RigidGroupVector
+  RigidGroup_classType
+  RigidGroups
+  RigidGroups_classType
+  RigidJointMotion
+  RigidJointMotion_classType
+  SliderJointMotion
+  SliderJointMotion_classType
+
+Miembros de Component: _get_allAsBuiltJoints, _get_allJointOrigins, _get_allJoints, _get_allRigidGroups, _get_asBuiltJoints, _get_isJointOriginsFolderLightBulbOn, _get_isJointsFolderLightBulbOn, _get_jointOrgins, _get_jointOrigins, _get_joints, _get_motionLinks, _get_rigidGroups, _set_isJointOriginsFolderLightBulbOn, _set_isJointsFolderLightBulbOn, allAsBuiltJoints, allJointOrigins, allJoints, allRigidGroups, asBuiltJoints, isJointOriginsFolderLightBulbOn, isJointsFolderLightBulbOn, jointOrgins, jointOrigins, joints, motionLinks, rigidGroups
+Miembros de Design: _get_isAdaptiveGroundPlane, _set_isAdaptiveGroundPlane, analyzeInterference, createInterferenceInput, isAdaptiveGroundPlane, setGroundPlaneOffset
+JointInput: angle, cast, classType, geometryOrOriginOne, geometryOrOriginTwo, isFlipped, isValid, jointMotion, objectType, offset, setAsBallJointMotion, setAsCylindricalJointMotion, setAsPinSlotJointMotion, setAsPlanarJointMotion, setAsRevoluteJointMotion, setAsRigidJointMotion, setAsSliderJointMotion, thisown
+Joints: add, addInferredJoint, cast, classType, count, createInferredJointInput, createInput, isValid, item, itemByName, objectType, thisown
+MotionLinks: add, cast, classType, count, createInput, isValid, item, itemByName, objectType, thisown
+MotionLinkInput: cast, classType, isReversed, isValid, jointOne, jointTwo, motionOne, motionTwo, objectType, thisown, valueOne, valueTwo
+JointMotion: cast, classType, isValid, jointType, objectType, thisown
+SliderJointMotion: cast, classType, customSlideDirectionEntity, isValid, jointType, objectType, slideDirection, slideDirectionVector, slideLimits, slideValue, thisown
+RevoluteJointMotion: cast, classType, customRotationAxisEntity, isValid, jointType, objectType, rotationAxis, rotationAxisVector, rotationLimits, rotationValue, thisown
+PinSlotJointMotion: cast, classType, customRotationAxisEntity, customSlideDirectionEntity, isValid, jointType, objectType, rotationAxis, rotationAxisVector, rotationLimits, rotationValue, slideDirection, slideDirectionVector, slideLimits, slideValue, thisown

@@ -1,0 +1,28 @@
+# Carpeta privada (agentes, backups, versiones viejas, zips grandes)
+_no_publicar/
+_sin_asignar/
+# Archivos pesados: se publican como Release, no en git (GitHub limita 100 MB por archivo)
+*.step
+*.STEP
+*.zip
+*.ZIP
+*.tgz
+*.7z
+*.mp4
+# Caches y configuracion personal
+*.pyc
+__pycache__/
+.claude/
+.copilot/
+.obsidian/workspace.json
+.obsidian/plugins/
+*.workspace
+Project Backups/
+*.aux
+*.log
+
+# Material de la universidad / captura de pagina con clave de terceros
+historial/v2_segundo_corte/docs/Criterios segundo corte/
+
+push_log.txt
+SUBIR_A_GITHUB.bat
